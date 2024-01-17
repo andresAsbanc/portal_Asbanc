@@ -1,0 +1,140 @@
+/*colores disponibles
+btn-white (textos: t-pink, t-blue)
+btn-pink
+btn-blue
+
+//botones con fondo blanco
+btn-blank-blue
+btn-blank-pink
+*/
+.btn-global{
+    padding:8px 30px;
+    border:0;
+    &.btn-white{
+        background-color: $white;
+        &.t-pink{
+            color:$pink;
+        }
+        &.t-blue{
+            color:$blue;
+        }
+    }
+    &.btn-pink{
+        background-color: $pink;
+        color:$white;
+        &.add-customer{
+            @media screen and (max-width:500px){
+                min-width: auto;
+                max-width: 300px;
+                margin: auto;
+                margin-bottom: 5px;
+            }
+        }
+        &.min-width-btn{
+            min-width: 240px;
+            @media screen and (min-width:500px) and (max-width:580px){
+                margin-bottom: 10px!important;
+            }
+            @media screen and (max-width:500px){
+                min-width: auto;
+                max-width: 200px;
+                margin: auto;
+                margin-top: 10px;                
+            }
+        }
+    }
+    &.btn-blue{
+        background-color: $blue;
+        color:$white;
+    }
+    &.btn-celeste{
+        background-color: $celeste;
+        color:$white;
+    }
+    &.btn-blank-pink{
+        background-color: $white;
+        color:$pink;
+        border:0;
+        box-shadow: inherit;
+        padding-left:0px;
+        font-family: 'Barlow';
+        font-weight: 600;
+        &:focus,&:active{
+            background-color: $white!important;
+            color:$pink!important;
+            box-shadow:inherit!important;
+        }
+    }
+    &.btn-blank-blue{
+        background-color: $white;
+        color:$blue;
+        border:0;
+        box-shadow: inherit;
+        padding-left:0px;
+        font-family: 'Barlow';
+        font-weight: 600;
+    }
+    &.btn-blank-celeste{
+        background-color: $white;
+        color:$celeste;
+        border:0;
+        box-shadow: inherit;
+        padding-left:0px;
+        font-family: 'Barlow';
+        font-weight: 600;
+    }
+    &.disabled{
+        background-color: $gris!important;
+        pointer-events: none;
+        border:0;
+    }
+    @media screen and (min-width:500px) and (max-width:900px) and (orientation:landscape) {
+        margin-bottom:60px!important;
+        &.btn-home-horizontal{
+            margin-bottom: 10px!important;
+        }
+        &.label_file_btn{
+            margin-bottom:-15px!important;
+            margin-left:15px;
+        }
+    }
+}
+
+.btn.rounded-pill {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #001689;
+    border: 1px solid #001D87;
+    min-width: 169px;
+    margin-top: auto;
+    align-self: center;
+    font-family: 'Roboto-flex';
+    transition: .5s;
+    &.btn-yellow {
+        color: #191C30;
+        background: #FFDC00;
+        border: none;
+    }
+    &:hover {
+        color: #191C30;
+        background: #FFDC00;
+        border-color: #FFDC00;
+    }
+}
+
+.center-btn{
+    position: relative;
+    text-align: center;
+    left: 0;
+    right: 0;
+    width: fit-content;   
+    margin: 0 auto!important;
+    margin-top: 3%!important;
+    margin-bottom: 3%!important;
+    min-width:120px;
+    display:block;
+    @media screen and (max-width:500px) {
+        min-width:120px;
+        margin-top: 8%!important;    
+    }
+}

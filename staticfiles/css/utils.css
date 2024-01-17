@@ -1,0 +1,49 @@
+#id_password {
+  -webkit-text-security: none;
+}
+
+#id_password {
+  -webkit-text-security: circle;
+}
+
+#id_password {
+  -webkit-text-security: square;
+}
+
+#id_password {
+  -webkit-text-security: disc; /* Default */
+}
+
+.g-recaptcha {
+  margin-left: 25px;
+  margin-top: 10px;
+}
+
+/*SortInline*/
+div.inline-group table.ui-sortable tr.form-row.has_original td.drag {
+  background-image: inherit !important;
+  text-align: center;
+
+}
+
+div.inline-group table.ui-sortable tr.form-row.has_original td.drag:before {
+  content: "↑ ↓";
+}
+
+.login .submit-row {
+  text-align: center;
+  padding: inherit !important;
+}
+
+#content.colM td.original.is-sortable p + .djn-drag-handler {
+  background-image: inherit !important;
+}
+
+#content.colM td.original.is-sortable .djn-drag-handler {
+  background-image: inherit !important;
+}
+
+
+#id_related_content{
+  width: inherit;
+}

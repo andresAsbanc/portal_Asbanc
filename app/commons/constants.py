@@ -1,0 +1,241 @@
+ADHERENTS = 'ADHERENTS'
+ACTIVE = 'ACTIVE'
+
+GROUP_CHOICES = (
+    (ACTIVE, 'ACTIVO'),
+    (ADHERENTS, 'Adherentes')
+)
+
+URL = 'URL'
+LOCAL = 'LOCAL'
+
+TYPE_VIDEO_CHOICES = (
+    (URL, 'URL'),
+    (LOCAL, 'LOCAL'),
+)
+
+RELEVANT_CHOICES = (
+    ('1', '1'),
+    ('2', '2')
+)
+
+DESACTIVATED = 'DESACTIVATED'
+IS_ACTIVE_CHOICES = (
+    (ACTIVE, 'ACTIVO'),
+    (DESACTIVATED, 'DESACTIVADO')
+)
+
+IMAGE = 'IMAGE'
+VIDEO = 'VIDEO'
+TYPE_TIPS_CHOICES = (
+    (IMAGE, 'IMAGEN'),
+    (VIDEO, 'VIDEO'),
+    (URL, 'URL')
+)
+
+TYPE_IMAGE_VIDEO_CHOICES = (
+    (URL, 'URL'),
+    (IMAGE, 'IMAGEN'),
+)
+
+TYPE_LIST_BANKING_REPORT = TYPE_TIPS_CHOICES
+
+WAIT = 'WAIT'
+PROCESS = 'PROCESS'
+CLOSE = 'CLOSE'
+
+STATUS_CHOICES = (
+    (WAIT, 'POR ATENDER'),
+    (PROCESS, 'EN PROCESO'),
+    (CLOSE, 'CERRADO')
+)
+
+TRIMESTER_CHOICES = (
+    ('1', '1'),
+    ('2', '2'),
+    ('3', '3'),
+    ('4', '4')
+)
+
+TEMPLATE_1 = '1'
+TEMPLATE_2 = '2'
+TEMPLATE_3 = '3'
+TEMPLATE_4 = '4'
+TEMPLATE_5 = '5'
+TEMPLATE_6 = '6'
+TEMPLATE_7 = '7'
+TEMPLATE_8 = '8'
+
+TEMPLATE_LIST = [
+    TEMPLATE_1,
+    TEMPLATE_2,
+    TEMPLATE_3,
+    TEMPLATE_4,
+    TEMPLATE_5,
+    TEMPLATE_6,
+]
+
+TEMPLATE_LIST_SERVICE = [
+    TEMPLATE_1,
+    TEMPLATE_2,
+]
+
+TEMPLATE_LIST_TIPS = [
+    # TEMPLATE_2,
+    TEMPLATE_3,
+    TEMPLATE_4,
+    TEMPLATE_5,
+    TEMPLATE_8
+]
+
+TEMPLATE_LIST_NEW = [
+    # TEMPLATE_2,
+    # TEMPLATE_7,
+    # TEMPLATE_4,
+    TEMPLATE_3,
+    TEMPLATE_4,
+    TEMPLATE_5,
+    TEMPLATE_8
+]
+
+TEMPLATE_BANKED_CHOICES = (
+    (TEMPLATE_1, 'Plantilla 1'),
+    (TEMPLATE_2, 'Plantilla 2'),
+    (TEMPLATE_3, 'Plantilla 3'),
+    (TEMPLATE_4, 'Plantilla 4'),
+    (TEMPLATE_5, 'Plantilla 5'),
+    (TEMPLATE_6, 'Plantilla 6'),
+    (TEMPLATE_8, 'Plantilla 8'),
+)
+
+TEMPLATE_SERVICE_CHOICES = (
+    (TEMPLATE_1, 'Plantilla 1'),
+    (TEMPLATE_2, 'Plantilla 2'),
+)
+
+TEMPLATE_LIST_BANCKING_CHOICES = (
+    (TEMPLATE_6, 'Plantilla 6'),
+)
+
+TEMPLATE_LIST_BANCKING_CHOICES_LIST = [
+    TEMPLATE_6
+]
+
+TEMPLATE_NEW_CHOICES = (
+    (TEMPLATE_3, 'Plantilla 3'),
+    (TEMPLATE_4, 'Plantilla 4'),
+    (TEMPLATE_5, 'Plantilla 5'),
+    (TEMPLATE_8, 'Plantilla 7'),
+)
+
+YES = 'YES'
+NO = 'NO'
+
+TEXT_CHOICES = (
+    (YES, 'SI'),
+    (NO, 'NO'),
+)
+
+NEW_ORDER_CHOICES = (
+    ('1', '1'),
+    ('2', '2'),
+    ('3', '3')
+)
+
+CATEGORY_ORDER_CHOICES = (
+    ('1', '1'),
+    ('2', '2'),
+    ('3', '3'),
+    ('4', '4'),
+)
+
+EVENT = 'EVENT'
+WEBINAR = 'WEBINAR'
+CONTACT = 'CONTACT'
+SPONSOR = 'SPONSOR'
+
+TYPE_CMS = (
+    (EVENT, 'Evento'),
+    (WEBINAR, 'Webinar')
+)
+
+REGISTERED = 'REGISTERED'
+IN_PROCESS = 'IN_PROCESS'
+CLOSED = 'CLOSED'
+
+STATE_CONTACT = (
+    (REGISTERED, 'Registrado'),
+    (IN_PROCESS, 'En progreso'),
+    (CLOSED, 'Cerrado'),
+)
+
+ORIGIN_CHOICES = (
+    (EVENT, 'Evento'),
+    (WEBINAR, 'Webinar'),
+    (SPONSOR, 'Auspiciador'),
+    (CONTACT, 'Contacto')
+)
+
+MALE = 'MALE'
+FEMALE = 'FEMALE'
+
+GENDER_CHOICES = (
+    (MALE, 'Hombre'),
+    (FEMALE, 'Mujer'),
+)
+
+ANTICIPATED = 'ANTICIPATED'
+REGULAR = 'REGULAR'
+STUDENT = 'STUDENT'
+ASSOCIATED = 'ASSOCIATED'
+SPONSOR = 'SPONSOR'
+
+TARIFF_CHOICES = (
+    (ANTICIPATED, 'Anticipado'),
+    (REGULAR, 'Regular'),
+    (STUDENT, 'Estudiante'),
+    (ASSOCIATED, 'Asociado'),
+    (SPONSOR, 'Auspiciador'),
+)
+
+BLUE = 'BLUE'
+YELLOW = 'YELLOW'
+MAGENTA = 'MAGENTA'
+
+COLOR_CHOICES = (
+    (BLUE, 'AZUL'),
+    (YELLOW, 'AMARILLO'),
+    (MAGENTA, 'MAGENTA'),
+)
+
+HOME = 'HOME'
+OURASSOCIATION = 'OURASSOCIATION'
+STADISTIC = 'STADISTIC'
+USER = 'USER'
+FINANCIAL = 'FINANCIAL'
+SERVICE = 'SERVICE'
+MEDIA = 'MEDIA'
+COMPLAINTBOOK = 'COMPLAINBOOK'
+SIMULATION = 'SIMULATION'
+FAQ = 'FAQ'
+POLITICS = 'POLITICS'
+TERMS = 'TERMS'
+GLOSSARY = 'GLOSSARY'
+
+ORIGIN_SEO_CHOICES = (
+    (HOME, 'HOME'),
+    (OURASSOCIATION, 'NUESTRA ASOCIACIÓN'),
+    (STADISTIC, 'ESTADÍSTICAS DEL SECTOR'),
+    (USER, 'USUARIOS'),
+    (FINANCIAL, 'EDUCACIÒN FINANCIERA'),
+    (SERVICE, 'SERVICIOS ASBANC'),
+    (MEDIA, 'PRENSA'),
+    (EVENT, 'EVENTOS'),
+    (CONTACT, 'CONTACTO'),
+    (COMPLAINTBOOK, 'LIBRO DE RECLAMACIONES'),
+    (SIMULATION, 'SIMULADORES'),
+    (FAQ, 'PREGUNTAS FRECUENTES'),
+    (POLITICS, 'POLITICAS DE PRIVACIDAD'),
+    (TERMS, 'TÉRMINOS Y CONDICIONES'),
+    (GLOSSARY, 'GLOSARIO')
+)

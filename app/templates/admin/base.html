@@ -1,0 +1,14 @@
+{% extends "admin/base.html" %}
+{% load staticfiles %}
+
+{% block content_title %}
+  {% if request.get_full_path == '/admin/' %}
+    <h1><h1>{{ user.first_name }} {{ user.last_name }}, bienvenid@</h1></h1>
+  {% else %}
+    {% if title %}<h1>{{ title }}</h1>{% endif %}
+
+  {% endif %}
+{% endblock %}
+
+
+

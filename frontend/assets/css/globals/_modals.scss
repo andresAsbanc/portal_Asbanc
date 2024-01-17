@@ -1,0 +1,53 @@
+#modal-terminos, #modal-politicas {
+    .modal-dialog {
+        max-width: 614px;
+    }
+    .modal-content {
+        border-radius: 5px;
+        border: none;
+    }
+    .modal-body {
+        font-size: 11px;
+        border-top: 6px solid #96134A;
+        
+        h6 {
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        b {
+            font-family: "Barlow-bold";
+            font-weight: normal;
+        }
+    }
+    .modal-footer {
+        border-top: none;
+        .btn-primary {
+            background: #96134A;
+            color: #fff;
+            letter-spacing: .035em;
+            text-transform: uppercase;
+            display: block;
+            border: none;
+            border-radius: 40px;
+            width: 100%;
+            font-size: 12px;
+            padding: 8px;
+        }
+    }
+    @media screen and (min-width:600px) {
+        .modal-dialog {
+            max-height: 632px;
+        }
+        .modal-body {
+            padding: 30px 68px 0 38px;
+        }
+        .modal-footer {
+            padding: 32px 68px 36px 38px;
+            justify-content: flex-start;
+            .btn-primary {
+                max-width: 186px;
+            }
+        }
+    }
+}

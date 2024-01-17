@@ -1,0 +1,28 @@
+npm WARN config global `--global`, `--local` are deprecated. Use `--location=global` instead.
+
+> asbancnuxt@1.0.0 dev
+> nuxt
+
+
+ WARN  Address localhost:8700 is already in use.
+
+i Trying a random port...
+i Listening on: http://localhost:53358/
+i Preparing project for development
+i Initial build may take a while
+√ Builder initialized
+√ Nuxt files generated
+
+ WARN  Browserslist: caniuse-lite is outdated. Please run:
+npx browserslist@latest --update-db
+
+Why you should do it regularly:
+https://github.com/browserslist/browserslist#browsers-data-updating
+
+i Compiling Client
+i Compiling Server
+√ Server: Compiled successfully in 15.99s
+√ Client: Compiled successfully in 20.18s
+i Waiting for file changes
+i Memory usage: 410 MB (RSS: 543 MB)
+i Listening on: http://localhost:53358/

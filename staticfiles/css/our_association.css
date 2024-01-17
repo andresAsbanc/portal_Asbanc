@@ -1,0 +1,23 @@
+input {
+  width: 50% !important;
+}
+
+.submit-row input {
+  width: 15% !important;
+}
+
+.field-year {
+  width: 10% !important;
+}
+
+.field-year input {
+  width: 40% !important;
+}
+
+.field-text input {
+  width: 100% !important;
+}
+
+.delete input {
+  width: inherit !important;
+}

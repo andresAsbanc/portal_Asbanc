@@ -1,0 +1,90 @@
+pytz==2019.3  # https://github.com/stub42/pytz
+python-slugify==4.0.0  # https://github.com/un33k/python-slugify
+Pillow==6.2.1  # https://github.com/python-pillow/Pillow
+argon2-cffi==19.2.0  # https://github.com/hynek/argon2_cffi
+whitenoise==4.1.4  # https://github.com/evansd/whitenoise
+redis==3.3.11  # https://github.com/antirez/redis
+
+# Django
+# ------------------------------------------------------------------------------
+django==2.2.7  # pyup: < 3.0  # https://www.djangoproject.com/
+django-environ==0.4.5  # https://github.com/joke2k/django-environ
+django-model-utils==3.2.0  # https://github.com/jazzband/django-model-utils
+django-allauth==0.40.0  # https://github.com/pennersr/django-allauth
+django-crispy-forms==1.8.0  # https://github.com/django-crispy-forms/django-crispy-forms
+django-redis==4.10.0  # https://github.com/niwinz/django-redis
+
+# Django REST Framework
+djangorestframework==3.10.3  # https://github.com/encode/django-rest-framework
+coreapi==2.3.3  # https://github.com/core-api/python-client
+
+# RECAPCHA
+django-multi-captcha-admin==2.0.0
+django-recaptcha2==1.4.1
+
+# USERAUDIT
+django-useraudit==1.7.1
+
+# LOG DJANGO (Reserved if history default fail)
+# django-simple-history==2.12.0
+
+# EXCEPTIONS LOG
+django-errorlog==0.1.1
+
+# DJANGO FILE UPLOADS
+django-upload-validator==1.1.5
+
+# SQLSERVER
+django-mssql-backend==2.8.1
+
+# CKEDITOR
+django-ckeditor==6.1.0
+
+# SORTINLINE
+django-admin-sortable2==0.7.7
+
+#LIBMAGIC (Windows)
+python-magic-bin==0.4.14
+
+# PREVENT MULTILOGIN
+django-preventconcurrentlogins==0.8.2
+
+# DROPDOWN ADMIN
+django-admin-list-filter-dropdown==1.0.3
+
+# Virus Scam
+cloudmersive-virus-api-client==3.0.1
+
+# CORS
+django-cors-headers==3.6.0
+
+#DJANGO SAMESITE
+django-cookies-samesite==0.8.0
+
+# DJANGO FILTER
+django-filter==2.3.0
+
+# SENDGRID
+sendgrid==6.4.3
+
+# DJANGO ADMINRESTRICT
+# django-adminrestrict==3.0
+
+# ENV CREDENCIALS
+# env-credentials==0.1.0
+# python manage.py init_credentials
+
+# COLOR PICKER
+django-colorfield==0.4.1
+
+# ImageUploadField
+django-multiupload2==0.5.3
+
+# NESTEDINLINE
+django-nested-admin==3.3.3
+
+# OPENPYXL
+openpyxl==3.0.3
+
+# SECRET
+django-encrypted-secrets==0.9.9

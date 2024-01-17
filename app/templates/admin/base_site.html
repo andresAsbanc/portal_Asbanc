@@ -1,0 +1,26 @@
+{% extends "admin/base_site.html" %}
+{% load staticfiles %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="{% static 'js/utils.js' %}"></script>
+  <meta name="robots" content="noindex">
+{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" type="text/css" href="{% static 'css/utils.css' %}"/>
+  <link rel="stylesheet" type="text/css" href="{% static 'css/base_asbanc.css' %}"/>
+  <link rel="stylesheet" type="text/css" href="{% static 'css/vendor/boostrap.css' %}"/>
+{% endblock %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block branding %}
+  <h1 id="site-name">
+    <a href="{% url 'admin:index' %}">
+      <img style="width: 50%" alt="logo" src="{% static '/images/ABS_logo.png' %}" class="icon-logo"/>
+    </a>
+  </h1>
+{% endblock %}

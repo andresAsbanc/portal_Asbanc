@@ -1,0 +1,103 @@
+$font_path: '../../static/fonts/';
+@font-face {
+    font-family: "Barlow";
+    src: url($font_path+"Barlow-Regular.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Barlow-light";
+    src: url($font_path+'Barlow-Light.ttf') format("truetype");
+}
+
+@font-face {
+    font-family: "Barlow-bold";
+    src: url($font_path+'Barlow-Bold.ttf') format("truetype");
+}
+
+
+h1,h2,h3,h4,h5,h6{
+    font-family: 'Barlow-bold';
+    font-weight:600;
+}
+
+p,a,span{
+    font-family: "Barlow";
+}
+
+.weight-bold{
+    font-weight:600
+}
+
+.title{
+    color:$blue;
+    font-size:2.5rem;
+    text-align: center;
+    padding:5px 0px 25px;
+    font-family: 'Barlow';
+    font-weight: 600;
+    @media screen and (min-width:601px) and (max-width:900px) and (orientation:landscape){
+        font-size: 2rem;
+        padding:10px 0px 25px;
+    }
+    @media screen and (max-width:600px){
+        font-size:1.8rem;
+        font-family: 'Barlow-bold';
+        padding:25px 0px 15px;
+        line-height:26px;
+        &.title-tab{
+            font-size:1.4rem;            
+            padding-bottom:0;
+        }    
+    }
+    @media screen and (max-width:320px){
+        font-size: 1.45rem;        
+        &.title-tab{
+            font-size:1.3rem;            
+            padding-bottom:0;
+        }  
+    }
+    
+}
+
+.subtitle{
+    color:$blue;
+    font-size:1.6rem;
+    text-align: center;
+    padding:5px 0px 0px;
+    font-weight: 500;
+    font-family: 'Barlow';
+}
+
+.t-bold-600{
+    font-weight: 600;
+}
+
+.t-blue{
+    color:$blue;
+}
+.t-pink{
+    color:$pink
+}
+.t-celeste{
+    color:$celeste;
+}
+.t-white{
+    color: $white;
+}
+.t-gray{
+    color:$gris;
+}
+
+.t-gray-2{
+    color:$gris-2;
+}
+.t-gray-light{
+    color:$gris-light;
+}
+
+.t-barlow{
+    font-family: "Barlow"!important;
+}
+.t-barlow-bold{
+    font-family: "Barlow-bold"!important;
+}

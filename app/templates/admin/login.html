@@ -1,0 +1,27 @@
+{% extends "admin/login.html" %}
+{% load static %}
+
+{% block extrahead %}
+  {{ block.super }}
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="{% static 'js/utils.js' %}"></script>
+{% endblock %}
+
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" type="text/css" href="{% static 'css/utils.css' %}"/>
+{% endblock %}
+
+{% block branding %}
+  <h1 id="site-name" style="text-align: center">
+    <a href="{% url 'admin:index' %}">
+      <img style="width: 50%" alt="logo" src="{% static '/images/ABS_logo.png' %}" class="icon-logo"/>
+    </a>
+  </h1>
+{% endblock %}
+
+{% block footer %}
+  <div style="text-align: center">
+    <a href="{% url 'password_reset' %}"><label style="color: #004A9B">Recuperar Contraseña</label></a>
+  </div>
+{% endblock %}

@@ -1,0 +1,24 @@
+.form-row input{
+  width: 50%;
+}
+
+.submit-row input{
+  width: 15%;
+}
+
+#changelist-search input {
+  width: 10%;
+}
+
+.field-is_active input{
+  width: inherit;
+}
+
+
+.field-my_order input{
+  width: inherit;
+}
+
+.field-email input{
+  width: inherit;
+}

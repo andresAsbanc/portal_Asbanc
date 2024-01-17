@@ -1,0 +1,92 @@
+{
+  "Loading": {
+    "description": "Auto imported from components/Loading.vue"
+  },
+  "LazyLoading": {
+    "description": "Auto imported from components/Loading.vue"
+  },
+  "Logo": {
+    "description": "Auto imported from components/Logo.vue"
+  },
+  "LazyLogo": {
+    "description": "Auto imported from components/Logo.vue"
+  },
+  "Banners": {
+    "description": "Auto imported from components/Globals/Banners.vue"
+  },
+  "LazyBanners": {
+    "description": "Auto imported from components/Globals/Banners.vue"
+  },
+  "CardBox": {
+    "description": "Auto imported from components/Globals/CardBox.vue"
+  },
+  "LazyCardBox": {
+    "description": "Auto imported from components/Globals/CardBox.vue"
+  },
+  "CardsBox": {
+    "description": "Auto imported from components/Globals/CardsBox.vue"
+  },
+  "LazyCardsBox": {
+    "description": "Auto imported from components/Globals/CardsBox.vue"
+  },
+  "CardsBoxToggle": {
+    "description": "Auto imported from components/Globals/CardsBoxToggle.vue"
+  },
+  "LazyCardsBoxToggle": {
+    "description": "Auto imported from components/Globals/CardsBoxToggle.vue"
+  },
+  "FooterPage": {
+    "description": "Auto imported from components/Globals/FooterPage.vue"
+  },
+  "LazyFooterPage": {
+    "description": "Auto imported from components/Globals/FooterPage.vue"
+  },
+  "InformationTemplates": {
+    "description": "Auto imported from components/Globals/informationTemplates.vue"
+  },
+  "LazyInformationTemplates": {
+    "description": "Auto imported from components/Globals/informationTemplates.vue"
+  },
+  "Navbar": {
+    "description": "Auto imported from components/Globals/Navbar.vue"
+  },
+  "LazyNavbar": {
+    "description": "Auto imported from components/Globals/Navbar.vue"
+  },
+  "NewsTemplates": {
+    "description": "Auto imported from components/Globals/newsTemplates.vue"
+  },
+  "LazyNewsTemplates": {
+    "description": "Auto imported from components/Globals/newsTemplates.vue"
+  },
+  "SearchBox": {
+    "description": "Auto imported from components/Globals/searchBox.vue"
+  },
+  "LazySearchBox": {
+    "description": "Auto imported from components/Globals/searchBox.vue"
+  },
+  "ServicesCards": {
+    "description": "Auto imported from components/Globals/ServicesCards.vue"
+  },
+  "LazyServicesCards": {
+    "description": "Auto imported from components/Globals/ServicesCards.vue"
+  },
+  "SocialFloat": {
+    "description": "Auto imported from components/Globals/social-float.vue"
+  },
+  "LazySocialFloat": {
+    "description": "Auto imported from components/Globals/social-float.vue"
+  },
+  "VideoPlayer": {
+    "description": "Auto imported from components/Globals/VideoPlayer.vue"
+  },
+  "LazyVideoPlayer": {
+    "description": "Auto imported from components/Globals/VideoPlayer.vue"
+  },
+  "Whatsapp": {
+    "description": "Auto imported from components/Globals/whatsapp.vue"
+  },
+  "LazyWhatsapp": {
+    "description": "Auto imported from components/Globals/whatsapp.vue"
+  }
+}

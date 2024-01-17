@@ -1,0 +1,68 @@
+#header {
+  background: #515151 !important;
+  color: #ffffff !important;
+}
+
+#header a:link, #header a:visited {
+  color: white !important;
+}
+
+#content-related .module h2 {
+  color: white !important;
+}
+
+h1 {
+  color: #2a394c !important;
+}
+
+a:link, a:visited {
+  color: black !important;
+}
+
+div.breadcrumbs a {
+  color: #2b214a !important;
+}
+
+div.breadcrumbs {
+  background: #ffffff !important;
+  color: #040305 !important;
+}
+
+.module h2, .module caption, .inline-group h2 {
+  background: #515151 !important;
+  color: white !important;
+}
+
+.module table caption a {
+  color: white !important;
+}
+
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+  background: #515151 !important;
+  color: #ffffff !important;
+}
+
+.submit-row a.deletelink {
+  color: #ffffff !important;
+}
+
+body {
+  background: #f5f6f8;
+}
+
+.after_field_sets h2 {
+  background: #515151 !important;
+  color: white !important;
+
+}
+  /*margin-bottom: -20px;*/
+.delete .vCheckboxLabel {
+  background: #515151 !important;
+  color: white !important;
+  font-size: 15px !important;
+  padding: 4px !important;
+}
+
+.object-tools a:link, .object-tools a:visited {
+  color: white !important;
+}

@@ -1,0 +1,98 @@
+.bg-yellow-bancarizados{
+    background-color:$yellow;
+    min-height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;    
+    z-index: 4;          
+    @media screen and (min-width:767px) and (max-width:769px) and (orientation:portrait){
+        padding-bottom:15px;
+    }  
+    @media screen and (max-width:600px){  
+        padding:0 0 13%;      
+    }
+
+    &.blue-b{
+        background-color: $celeste;
+        .container{
+            @media screen and (min-width:1022px) and (max-width:1025px) and (orientation:landscape){
+                margin-top:-50px;
+            }    
+        }
+    }
+    .container{        
+        padding: 10% 0 3%;
+        @media screen and (min-width:1022px) and (max-width:1025px) and (orientation:landscape){
+            padding:0% 0 4%;
+            
+        }
+        @media screen and (min-width:767px) and (max-width:769px) and (orientation:portrait){
+            padding:4% 0 3%;
+        }
+
+        @media screen and (min-width:500px) and (max-width:900px) and (orientation:landscape){
+            padding: 3% 0 5%;
+        }
+        @media screen and (max-width:600px){
+            padding: 4% 0 4%;
+        }
+        @media screen and (max-width:320px){
+            padding: 4% 0 5%;
+        }
+        h5{
+            font-size: 2.4rem;
+            color:$blue;
+            font-family: "barlow";
+            font-weight: 600;            
+            text-align: center;
+        }
+        ul{
+            list-style: disc;
+            padding-left:20px;
+            li{
+                color:$blue;
+                font-family: "barlow";
+                font-weight: 600;            
+                text-align: justify;
+                line-height: 35px;
+            }
+        }
+    }
+}
+.banked-clients{
+    @media screen and (max-width:600px){
+        padding-top:50px;
+        max-width:360px;
+        margin:auto;
+    }
+ .card-styling{
+    @media screen and (min-width:601px) and (max-width:768px){
+        max-width: 70%;
+    }
+    &.relevant{
+        @media screen and (min-width:801px) and (max-width:900px) and (orientation:landscape){
+            max-width: 45%;  
+            min-height:400px;                      
+            .btn-global{
+                margin-bottom: 0px!important;
+            }
+        }
+        @media screen and (min-width:501px) and (max-width:800px) and (orientation:landscape){
+            max-width: 45%;
+            min-width: 360px;
+            margin-bottom: 15px;
+            .btn-global{
+                margin-bottom: 0px!important;
+            }
+        }
+    }
+     h3{
+         color:$blue;
+         font-size:1.4rem;
+     }
+     p{
+         color:$blue;
+     }
+ }   
+}

@@ -1,0 +1,14 @@
+<configuration>
+  <system.webServer>
+    <handlers>
+      <clear />
+
+      <add name="StaticFile"
+      path="*"
+      verb="*"
+      modules="StaticFileModule"
+      resourceType="File"
+      requireAccess="Read" />
+    </handlers>
+  </system.webServer>
+</configuration>

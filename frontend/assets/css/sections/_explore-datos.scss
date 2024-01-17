@@ -1,0 +1,284 @@
+.btns-chart {
+    margin-right: 18px;
+    .btn {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        border: 2px solid $celeste;
+        position: relative;
+        padding: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 2.3rem;
+        span {
+            color: $celeste;
+            position: absolute;
+            bottom: -1.2rem;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        img {
+            flex: none;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        &.active {
+            background: $blue;
+            border-color: $blue;
+            span {
+                color: $blue;
+            }
+        }
+    }
+    @media screen and (max-width:900px) {
+        display: flex;
+        gap: 1.5rem;
+        .btn {
+            width: 66px;
+            height: 66px;
+            padding: 12px;
+            margin-bottom: 52px;
+            span {
+                bottom: -1.2rem;
+                font-weight: 700;
+            }
+        }
+    }
+    @media screen and (max-width:600px) {
+        justify-content: center;
+    }
+}
+.card-chart {
+    border-radius: 30px;
+    border: none;
+    flex: 1;
+    .card-body {
+        padding: 22px 22px 50px;
+    }
+    .input-rounded {
+        border: 1px solid $celeste;
+    }
+    .col-form-label {
+        color: $blue;
+        font-family: Roboto-flex;
+        font-size: 12px;
+        font-weight: 600;
+        padding-bottom: 4px;
+    }
+    .datos {
+        border-left: 3px solid $yellow;
+        padding-left: 12px;
+        p {
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+    }
+    @media screen and (max-width:600px) {
+        border-radius: 10px;
+        .row {
+            margin-right: -7px;
+            margin-left: -7px;
+        }
+        .col-sm-5 {
+            padding-right: 7px;
+            padding-left: 7px;
+        }
+        .card-body {
+            padding: 1rem 12px;
+        }
+        .content-chart {
+            overflow-x: auto;
+            overflow-y: hidden;
+            #chart {
+                height: 260px;
+                width: 420px;
+            }
+        }
+    }
+}
+#tbl-datos {
+    font-size: 12px;
+    color: $blue;
+    th, td {
+        border-top: none;
+    }
+    thead {
+        background: $yellow;
+    }
+    tbody tr:nth-of-type(odd) {
+        background: transparent;
+    }
+    tbody tr:nth-of-type(even) {
+        background: #fff;
+    }
+}
+.indicadores {
+    img {
+        position: relative;
+        max-width: 228px;
+        margin: auto;
+        display: block;
+        margin-top: -3rem;
+    }
+    .title {
+        padding: 0;
+        font-weight: 700;
+        @media screen and (min-width: 601px) and (max-width: 900px) {
+            font-size: 40px;
+            margin-bottom: 2rem;
+        }
+    }
+    .card-indicador {
+        border-radius: 40px 5px;
+        background: $yellow;
+        z-index: 1;
+        position: relative;
+        overflow: hidden;
+        .card-body {
+            padding: 10px 20px;
+        }
+        .form-group {
+            margin-bottom: 5px;
+        }
+        .col-form-label {
+            color: $blue;
+            font-family: Roboto-flex;
+            font-size: 12px;
+            font-weight: 600;
+            padding-bottom: 4px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            max-height: 26rem;
+            overflow: auto;
+            li {
+                display: flex;
+                align-items: center;
+                min-height: 94px;
+                border-top: 1px solid rgba(0, 22, 137, 0.10);
+                padding: 10px 20px;
+                position: relative;
+                justify-content: space-between;
+                p {
+                    font-size: 10px;
+                    color: $blue;
+                    font-family: Roboto-flex;
+                    line-height: 1.1;
+                    margin-right: 6px;
+                    margin-bottom: 0;
+                }
+                &.active {
+                    background: #fff;
+                    border-top: none;
+                    &::before {
+                        content: '';
+                        width: 7px;
+                        height: 100%;
+                        position: absolute;
+                        left: 0;
+                        background: $pink;
+                    }
+                }
+                @media screen and (min-width: 540px) and (max-width: 900px) {
+                    input[type="radio"] {
+                        height: 23px;
+                        width: 23px;
+                    }
+                }
+            }
+            &::-webkit-scrollbar {
+                width: 10px;
+            }
+            &::-webkit-scrollbar-track {
+                background: transparent; 
+              }
+            &::-webkit-scrollbar-thumb {
+                background: $blue;
+                border-radius: 10px;
+            }
+        }
+    }
+    @media screen and (max-width:600px) {
+        margin-top: 1rem;
+        img {
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    }
+    @media screen and (min-width:601px)  and (max-width:900px) {
+        
+    }
+}
+
+#modal-share {
+    .modal-close {
+        position: absolute;
+        right: -8rem;
+        top: -2rem;
+        cursor: pointer;
+    }
+    .modal-dialog {
+        max-width: 664px;
+        margin-top: 5rem;
+    }
+    .modal-content {
+        border-radius: 60px 5px;
+        background: #F9F9FF;
+        border: none;
+    }
+    .modal-body {
+        padding: 45px;
+    }
+    .col-form-label {
+        font-size: 12px;
+        color: $blue;
+        font-weight: 500;
+    }
+    textarea {
+        resize: none;
+        height: 102px;
+    }
+    .rrss img {
+        margin-right: 25px;
+        cursor: pointer;
+    }
+    iframe {
+        &.chart-map {
+            width: 100%;
+            height: 375px;
+        }
+    }
+    @media screen and (max-width:900px) {
+        .modal-close {
+            top: -3rem;
+            right: 0;
+        }
+    }
+    @media screen and (max-width:600px){
+        .subtitle-chart {
+            font-size: 20px;
+            text-align: center;
+        }
+        .modal-body {
+            padding: 1rem;
+        }
+        iframe {
+            height: 260px;
+            width: 420px;
+            // &.chart-map {
+            //     width: 100%;
+            //     height: 375px;
+            // }
+        }
+    }
+}
+
+body[data-modal-open-count="2"] {
+    #modal-share___BV_modal_outer_[style*="z-index: 1040"] {
+        display: none;
+    }
+}

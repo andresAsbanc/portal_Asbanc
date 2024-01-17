@@ -1,0 +1,9 @@
+.module h2, .module caption, .inline-group h2 {
+  background: #f5f6f8 !important;
+  color: black !important;
+}
+
+.after_field_sets h2 {
+  background: #515151 !important;
+  color: white !important;
+}

@@ -1,0 +1,11 @@
+{% extends "admin/change_list.html" %}
+{% load i18n static admin_list %}
+
+{% block object-tools-items %}
+    <li>
+        <a class="historylink" id="start"
+           href="{% url 'admin:report-export-event-register' %}{{ cl.get_query_string }}">Exportar</a>
+    </li>
+
+    {{ block.super }}
+{% endblock %}
