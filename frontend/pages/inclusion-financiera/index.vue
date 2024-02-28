@@ -15,7 +15,7 @@
                                     <b-card-body class="h-100">
                                         <h3>¿Qué incluye el Sistema Nacional de Cuentas Nacionales de Inclusión Financiera?</h3>
                                         <b-card-text>
-                                        {{ 'Es el acceso y uso a los productos y servicios que ofrece el sector financiero. Conoce más aquí.' | truncate(100) }}
+                                        {{ 'Reporta indicadores de Inclusión Financiera, Salud Financiera y Contribución al desarrollo del país. Conoce más aquí.' | truncate(100) }}
                                         </b-card-text>
                                         <NuxtLink to="/inclusion-financiera/que-incluye" class="btn rounded-pill">Ver más</NuxtLink>
                                     </b-card-body>

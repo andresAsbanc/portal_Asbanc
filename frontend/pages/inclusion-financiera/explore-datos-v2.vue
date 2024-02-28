@@ -541,7 +541,8 @@ export default {
             this.indicator_data_info= {}
 
             this.dimensions = await this.$axios.$get(`/cnif/indicators/${item.id}/dimensions`)
-        
+            this.reorderDimensions();
+
             this.frequencies = await this.$axios.$get(`/cnif/indicators/${item.id}/frequencies`)
             this.frequencySelected = this.frequencies[0].id
             this.$nuxt.$loading.finish()
@@ -904,7 +905,8 @@ export default {
             })
  
 			this.dimensions = await this.$axios.$get(`/cnif/indicators/${indicatorId}/dimensions`)
-        
+            this.reorderDimensions();
+
             this.frequencies = await this.$axios.$get(`/cnif/indicators/${indicatorId}/frequencies`)
             this.frequencySelected = this.frequencies[0].id
 
@@ -959,6 +961,19 @@ export default {
                 //this.chartMap.exportToPng('my_chart.png');
             }
         },
+        reorderDimensions(){
+            var dimensionTotal = this.dimensions.find(obj => {
+                    return obj.name === "Total"
+            });
+
+            if(dimensionTotal != null){
+                this.dimensions = this.dimensions.filter(function (obj) {
+                    return obj.name !== 'Total';
+                });
+                
+                this.dimensions.push(dimensionTotal)
+            }
+        }
     },
     async mounted(){     
        
