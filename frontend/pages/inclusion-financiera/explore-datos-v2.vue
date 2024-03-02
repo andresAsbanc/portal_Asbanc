@@ -339,17 +339,19 @@
 </style>
 <script>
 import UsersMenu from '@/components/Globals/UsersMenu.vue'
-import VueApexCharts from 'vue-apexcharts'
+//import VueApexCharts from 'vue-apexcharts'
 import VueAnychart from '@/components/VueAnychart'
 import Anychart from 'anychart'
 import 'anychart/dist/js/anychart-exports.min.js'; 
-import * as dataPeru from './peru.js'
+//import * as dataPeru from './peru.js'
+import dataPeru from './peru_data'
 import loadingTemplate from '@/components/Loading'
 
 export default {
     components:{
         UsersMenu,
-        'apexchart': VueApexCharts,
+        //'apexchart': VueApexCharts,
+        [process.browser && 'apexchart']: () => import('vue-apexcharts'),
         VueAnychart,
         loadingTemplate
     },
@@ -383,7 +385,7 @@ export default {
         return {
             Anychart: Anychart,
             searchIndicator:'',
-            topcis:[],
+            topics:[],
             dimensions:[],
             frequencies:[],
             filters1:[],
@@ -679,8 +681,9 @@ export default {
             //scale.colors(['#26B2A6', '#4FC5E9', '#175EDA']);
             //this.chartMapSeries.colorScale(scale);  
             this.chartMapSeries.hovered().fill('#ddd');  
-            map.geoData(anychart.maps['peru']);
-            
+            //map.geoData(anychart.maps['peru']);
+            map.geoData(dataPeru);
+
             let legend = map.legend(true);
             map.legend().itemsSourceMode('categories').position("bottom").align("left").itemsLayout("vertical").positionMode("inside").margin(25);
  

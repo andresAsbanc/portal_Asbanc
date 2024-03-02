@@ -108,16 +108,16 @@
     
 </style>
 <script>
- 
-import VueApexCharts from 'vue-apexcharts'
+
+//import VueApexCharts from 'vue-apexcharts'
 import VueAnychart from '@/components/VueAnychart'
 import Anychart from 'anychart'
-import * as dataPeru from './peru.js'
+import dataPeru from './peru_data'
 import loadingTemplate from '@/components/Loading'
 
 export default {
     components:{ 
-        'apexchart': VueApexCharts,
+        [process.browser && 'apexchart']: () => import('vue-apexcharts'),
         VueAnychart,
         loadingTemplate
     },
@@ -273,7 +273,9 @@ export default {
 
             //series.colorScale(anychart.scales.linearColor('#deebf7', '#3182bd'));
             series.hovered().fill('#ddd');  
-            map.geoData(anychart.maps['peru']);
+             
+            //map.geoData(anychart.maps['peru']);
+            map.geoData(dataPeru);
 
             let legend = map.legend(true);
             map.legend().itemsSourceMode('categories').position("bottom").align("left").itemsLayout("vertical").positionMode("inside").margin(25);
@@ -354,6 +356,7 @@ export default {
 
         this.showChart();
         
-    },
+    }
+
 }
 </script>
