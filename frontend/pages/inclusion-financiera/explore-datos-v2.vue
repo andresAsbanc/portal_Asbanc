@@ -173,9 +173,10 @@
                         </div>
                     </div>
                     <div v-if="indicator_data.length > 0">
-                        <b-table responsive id="tbl-datos" striped hover :items="indicator_data">
+                        <!-- <b-table responsive id="tbl-datos" striped hover :items="indicator_data">
 
-                        </b-table>
+                        </b-table> -->
+                        <b-table responsive id="tbl-datos" striped hover :items="indicator_data"></b-table>
                         <!-- <button  v-if="indicator_data_info.previous" @click="loadPreviousPage" v-show="false">Previous</button>
                         <button  v-if="indicator_data_info.next" @click="loadNextPage"  v-show="false">Next</button>
 
@@ -184,7 +185,7 @@
                             {{ page }}
                             </button>
                         </div> -->
-                        <b-button-toolbar key-nav v-if="indicator_data.length > 0">
+                        <!-- <b-button-toolbar key-nav v-if="indicator_data.length > 0">
                             <b-button-group class="mx-1">
                                 <b-button v-if="indicator_data_info.previous" @click="loadPreviousPage">&lsaquo;</b-button>
                             </b-button-group>
@@ -194,7 +195,13 @@
                             <b-button-group class="mx-1">
                                 <b-button v-if="indicator_data_info.next" @click="loadNextPage">&rsaquo;</b-button>
                             </b-button-group>
-                        </b-button-toolbar>
+                        </b-button-toolbar> -->
+                        <b-pagination
+                        v-model="currentPage" limit="10" align="center"  size="sm"
+                        :total-rows="indicator_data_info.count"
+                        :per-page="pageSize"
+                        @input="getData()"
+                        ></b-pagination>
                     </div>
                 </div>
             </div>
@@ -335,7 +342,22 @@
     legend{
         color: #ffffff;
     }
-    
+
+    .page-link{
+        color: #fff;
+        background-color: #F142AF;
+        border: 1px solid #bf2284;
+    }
+    .page-item.active .page-link{
+        background-color: #001D85;
+        border-color: #001D85;
+    }
+
+    .page-item.disabled .page-link{
+        color: #fff;
+        background-color: #F142AF;
+        border-color: #bf2284;
+    }
 </style>
 <script>
 import UsersMenu from '@/components/Globals/UsersMenu.vue'
@@ -458,6 +480,7 @@ export default {
             indicator_data: [],
             indicator_data_info: {},
             pageSize:10,
+            currentPage: 1,
             chartMap: null,
             chartMapDataSet: null,
             chartMapSeries:null,
@@ -624,13 +647,13 @@ export default {
             })
  
 
-            await this.getData(1);
+            await this.getData();
             this.$nuxt.$loading.finish()
         },
-        async getData(page = 1){
+        async getData(){
             this.$nuxt.$loading.start()
-            
-            this.indicator_data_info = await this.$axios.$get(`/cnif/indicators/${this.indicatorSelected.id}/list?page=${page}&page_size=${this.pageSize}&dimension_id=${this.dimensionSelected}&frecuency_id=${this.frequencySelected}&filter1=${this.filter1Selected}&filter2=${this.filter2Selected}`)
+            console.log('page', this.currentPage)
+            this.indicator_data_info = await this.$axios.$get(`/cnif/indicators/${this.indicatorSelected.id}/list?page=${this.currentPage}&page_size=${this.pageSize}&dimension_id=${this.dimensionSelected}&frecuency_id=${this.frequencySelected}&filter1=${this.filter1Selected}&filter2=${this.filter2Selected}`)
             
             
             this.indicator_data = this.indicator_data_info.results.map(item => { 
@@ -654,7 +677,7 @@ export default {
             }
             return 0;
         },
-        loadPreviousPage() {
+        /* loadPreviousPage() {
             if (this.indicator_data_info.previous) {
                 this.getData(this.indicator_data_info.previous);
             }
@@ -663,7 +686,7 @@ export default {
             if (this.indicator_data_info.next) {
                 this.getData(this.indicator_data_info.next);
             }
-        },
+        }, */
         getChartMap(){
        
             var map = anychart.map();
@@ -765,7 +788,7 @@ export default {
             }
             
 
-            await this.getData(1);
+            await this.getData();
             this.$nuxt.$loading.finish()
         },
         async getCharMapYears(){
