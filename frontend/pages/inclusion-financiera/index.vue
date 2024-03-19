@@ -9,13 +9,13 @@
                         <b-card class="card-styling user" no-body>
                             <b-row class="h-100">
                                 <b-col sm="6" lg="12">
-                                    <b-card-img src="/images/IncF-1.png" class="rounded-0"></b-card-img>
+                                    <b-card-img src="/images/usuarios-1.png" class="rounded-0"></b-card-img>
                                 </b-col>
                                 <b-col sm="6" lg="12">
-                                    <b-card-body class="h-100">
+                                    <b-card-body>
                                         <h3>¿Qué incluye el Sistema Nacional de Cuentas Nacionales de Inclusión Financiera?</h3>
                                         <b-card-text>
-                                        {{ 'Reporta indicadores de Inclusión Financiera, Salud Financiera y Contribución al desarrollo del país. Conoce más aquí.' | truncate(100) }}
+                                            {{ 'Reporta indicadores de Inclusión Financiera, Salud Financiera y Contribución al desarrollo del país. Conoce más aquí.' | truncate(100) }}
                                         </b-card-text>
                                         <NuxtLink to="/inclusion-financiera/que-incluye" class="btn rounded-pill">Ver más</NuxtLink>
                                     </b-card-body>
@@ -25,10 +25,10 @@
                         <b-card class="card-styling user" no-body>
                             <b-row class="h-100">
                                 <b-col sm="6" lg="12">
-                                    <b-card-img src="/images/IncF-2.png" class="rounded-0"></b-card-img>
+                                    <b-card-img src="/images/usuarios-2.png" class="rounded-0"></b-card-img>
                                 </b-col>
                                 <b-col sm="6" lg="12">
-                                    <b-card-body class="h-100">
+                                    <b-card-body>
                                         <h3>Explora los datos</h3>
                                         <b-card-text>
                                             Consulte los datos de esta iniciativa en base a los indicadores establecidos. Explóralos aquí.
@@ -49,7 +49,7 @@
 </template>
 <style lang="scss">
     .title {
-        // font-size: 30px;
+        font-size: 30px;
         @media screen and (min-width:601px)  and (max-width:900px) {
             font-size: 20px;
         }
@@ -61,17 +61,13 @@
         .card-body {
             display: flex;
             flex-direction: column;
+            height: 100%;
         }
         h3 {
-            font-size: 1rem;
-            font-family: 'Roboto-flex';
-            font-weight: 700;
+            font-size: 1.2rem;
         }
         p {
-            font-size: .8rem;
             margin-bottom: 1.5rem;
-            font-family: 'Roboto-flex';
-            font-weight: 400;
         }
         @media screen and (max-width:900px) {
             max-width: 552px !important;

@@ -303,7 +303,6 @@
     .form-group {
         legend {
             color: #ffff;
-            font-family: 'Roboto-flex';
             font-size: 12px;
             font-weight: 500;
         }
@@ -322,7 +321,6 @@
     .custom-checkbox {
         .custom-control-label {
             color: #fff;
-            font-family: Roboto-flex;
             font-size: 12px;
             font-weight: 500;
             a {

@@ -1,6 +1,6 @@
 <template>
     <div class="nuxt-body">
-        <div class="bg-blue-gradient" style="overflow: hidden;" id="inclusion-financiera">
+        <div class="bg-blue-gradient" id="inclusion-financiera">
             <div class="container">
                 <UsersMenu />
                 <div class="inclusion-f-header-container">
@@ -223,7 +223,7 @@ export default {
         padding-top: 2rem;
         padding-bottom: 1rem;
         text-align: center;
-        max-width: 605px;
+        max-width: 650px;
         margin: auto;
         .title-xl {
             margin-top: 1rem;

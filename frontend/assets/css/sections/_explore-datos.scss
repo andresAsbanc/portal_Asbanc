@@ -35,6 +35,7 @@
     @media screen and (max-width:900px) {
         display: flex;
         gap: 1.5rem;
+        margin-right: 0;
         .btn {
             width: 66px;
             height: 66px;
@@ -55,14 +56,13 @@
     border: none;
     flex: 1;
     .card-body {
-        padding: 22px 22px 50px;
+        padding: 3rem 22px 50px;
     }
     .input-rounded {
         border: 1px solid $celeste;
     }
     .col-form-label {
         color: $blue;
-        font-family: Roboto-flex;
         font-size: 12px;
         font-weight: 600;
         padding-bottom: 4px;
@@ -117,10 +117,10 @@
 .indicadores {
     img {
         position: relative;
-        max-width: 228px;
+        max-width: 165px;
         margin: auto;
         display: block;
-        margin-top: -3rem;
+        margin-top: -2rem;
     }
     .title {
         padding: 0;
@@ -144,7 +144,6 @@
         }
         .col-form-label {
             color: $blue;
-            font-family: Roboto-flex;
             font-size: 12px;
             font-weight: 600;
             padding-bottom: 4px;
@@ -163,10 +162,9 @@
                 position: relative;
                 justify-content: space-between;
                 p {
-                    font-size: 10px;
+                    font-size: 11px;
                     color: $blue;
-                    font-family: Roboto-flex;
-                    line-height: 1.1;
+                    line-height: 1;
                     margin-right: 6px;
                     margin-bottom: 0;
                 }

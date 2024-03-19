@@ -35,7 +35,6 @@ p,a,span{
 
 .subtitle-yellow {
     color: #FFE65E;
-    font-family: 'Roboto-flex';
     font-size: 25px;
     font-weight: 700;
     text-align: center;
@@ -81,7 +80,6 @@ p,a,span{
 .title-xl {
     font-size: 60px;
     font-weight: 600;
-    font-family: 'Roboto-flex';
     color: $blue;
     text-transform: uppercase;
     line-height: 1;
@@ -112,8 +110,6 @@ p,a,span{
 }
 .paragraph-small {
     color: $blue;
-    font-family: 'Roboto-flex';
-    font-size: 12px;
 }
 .t-bold-600{
     font-weight: 600;

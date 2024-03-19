@@ -168,7 +168,6 @@ export default {
             width: 258px;
             text-align: center;
             color: #001D85;
-            font-family: Roboto-flex;
             position: relative;
             .close {
                 opacity: 1;

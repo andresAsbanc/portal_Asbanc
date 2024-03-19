@@ -34,7 +34,6 @@
 </template>
 <style lang="scss">
     .subtitle-chart {
-        font-family: Roboto-flex;
         font-size: 20px;
         font-weight: 700;
         color: #001D87;

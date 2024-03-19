@@ -28,7 +28,7 @@
             <div class="container">
                 <b-row class="flex-column-reverse flex-lg-row">
                     <b-col cols="12" lg="9">
-                        <div class="d-lg-flex">
+                        <div class="d-lg-flex mt-lg-4">
                             <div class="d-sm-flex align-items-sm-center align-items-lg-start justify-content-center mt-5 mt-lg-0">
                                 <div class="btns-chart">
                                     <button class="btn" :class="chartType =='line' ? 'active' : null" @click="chartType = 'line';showChart()">
@@ -264,7 +264,6 @@
         }
     }
     .subtitle-chart {
-        font-family: Roboto-flex;
         font-size: 20px;
         font-weight: 700;
         color: #001D87;
@@ -341,6 +340,7 @@
     }
     legend{
         color: #ffffff;
+        font-size: 12px !important;
     }
 
     .page-link{
@@ -459,7 +459,7 @@ export default {
                         fontWeight:  '600',
                         color:  '#263238', 
                         lineHeight: '24px',
-                        fontFamily: 'Roboto-flex'
+                        fontFamily: 'Barlow'
                     },
                 },
                 subtitle: {

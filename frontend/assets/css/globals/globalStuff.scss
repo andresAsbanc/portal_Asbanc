@@ -127,6 +127,7 @@ html {
 
 .custom-select{
     display:block;
+    font-family: "Barlow";
     &.input-rounded {
         height: 33px;
         border-radius: 20px;
@@ -253,6 +254,7 @@ html {
         border-radius: 20px;
         border: none;
         font-size: 14px;
+        font-family: "Barlow";
     }
     
 }
@@ -615,7 +617,6 @@ html {
         }
         h3 {
             font-size: 20px;
-            font-family: 'Roboto-flex';
             font-weight: 700;
             max-width: 476px;
             &::before {
@@ -629,10 +630,7 @@ html {
             }
         }
         p {
-            font-size: 12px;
-            font-family: 'Roboto-flex';
             max-width: 476px;
-            font-weight: normal;
         }
         &.no-border {
             img {
