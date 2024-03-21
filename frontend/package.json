@@ -47,7 +47,8 @@
     "vue-slick-carousel": "^1.0.5",
     "vue-social-sharing": "^3.0.7",
     "vue-video-player-videojs-7": "^7.1.1",
-    "anychart": "^8.1.0"
+    "anychart": "^8.1.0",
+		"vue-hotjar": "^1.4.0"
   },
   "devDependencies": {
     "sass": "^1.32.0",

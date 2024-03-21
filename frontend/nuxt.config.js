@@ -12,6 +12,14 @@ module.exports = {
     ],
     link: [
       { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
+    ],
+    // Add Hotjar tracking code to the head
+    script: [
+      {
+        hid: 'hotjar',
+        src: '//static.hotjar.com/c/hotjar-3913912.js?sv=6',
+        async: true
+      }
     ]
   },
   // Global CSS (https://go.nuxtjs.dev/config-css)
@@ -43,7 +51,8 @@ module.exports = {
     { src: '@/plugins/nuxt-video-player-plugin.js', ssr: false },
     { src: '@/plugins/axios.js' },
     { src: '@/plugins/vee-validate.js' },
-    {src: '@/plugins/vue-cookie-law.js', mode: 'client'}
+    { src: '@/plugins/vue-cookie-law.js', mode: 'client'},
+		{ src: '@/plugins/hotjar.js', mode: 'client'} 
   ],
 
   // Auto import components (https://go.nuxtjs.dev/config-components)
