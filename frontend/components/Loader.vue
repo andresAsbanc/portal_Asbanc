@@ -32,7 +32,7 @@
     padding-top: 200px;
     font-size: 30px;
     font-family: sans-serif;
-    z-index: 1000;
+    z-index: 10000;
     .spinner-grow{
         color:#001d85
     }

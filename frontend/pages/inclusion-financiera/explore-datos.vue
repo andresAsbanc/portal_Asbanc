@@ -3,52 +3,34 @@
         <div class="bg-blue-gradient">
             <div class="container">
                 <UsersMenu />
-                <h1 class="title">EXPLORA LOS DATOS</h1>
-                <div id="explore-datos-slider" class="dots-rounded">
-                    <VueSlickCarousel  v-bind="carruselSettings">
-                        <b-card class="card-styling info no-border">
-                            <img src="/images/icon-interes-prestamo.png">
-                            <h3>Contribución</h3>
-                            <b-card-text>
-                                Aporte de la banca y empresas financieras en el crecimiento económico del país. 
-                            </b-card-text>
-                        </b-card>
-                        <b-card class="card-styling info no-border">
-                            <img src="/images/icon-prestamo.png">
-                            <h3>Inclusión financiera</h3>
-                            <b-card-text>
-                                Acceso y uso a los productos y servicios que ofrece el sector financiero.
-                            </b-card-text>
-                        </b-card>
-                        <b-card class="card-styling info no-border">
-                            <img src="/images/salud-financiera.png">
-                            <h3>Salud financiera</h3>
-                            <b-card-text>
-                                Capacidad de gestionar el dinero para atender las obligaciones cotidianas y planificar metas a largo plazo.
-                            </b-card-text>
-                        </b-card>
-                    </VueSlickCarousel>
+                <h1 class="title-xl text-center no-border">EXPLORA LOS DATOS</h1>
+                <div class="m-auto d-md-flex justify-content-between exp-datos-filtros" style="max-width: 49rem;">
+                    <b-form-group label="Buscador">
+                        <b-form-input class="input-rounded" size="lg" placeholder="Escribe para empezar..."
+                            v-model="searchIndicator">
+                        </b-form-input>
+                    </b-form-group>
+                    <b-form-group label="Temática">
+                        <b-form-select class="input-rounded" v-model="topicSelected">
+                            <template #first>
+                                <b-form-select-option :value="0" >--Selecciona--</b-form-select-option>
+                            </template>
+                            <b-form-select-option v-for="(topic,index) in topics" :key="index" :value="topic.id">{{topic.name}}</b-form-select-option>
+                        </b-form-select>
+                    </b-form-group>
+                    <b-form-group class="align-self-end text-center">
+                        <a class="btn rounded-pill btn-yellow mt-4" @click="searchingIndicators(topicSelected, searchIndicator)">Buscar</a>
+                    </b-form-group>
                 </div>
             </div>
         </div>
         <div class="bg-sky-blue-gradient pt-5">
             <div class="container">
-                <b-row>
-                    <b-col sm="8" lg="9">
-                        <div class="d-lg-flex justify-content-between mb-4 align-items-start">
-                            <div class="text-center text-sm-left">
-                                <h6 class="subtitle-chart text-center text-sm-left">Información del indicador</h6>
-                                <p class="paragraph-small mb-0 text-center text-sm-left">Seleccione la dimensión y los filtros (si aplican), navega entre los resultados y descarga el reporte.</p>
-                            </div>
-                            <div class="d-none d-lg-block">
-                                <button :disabled="indicator_data.length == 0" class="btn rounded-pill btn-share" @click="openShareModal()">
-                                    <img src="/images/icon-share.png">
-                                    Compartir
-                                </button>
-                            </div>
-                        </div>
-                        <div class="d-lg-flex">
-                            <div class="d-sm-flex align-items-sm-center align-items-lg-start justify-content-between">
+                <b-row class="flex-column-reverse flex-lg-row">
+                    <b-col cols="12" lg="9">
+                        <div class="d-lg-flex mt-lg-4">
+                            <div class="text-center d-sm-flex align-items-center justify-content-center mt-5 mt-lg-0 flex-column justify-content-lg-start pr-sm-4">
+                                <h6 class="title pb-lg-3" style="font-size: 16px;">Elige el tipo <br class="d-none d-md-block"> de gráfico</h6>
                                 <div class="btns-chart">
                                     <button class="btn" :class="chartType =='line' ? 'active' : null" @click="chartType = 'line';showChart()">
                                         <img src="/images/icon-lineas.png">
@@ -63,47 +45,38 @@
                                         <span>Mapa</span>
                                     </button>
                                 </div>
-                                <div class="d-none d-sm-block d-lg-none ">
-                                <button  :disabled="indicator_data.length == 0" class="btn rounded-pill btn-share" @click="openShareModal()">
-                                        <img src="/images/icon-share.png">
-                                        Compartir
-                                    </button>
-                                </div>
                             </div>
                             <div class="card card-chart">
                                 <div class="card-body">
                                     <b-row>
-                                        <b-col cols="6" sm="5"  lg="3">
+                                        <b-col cols="12"  lg="3">
                                             <b-form-group label="Dimensión">
                                                 <b-form-select class="input-rounded" v-model="dimensionSelected" @change="setFiltersSelected()" >
                                                     <template #first>
-                                                        <b-form-select-option :value="0" disabled>--Seleccione--</b-form-select-option>
+                                                        <b-form-select-option :value="0" disabled>--Selecciona--</b-form-select-option>
                                                     </template>
                                                     <b-form-select-option v-for="(dimension,index) in dimensions" :key="index" :value="dimension.id">{{dimension.name}}</b-form-select-option>
                                                 </b-form-select>
                                             </b-form-group>
                                         </b-col>
-                                        <b-col cols="6" sm="5" lg="3">
+                                        <b-col cols="12" lg="3">
                                             <b-form-group label="Frecuencia">
                                                 <b-form-select class="input-rounded" v-model="frequencySelected" @change="SetFrequencySelected()" >
                                                     <template #first v-show="frequencies.count == 0">
-                                                        <b-form-select-option :value="0" disabled>--Seleccione--</b-form-select-option>
+                                                        <b-form-select-option :value="0" disabled>--Selecciona--</b-form-select-option>
                                                     </template>
                                                     <b-form-select-option v-for="(freq,index) in frequencies" :key="index" :value="freq.id">{{freq.name}}</b-form-select-option>
                                                 </b-form-select>
                                             </b-form-group>
                                         </b-col>
-                                        <b-col cols="6" sm="5" lg="6" class="d-none d-lg-block">
-                                            <div class="datos">
-                                                <p class="paragraph-small" v-if="indicatorSelected">
-                                                    <b>Nombre: </b>{{ indicatorSelected.name }} <br>
-                                                    <span v-show="false"><b>Descripción: </b>{{indicatorSelected.description}} <br></span>
-                                                    <b>Fuente: </b>{{indicatorSelected.key}}
-                                                </p>
-                                            </div> 
-                                            
-                                        </b-col>
                                     </b-row>
+                                    <div class="datos d-none">
+                                        <p class="paragraph-small" v-if="indicatorSelected">
+                                            <b>Nombre: </b>{{ indicatorSelected.name }} <br>
+                                            <span v-show="false"><b>Descripción: </b>{{indicatorSelected.description}} <br></span>
+                                            <b>Fuente: </b>{{indicatorSelected.key}}
+                                        </p>
+                                    </div> 
                                     <b-row>
                                         <b-col cols="6" sm="5" lg="3">
                                             <b-form-group label="Filtro 1" v-show="filters1.length != 0 && CONSTANTS_DIMENSION_TOTAL != dimensionSelected">
@@ -124,15 +97,6 @@
                                                     <b-form-select-option v-for="(filter,index) in filters2" :key="index" :value="filter.name">{{filter.name}}</b-form-select-option>
                                                 </b-form-select>
                                             </b-form-group>
-                                        </b-col>
-                                        <b-col cols="12" lg="3" class="d-lg-none">
-                                            <div class="datos">
-                                                <p class="paragraph-small" v-if="indicatorSelected">
-                                                    <b>Nombre: </b>{{ indicatorSelected.name }} <br>
-                                                    <span v-show="false"><b>Descripción: </b>{{indicatorSelected.description}} <br></span>
-                                                    <b>Fuente: </b>{{indicatorSelected.key}}
-                                                </p>
-                                            </div>
                                         </b-col>
                                     </b-row>
                                     <div class="content-chart" v-show="chartType != 'map'">
@@ -165,75 +129,18 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="d-blok d-sm-none mt-4">
-                            <button class="btn rounded-pill btn-share m-auto" @click="openShareModal()">
-                                <img :disabled="indicator_data.length == 0" src="/images/icon-share.png">
-                                Compartir
-                            </button>
-                        </div>
-                        <div class="d-sm-none">
-                            <div v-if="indicator_data.length > 0" class="d-lg-flex justify-content-between my-sm-4 align-items-start">
-                                <h1 class="title pb-0">DATOS</h1>
-                                <div class="btn rounded-pill btn-download mt-0 d-none d-sm-block">
-                                    Descargar 
-                                    <span>
-                                        <a @click.prevent="descargarReporte('csv')">CSV</a> 
-                                        / 
-                                        <a @click.prevent="descargarReporte('excel')">Excel</a>
-                                    </span>
-                                </div>
-                            </div>
-                            <b-button-toolbar key-nav v-if="indicator_data.length > 0">
-                                <b-button-group class="mx-1">
-                                    <b-button v-if="indicator_data_info.previous" @click="loadPreviousPage" v-show="false">&lsaquo;</b-button>
-                                </b-button-group>
-                                <b-button-group class="mx-1" v-if="indicator_data_info && indicator_data_info.count > indicator_data.length">
-                                    <b-button v-for="page in totalPages()" :key="page" @click="getData(page)">{{ page }}</b-button>
-                                </b-button-group>
-                                <b-button-group class="mx-1">
-                                    <b-button v-if="indicator_data_info.next" @click="loadNextPage"  v-show="false">&rsaquo;</b-button>
-                                </b-button-group>
-                            </b-button-toolbar>
-                        </div>
-
-                        <div class="d-sm-none text-center">
-                            <div class="btn rounded-pill btn-download mt-4 w-100">
-                                Descargar 
-                                <span>
-                                    <a @click.prevent="descargarReporte('csv')">CSV</a> 
-                                    / 
-                                    <a @click.prevent="descargarReporte('excel')">Excel</a>
-                                </span>
-                            </div>
-                        </div>
                     </b-col>
-                    <b-col sm="4" lg="3">
+                    <b-col cols="12" lg="3">
                         <div class="indicadores">
-                            <img src="/images/hombre-indicadores.png">
+                            <img src="/images/mujer-exp-datos.png">
+                            <h6 class="title">INDICADORES</h6>
                             <div class="card-indicador">
-                                <div class="card-body">
-                                    <h6 class="title">INDICADORES</h6>
-                                    <b-form-group label="Buscador">
-                                        <b-form-input class="input-rounded"  placeholder="Escribe para empezar..."
-                                            v-model="searchIndicator" @input="searchingIndicators(topicSelected, searchIndicator)">
-                                        </b-form-input>
-                                    </b-form-group>
-                                    <b-form-group label="Temática">
-                                        <b-form-select class="input-rounded" v-model="topicSelected" @change="searchingIndicators(topicSelected, searchIndicator)" >
-                                            <template #first>
-                                                <b-form-select-option :value="0" >--Seleccione--</b-form-select-option>
-                                            </template>
-                                            <b-form-select-option v-for="(topic,index) in topics" :key="index" :value="topic.id">{{topic.name}}</b-form-select-option>
-                                        </b-form-select>
-                                    </b-form-group>
-                                    <b-form-group class="mt-4" label="Título tema o sección"></b-form-group>
-                                </div>
                                 <ul>
                                     <li :class="indicatorSelected.id == indicator.id ? `active`:''" v-for="(indicator,index) in indicators" :key="index"  >
                                         <p>
-                                            <b>Nombre:<br></b>{{ indicator.name }} <br>
+                                            <b>{{ indicator.name }}</b><br>
                                             <span v-show="false"><b>Descripción:<br></b>{{  indicator.description }} <br></span><br>
-                                            <b>Fuente:<br></b>{{indicator.key}}
+                                            <b>Fuente: </b>{{indicator.key}}<br>
                                         </p>
                                         <input type="radio"  :id="`indicador` + indicator.id"   :name="`indicador` + indicator.id" 
                                                     :value="indicator.id"  @change="selectIndicator(indicator)"   
@@ -246,22 +153,32 @@
                         </div>
                     </b-col>
                 </b-row>
-                <div class="d-none d-sm-block">
-                    <div v-if="indicator_data.length > 0" class="d-lg-flex justify-content-between my-sm-4 align-items-start">
-                        <h1 class="title pb-0">DATOS</h1>
-                        <div class="btn rounded-pill btn-download mt-0 d-none d-sm-block">
-                            Descargar 
-                            <span>
-                                <a @click.prevent="descargarReporte('csv')">CSV</a> 
-                                / 
-                                <a @click.prevent="descargarReporte('excel')">Excel</a>
-                            </span>
+                <div class="mt-5">
+                    
+                    <div v-if="indicator_data.length > 0">
+                        <h1 class="title-xl text-center no-border" style="font-weight: 700;">DESCARGA LOS DATOS</h1>
+                        <p class="paragraph-small text-center" style="font-size: 14px;">Seleccione la dimensión y los filtros (si aplican), navega entre los resultados y descarga el reporte.</p>
+                        <div class="d-sm-flex justify-content-between mb-4 my-sm-5 align-items-start text-center">
+                            <div class="btn rounded-pill btn-download mt-5 mt-sm-0 mx-auto ml-sm-0">
+                                Descargar 
+                                <span>
+                                    <a @click.prevent="descargarReporte('csv')">CSV</a> 
+                                    / 
+                                    <a @click.prevent="descargarReporte('excel')">Excel</a>
+                                </span>
+                            </div>
+                            <button class="btn rounded-pill btn-share mx-auto mt-4 mt-sm-0 mr-sm-0" @click="openShareModal()">
+                                Compartir
+                                <img :disabled="indicator_data.length == 0" src="/images/icon-share.png">
+                            </button>
                         </div>
                     </div>
                     <div v-if="indicator_data.length > 0">
-                        <b-table responsive id="tbl-datos" striped hover :items="indicator_data">
+                        <!-- <b-table responsive id="tbl-datos" striped hover :items="indicator_data">
+                        <!-- <b-table responsive id="tbl-datos" striped hover :items="indicator_data">
 
-                        </b-table>
+                        </b-table> -->
+                        <b-table responsive id="tbl-datos" striped hover :items="indicator_data"></b-table>
                         <!-- <button  v-if="indicator_data_info.previous" @click="loadPreviousPage" v-show="false">Previous</button>
                         <button  v-if="indicator_data_info.next" @click="loadNextPage"  v-show="false">Next</button>
 
@@ -270,7 +187,7 @@
                             {{ page }}
                             </button>
                         </div> -->
-                        <b-button-toolbar key-nav v-if="indicator_data.length > 0">
+                        <!-- <b-button-toolbar key-nav v-if="indicator_data.length > 0">
                             <b-button-group class="mx-1">
                                 <b-button v-if="indicator_data_info.previous" @click="loadPreviousPage">&lsaquo;</b-button>
                             </b-button-group>
@@ -280,7 +197,13 @@
                             <b-button-group class="mx-1">
                                 <b-button v-if="indicator_data_info.next" @click="loadNextPage">&rsaquo;</b-button>
                             </b-button-group>
-                        </b-button-toolbar>
+                        </b-button-toolbar> -->
+                        <b-pagination
+                        v-model="currentPage" limit="10" align="center"  size="sm"
+                        :total-rows="indicator_data_info.count"
+                        :per-page="pageSize"
+                        @input="getData()"
+                        ></b-pagination>
                     </div>
                 </div>
             </div>
@@ -295,12 +218,12 @@
                         <div class="card-body pb-4">
                             <div class="datos mb-3">
                                 <p class="paragraph-small">
-                                    <b>Nombre: </b>{{indicatorSelected.name}} <br>
-                                    <b>Fuente: </b>{{indicatorSelected.key}}<br>
-                                    <b>Dimensión: </b>{{getDimensionName()}}<br>
-                                    <b>Frecuencia: </b>{{getFrequencyName()}}<br>
-                                    <span v-if="filter1Selected != '0'"><b>Filtro 1: </b>{{filter1Selected == '0' ? '-' : filter1Selected}}<br></span>
-                                    <span v-if="filter2Selected != '0'"><b>Filtro 2: </b>{{filter2Selected == '0' ? '-' : filter2Selected}}<br></span>
+                                    <b>Nombre: </b>{{indicatorSelected.name}} <br />
+                                    <b>Fuente: </b>{{indicatorSelected.key}}<br />
+                                    <b>Dimensión: </b>{{getDimensionName()}}<br />
+                                    <b>Frecuencia: </b>{{getFrequencyName()}}<br />
+                                    <span v-if="filter1Selected != '0'"><b>Filtro 1: </b>{{filter1Selected == '0' ? '-' : filter1Selected}}<br /></span>
+                                    <span v-if="filter2Selected != '0'"><b>Filtro 2: </b>{{filter2Selected == '0' ? '-' : filter2Selected}}<br /></span>
                                     <span v-if="yearSelected != 0"><b v-if="chartType=='map'">Año: </b>{{yearSelected == 0 ? '' : yearSelected}}</span>
                                     
                                 </p>
@@ -323,7 +246,7 @@
                                 <img src="/images/icon-in.png" @click="shareLinkedn();">
                             </div>
                         </div>
-                        <button class="btn rounded-pill btn-share mx-auto mt-4 mt-sm-0 mr-sm-0" v-b-modal.modal-share>
+                        <button class="btn rounded-pill btn-share mx-auto mt-4 mt-sm-0 mr-sm-0 d-none" v-b-modal.modal-share>
                             <img src="/images/icon-share.png">
                             Compartir
                         </button>
@@ -334,8 +257,15 @@
     </div>
 </template>
 <style lang="scss">
+    .exp-datos-filtros {
+        .form-control, .custom-select {
+            min-width: 170px;
+            @media screen and (min-width:900px) {
+                min-width: 237px;
+            }
+        }
+    }
     .subtitle-chart {
-        font-family: Roboto-flex;
         font-size: 20px;
         font-weight: 700;
         color: #001D87;
@@ -349,13 +279,13 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 5px 16px;
+        padding: 5px 3.6rem;
         img {
-            margin-right: 8px;
+            margin-left: 8px;
         }
     }
     .btn-download {
-        padding: 5px 16px;
+        padding: 5px 3.3rem;
         span {
             margin-left: 20px;
         }
@@ -410,21 +340,41 @@
     .apexcharts-title-text{
         margin-top: 10px;
     }
-    
+    legend{
+        color: #ffffff;
+    }
+
+    .page-link{
+        color: #fff;
+        background-color: #F142AF;
+        border: 1px solid #bf2284;
+    }
+    .page-item.active .page-link{
+        background-color: #001D85;
+        border-color: #001D85;
+    }
+
+    .page-item.disabled .page-link{
+        color: #fff;
+        background-color: #F142AF;
+        border-color: #bf2284;
+    }
 </style>
 <script>
 import UsersMenu from '@/components/Globals/UsersMenu.vue'
-import VueApexCharts from 'vue-apexcharts'
+//import VueApexCharts from 'vue-apexcharts'
 import VueAnychart from '@/components/VueAnychart'
 import Anychart from 'anychart'
 import 'anychart/dist/js/anychart-exports.min.js'; 
-import * as dataPeru from './peru.js'
+//import * as dataPeru from './peru.js'
+import dataPeru from './peru_data'
 import loadingTemplate from '@/components/Loading'
 
 export default {
     components:{
         UsersMenu,
-        'apexchart': VueApexCharts,
+        //'apexchart': VueApexCharts,
+        [process.browser && 'apexchart']: () => import('vue-apexcharts'),
         VueAnychart,
         loadingTemplate
     },
@@ -458,7 +408,7 @@ export default {
         return {
             Anychart: Anychart,
             searchIndicator:'',
-            topcis:[],
+            topics:[],
             dimensions:[],
             frequencies:[],
             filters1:[],
@@ -510,7 +460,7 @@ export default {
                         fontWeight:  '600',
                         color:  '#263238', 
                         lineHeight: '24px',
-                        fontFamily: 'Roboto-flex'
+                        fontFamily: 'Barlow'
                     },
                 },
                 subtitle: {
@@ -531,6 +481,7 @@ export default {
             indicator_data: [],
             indicator_data_info: {},
             pageSize:10,
+            currentPage: 1,
             chartMap: null,
             chartMapDataSet: null,
             chartMapSeries:null,
@@ -616,7 +567,8 @@ export default {
             this.indicator_data_info= {}
 
             this.dimensions = await this.$axios.$get(`/cnif/indicators/${item.id}/dimensions`)
-        
+            this.reorderDimensions();
+
             this.frequencies = await this.$axios.$get(`/cnif/indicators/${item.id}/frequencies`)
             this.frequencySelected = this.frequencies[0].id
             this.$nuxt.$loading.finish()
@@ -685,24 +637,37 @@ export default {
 
             this.$refs.chartLine.updateOptions({
                 xaxis: {
-                    categories: this.chart_data.map(item => { return item.month + '-' + item.year })
+                    categories: this.chart_data.map(item => { return item.month + '-' + item.year }),
+                },
+                yaxis: {
+                    //decimalsInFloat:1
                 },
                 title:{
                     text:[`Indicador:`,`${this.indicatorSelected.name.trim()}`]
                 },
                 subtitle:{
                     text: `Fuente: ${this.indicatorSelected.key}`
-                }
+                },
+                grid: {
+                    padding: {
+                        bottom: 0
+                    }
+                },
+                /*dataLabels: {
+                    formatter: function (val, opts) {
+                        return val <= 3 ? val : val.toFixed(1)
+                    },
+                }*/
             })
  
 
-            await this.getData(1);
+            await this.getData();
             this.$nuxt.$loading.finish()
         },
-        async getData(page = 1){
+        async getData(){
             this.$nuxt.$loading.start()
-            
-            this.indicator_data_info = await this.$axios.$get(`/cnif/indicators/${this.indicatorSelected.id}/list?page=${page}&page_size=${this.pageSize}&dimension_id=${this.dimensionSelected}&frecuency_id=${this.frequencySelected}&filter1=${this.filter1Selected}&filter2=${this.filter2Selected}`)
+            console.log('page', this.currentPage)
+            this.indicator_data_info = await this.$axios.$get(`/cnif/indicators/${this.indicatorSelected.id}/list?page=${this.currentPage}&page_size=${this.pageSize}&dimension_id=${this.dimensionSelected}&frecuency_id=${this.frequencySelected}&filter1=${this.filter1Selected}&filter2=${this.filter2Selected}`)
             
             
             this.indicator_data = this.indicator_data_info.results.map(item => { 
@@ -726,7 +691,7 @@ export default {
             }
             return 0;
         },
-        loadPreviousPage() {
+        /* loadPreviousPage() {
             if (this.indicator_data_info.previous) {
                 this.getData(this.indicator_data_info.previous);
             }
@@ -735,7 +700,7 @@ export default {
             if (this.indicator_data_info.next) {
                 this.getData(this.indicator_data_info.next);
             }
-        },
+        }, */
         getChartMap(){
        
             var map = anychart.map();
@@ -753,8 +718,9 @@ export default {
             //scale.colors(['#26B2A6', '#4FC5E9', '#175EDA']);
             //this.chartMapSeries.colorScale(scale);  
             this.chartMapSeries.hovered().fill('#ddd');  
-            map.geoData(anychart.maps['peru']);
-            
+            //map.geoData(anychart.maps['peru']);
+            map.geoData(dataPeru);
+
             let legend = map.legend(true);
             map.legend().itemsSourceMode('categories').position("bottom").align("left").itemsLayout("vertical").positionMode("inside").margin(25);
  
@@ -836,7 +802,7 @@ export default {
             }
             
 
-            await this.getData(1);
+            await this.getData();
             this.$nuxt.$loading.finish()
         },
         async getCharMapYears(){
@@ -979,7 +945,8 @@ export default {
             })
  
 			this.dimensions = await this.$axios.$get(`/cnif/indicators/${indicatorId}/dimensions`)
-        
+            this.reorderDimensions();
+
             this.frequencies = await this.$axios.$get(`/cnif/indicators/${indicatorId}/frequencies`)
             this.frequencySelected = this.frequencies[0].id
 
@@ -1034,6 +1001,19 @@ export default {
                 //this.chartMap.exportToPng('my_chart.png');
             }
         },
+        reorderDimensions(){
+            var dimensionTotal = this.dimensions.find(obj => {
+                    return obj.name === "Total"
+            });
+
+            if(dimensionTotal != null){
+                this.dimensions = this.dimensions.filter(function (obj) {
+                    return obj.name !== 'Total';
+                });
+                
+                this.dimensions.push(dimensionTotal)
+            }
+        }
     },
     async mounted(){     
        

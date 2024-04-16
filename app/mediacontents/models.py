@@ -1010,12 +1010,12 @@ class Event(AbstractSEO):
     @property
     def register_date_internal(self, format_date="%d/%m/%Y"):
         return self.eventprogram_set.first().eventprogramday_set.first().register_date.strftime(
-            format_date) if self.eventprogram_set.exists() and self.eventprogram_set.first().eventprogramday_set.first() else None
+            format_date) if self.eventprogram_set.exists() else None
 
     @property
     def register_date_internalv2(self, format_date="%Y-%m-%d"):
         return self.eventprogram_set.first().eventprogramday_set.first().register_date.strftime(
-            format_date) if self.eventprogram_set.exists() and self.eventprogram_set.first().eventprogramday_set.first() else None
+            format_date) if self.eventprogram_set.exists() else None
 
     class Meta:
         verbose_name = u'Eventos'

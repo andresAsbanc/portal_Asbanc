@@ -4,16 +4,16 @@
             <div class="container">
                 <UsersMenu />
                 <div class="inclusion-f-header-container">
-                    <h6 class="subtitle-yellow mb-0">¿Qué incluye el Sistema Nacional de Cuentas Nacionales de Inclusión Financiera?</h6>
+                    <h6 class="subtitle-yellow mb-0">¿Qué incluye el Sistema Nacional de Cuentas Nacionales de Inclusión Financiera (CNIF)?</h6>
                 </div>
             </div>
         </div>
-        <div class="bg-gray rounded-0">
+        <div class="bg-gray-gradient">
             <div class="container">
                 <div class="inclusion-f-header" id="salud-financiera">
                     <img src="/images/mujer-1.png" style="max-width: 100%;">
                     <h1 class="title-xl">inclusión Financiera</h1>
-                    <p class="paragraph-small"><b>Es el acceso y uso a los productos y servicios</b> que ofrece el sector financiero. El acceso y uso de los servicios financieros permite financiar las metas para lograr alcanzarlas.</p>
+                    <p class="paragraph-small"><b>La inclusión financiera es el acceso y uso a los productos y servicios</b> que ofrece el sector financiero, permitiendo financiar las metas de las personas para lograr alcanzarlas.</p>
                 </div>
                 <b-collapse id="collapse-1" class="mt-4 mt-lg-5" v-model="collapse1">
                     <div class="banked-clients card-deck pt-0">
@@ -45,7 +45,7 @@
                 <div class="inclusion-f-header" id="salud-financiera">
                     <img src="/images/mujer-2.png" style="max-width: 100%;">
                     <h1 class="title-xl">Salud Financiera</h1>
-                    <p class="paragraph-small">Es la capacidad de gestionar el dinero para atender <br> las obligaciones cotidianas actuales y planificar metas financieras a largo plazo, sin poner en riesgo su estabilidad financiera.</p>
+                    <p class="paragraph-small">Es la capacidad de gestionar el dinero para atender las obligaciones <br> cotidianas actuales y planificar metas financieras a largo plazo, <br>sin poner en riesgo su estabilidad financiera.</p>
                 </div>
                 <b-collapse id="collapse-2" class="mt-4 mt-lg-5" v-model="collapse2">
                     <b-card class="card-styling info complete">
@@ -134,7 +134,7 @@
                     <div class="btn_expand__line btn_expand__line__1" :class="collapse2 ? 'expanded' : null"></div>
                     <div class="btn_expand__line btn_expand__line__2" :class="collapse2 ? 'expanded' : null"></div>
                 </b-button>
-                <div class="inclusion-f-header" id="contribucion">
+                <div class="inclusion-f-header" id="columnaZoyla">
                     <img src="/images/mujer-3.png" style="max-width: 100%;">
                     <h1 class="title-xl">Contribución</h1>
                     <p class="paragraph-small">La contribución del sector financiero es el aporte de la banca y empresas financieras en el crecimiento económico del país.</p>
@@ -190,15 +190,41 @@
 import UsersMenu from '@/components/Globals/UsersMenu.vue'
 export default {
     components:{
-        UsersMenu     
+        UsersMenu
     },
     data() {
       return {
+        zoila_articles_offset:0,
+        zoila_articles_limit:3,
+        zoyla_articles_data:[], 
+        zoila_articles_url: `/zoyla/articles/?offset=${this.zoila_articles_offset}&limit=${this.zoila_articles_limit}`,
         collapse1: false,
         collapse2: false,
-        collapse3: false
+        collapse3: false,
+        collapse4: false,
       }
-    }
+    },
+    async mounted(){     
+       
+       this.getZoilaArticles(this.zoila_articles_url);
+        
+   },
+   methods:{
+       async getZoilaArticles(urlPage){     
+           this.$nextTick(() => {
+               this.$nuxt.$loading.start()
+           })
+          
+           this.isEmpty = false;         
+            
+           var data_articles =   await this.$axios.$get(urlPage)
+
+           this.zoyla_articles_data = this.zoyla_articles_data.concat(data_articles.results);
+           this.isEmpty = (this.zoyla_articles_data.length == 0) ? true : false
+           this.zoila_articles_url = data_articles.next
+           this.$nuxt.$loading.finish()
+       },
+   }
 }
 </script>
 

@@ -1,23 +1,27 @@
 <template>
     <div>
-        <div class="users-menu d-none d-sm-flex justify-content-center">
+        <div class="users-menu d-none d-lg-flex justify-content-center">
             <ul>
                 <li><a href="javascript:;" @click="showTutorial = true">¿Cómo iniciar?</a></li>
                 <li :class="showTutorial && step == 0 ? 'active' : null">
-                    <NuxtLink to="/inclusion-financiera/que-incluye">¿Qué incluye el Sistema Nacional de Cuentas Nacionales de Inclusión Financiera?</NuxtLink>
+                    <NuxtLink to="/inclusion-financiera/que-incluye">¿Qué incluye el Sistema Nacional de Cuentas Nacionales de Inclusión Financiera (CNIF)?</NuxtLink>
                 </li>
-                <li :class="showTutorial && step == 1 ? 'active' : null"><NuxtLink to="/inclusion-financiera/explore-datos-v2">Explora los datos</NuxtLink></li>
-                <li :class="showTutorial && step == 2 ? 'active' : null"><a target="_blank" href="https://centroatencionasbanc.freshdesk.com/support/tickets/new?ticket_form=formulario_persona_jur%C3%ADdica">Contacto y buzón de sugerencias</a></li>
+                <li :class="showTutorial && step == 1 ? 'active' : null"><NuxtLink to="/inclusion-financiera/explore-datos">Explora los datos</NuxtLink></li>
+                <!-- <li :class="showTutorial && step == 2 ? 'active' : null" v-show="false"><a target="_blank" href="https://centroatencionasbanc.freshdesk.com/support/tickets/new?ticket_form=formulario_persona_jur%C3%ADdica">Contacto y buzón de sugerencias</a></li> -->
+                <li :class="showTutorial && step == 2 ? 'active' : null"><NuxtLink to="/inclusion-financiera/foro">Foro</NuxtLink></li>
+                <li :class="showTutorial && step == 3 ? 'active' : null"><NuxtLink to="/inclusion-financiera/columna-zoyla">La columna de Zoyla</NuxtLink></li>
             </ul>
         </div>
-        <div class="filter-year align-self-center align-self-sm-end text-center p-sm-4 pr-sm-5 ml-auto d-sm-none" style="max-width:max-content">
+        <div class="filter-year align-self-center align-self-lg-end text-center p-lg-4 pr-lg-5 ml-auto d-lg-none" style="max-width:max-content">
             <b-button v-b-toggle.inc-f-menu variant="link" style="z-index: 10;"><img src="/images/arrow-down-white.svg" alt=""></b-button>
             <b-collapse id="inc-f-menu" class="mt-2" style="min-width: 16rem;">
                 <b-card>                            
                     <b-button size="sm" @click="showTutorial = true" v-b-toggle.inc-f-menu >¿Cómo iniciar?</b-button>
                     <b-button size="sm" to="/inclusion-financiera/que-incluye" >¿Qué incluye el Sistema Nacional de Cuentas Nacionales de Inclusión Financiera?</b-button>  
-                    <b-button size="sm" to="/inclusion-financiera/explore-datos-v2">Explora los datos</b-button>
-                    <b-button size="sm" to="/inclusion-financiera/contacto">Contacto y buzón de sugerencias</b-button>                                      
+                    <b-button size="sm" to="/inclusion-financiera/explore-datos">Explora los datos</b-button>
+                    <!-- <b-button size="sm" to="/inclusion-financiera/contacto" v-show="false">Contacto y buzón de sugerencias</b-button>    -->
+                    <b-button size="sm" to="/inclusion-financiera/foro">Foro</b-button>   
+                    <b-button size="sm" to="/inclusion-financiera/columna-zoyla">La columna de Zoyla</b-button>                                      
                 </b-card>                                                                               
             </b-collapse>
         </div>
@@ -38,8 +42,12 @@
                         <p>En esta sección puedes consultar los indicadores que muestra datos de diversas temáticas</p>
                     </div>
                     <div>
-                        <h6>Contacto y sugerencias</h6>
-                        <p>En esta sección puedes compartirnos tus consultas o comentarios para ser atendidos</p>
+                        <h6>Foro</h6>
+                        <p>Detalle de Foro</p>
+                    </div>
+                    <div>
+                        <h6>La columna de Zoyla</h6>
+                        <p>Texto</p>
                     </div>
                 </VueSlickCarousel>
             </div>
@@ -86,7 +94,7 @@ export default {
                     font-weight: 600;
                     text-decoration: none;
                     padding-bottom: 5px;
-                    &.nuxt-link-exact-active {
+                    &.nuxt-link-active {
                         border-bottom: 1px solid #fff;
                     }
                 }
@@ -138,10 +146,20 @@ export default {
         }
         &.step-2 {
             flex-direction: row-reverse;
-            left: calc(50% - 6rem);
-            top: 18rem;
+            left: calc(50% - 4rem);
+            top: 20rem;
             .arrow {
-                top: -6rem;
+                top: -8rem;
+                margin-right: 0;
+                margin-left: 1rem;
+            }
+        }
+        &.step-3 {
+            flex-direction: row-reverse;
+            left: calc(50% - 1rem);
+            top: 15.5rem;
+            .arrow {
+                top: -4rem;
                 margin-right: 0;
                 margin-left: 1rem;
             }

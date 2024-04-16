@@ -26,6 +26,7 @@
     "@nuxtjs/moment": "^1.6.1",
     "@nuxtjs/recaptcha": "^1.0.4",
     "@nuxtjs/sitemap": "^2.4.0",
+    "anychart": "^8.1.0",
     "apexcharts": "^3.44.0",
     "bootstrap": "^4.5.2",
     "bootstrap-vue": "^2.17.3",
@@ -43,12 +44,11 @@
     "vue-apexcharts": "^1.6.2",
     "vue-awesome-swiper": "4.1.1",
     "vue-cookie-law": "^1.13.3",
+    "vue-hotjar": "^1.4.0",
     "vue-multilevel-accordion": "^1.0.8",
     "vue-slick-carousel": "^1.0.5",
     "vue-social-sharing": "^3.0.7",
-    "vue-video-player-videojs-7": "^7.1.1",
-    "anychart": "^8.1.0",
-		"vue-hotjar": "^1.4.0"
+    "vue-video-player-videojs-7": "^7.1.1"
   },
   "devDependencies": {
     "sass": "^1.32.0",

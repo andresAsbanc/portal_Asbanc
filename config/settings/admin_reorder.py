@@ -230,4 +230,33 @@ ADMIN_CONFIG = (
 
         ],
     },
+
+    {
+        'app': 'foro', "label": "Foro (Blogs)", 
+        'models': [
+            {
+                'model': 'foro.PostCategory',
+                'label': u'Post Categorías',
+            },
+            {
+                'model': 'foro.Post',
+                'label': u'Foro Post',
+            },
+            {
+                'model': 'foro.Comment',
+                'label': u'Foro Comentarios',
+            },
+        ],
+    },
+
+    {
+        'app': 'zoila', "label": "Zoyla",
+        'models': [
+            {
+                'model': 'zoila.Article',
+                'label': u'Árticulo',
+            },
+
+        ],
+    },
 )

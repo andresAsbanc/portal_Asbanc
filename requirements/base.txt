@@ -88,3 +88,6 @@ openpyxl==3.0.3
 
 # SECRET
 django-encrypted-secrets==0.9.9
+
+# DJANGO AUTOSLUG
+django-autoslug==1.9.9

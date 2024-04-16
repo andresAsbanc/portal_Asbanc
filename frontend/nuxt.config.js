@@ -51,8 +51,8 @@ module.exports = {
     { src: '@/plugins/nuxt-video-player-plugin.js', ssr: false },
     { src: '@/plugins/axios.js' },
     { src: '@/plugins/vee-validate.js' },
-    { src: '@/plugins/vue-cookie-law.js', mode: 'client'},
-		{ src: '@/plugins/hotjar.js', mode: 'client'} 
+    {src: '@/plugins/vue-cookie-law.js', mode: 'client'},
+    {src: '@/plugins/hotjar.js', mode: 'client'} 
   ],
 
   // Auto import components (https://go.nuxtjs.dev/config-components)
@@ -86,8 +86,8 @@ module.exports = {
   },
   recaptcha: {
     hideBadge: false,
-    siteKey: '6LcV1hkaAAAAAJCbKAWGCl8sG5vzk-WKF7O9opEL',
-    //siteKey: '6LcIEtgoAAAAAAIm6mOqX4Qh0xGY_nFb84Om0yUP',
+    //siteKey: '6LcV1hkaAAAAAJCbKAWGCl8sG5vzk-WKF7O9opEL', //ASBANC KEY
+    siteKey: '6LcIEtgoAAAAAAIm6mOqX4Qh0xGY_nFb84Om0yUP', //ITSIGHT KEY
     version: 2,
     size: 'normal' // Size: 'compact', 'normal', 'invisible' 
   },
@@ -111,7 +111,7 @@ module.exports = {
       'estadisticas-del-sector',      
       'noticia',  
       'nuestra-asociacion',
-
+      'inclusion-financiera',
     ]
   },
   router: {    

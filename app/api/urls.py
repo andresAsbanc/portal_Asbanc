@@ -1,5 +1,8 @@
 from django.urls import path
 from app.data_cnif.api.views import  GenerarReporteCNIF_CSV, GenerarReporteCNIF_Excel, IndicatorChartList, IndicatorChartListYears, IndicatorChartMapView, IndicatorChartView, IndicatorsByTopicListView, IndicatorsDimensionFilters1ListView, IndicatorsDimensionFilters2ListView, IndicatorsDimensionsListView, IndicatorsFrequencyListView, IndicatorsListView, SendContactEmail, SubTopicListView, SubTopicsByTopicListView, TopicListView
+from app.foro.api.views import CreatePostFileAPIView, ListAllPostCategoriesAPIView, ListPostAPIView, CreatePostAPIView, DetailPostAPIView, CreateCommentAPIView, \
+    DetailCommentAPIView, CreateCommentBySlugAPIView, ListCommentAPIView, ListAllCommentAPIView, \
+    ListCommentBySlugAPIView, AddLikeToPostAPIView, AddLikeToCommentAPIView, ListPostFiltersAPIView, ListPostsInfoAPIView
 from app.ourassociations.api.views import AboutListViews, RegulationsListViews, UnionActivitiesViews
 from app.service.api.views import TypeListViews, ServicesListViews, ContactsCreateView
 from app.banked_customers.api.views import ThemeBankedListView, SubThemeBankedListView, TipsBankedListView
@@ -13,6 +16,7 @@ from app.cms.api.views import (HomeView, ContactView, OtherPageView, GlossaryVie
 
 from app.extra.api.views import ComplaintBookListView, SEOListView, ComplaintBookListFileView
 from app.commons.api.views import AbstractSEOView
+from app.zoila.api.views import DetailZoylaArticleAPIView, ListZoylaArticlesAPIView
 
 app_name = 'api'
 
@@ -67,6 +71,8 @@ urlpatterns = [
     # ComplaintBook
     path('complain-book/', ComplaintBookListView.as_view(), name='complain-book-view'),
     path('complain-book/file/<str:filename>/<str:uuid>/', ComplaintBookListFileView.as_view(), name='complain-book-file-view'),
+  
+    
 
     # SEO
     path('seo/', SEOListView.as_view(), name='seo-view'),
@@ -100,5 +106,31 @@ urlpatterns = [
     path('cnif/indicators/<int:id>/report/csv', GenerarReporteCNIF_CSV.as_view(), name='indicators-report-csv'),
 
  
-    path('cnif/contact/', SendContactEmail.as_view(), name='send_email')
+    path('cnif/contact/', SendContactEmail.as_view(), name='send_email'),
+
+    # Foro - REST endpoint
+    #path('posts/', ListPostAPIView.as_view(), name="post_list_view"),
+    path('posts/', ListPostFiltersAPIView.as_view(), name="post_list_filters_view"),
+    path('posts/<str:slug>/', DetailPostAPIView.as_view(), name="post_detail_view"),
+    #path('posts/create/', CreatePostAPIView.as_view(), name="post_create_view"),
+    #path('posts/create', CreatePostAPIView.as_view(), name="post_create_view"),
+    path('posts/create/file/', CreatePostFileAPIView.as_view(), name="post_create_view_file"),
+    
+
+    path("posts/comments/", ListAllCommentAPIView.as_view(), name="list_all_comments"),
+    path("posts/<int:id_>/comments/", ListCommentAPIView.as_view(), name="list_post_comments"),
+    path("posts/<str:slug>/comments/", ListCommentBySlugAPIView.as_view(), name="list_post_comments_by_slug"),
+    path("posts/<int:id_>/comments/create/", CreateCommentAPIView.as_view(), name="create_comment"),
+    path("posts/<str:slug>/comments/create/", CreateCommentBySlugAPIView.as_view(), name="create_comment_by_slug"),
+    path("posts/<str:slug>/comments/<int:id>/", DetailCommentAPIView.as_view(), name="comment_detail"),
+    path('posts/<int:id_>/add_like/', AddLikeToPostAPIView.as_view(), name="post_add-like_view"),
+    path('posts/comments/<int:id_>/add_like/', AddLikeToCommentAPIView.as_view(), name="post_add_comment_like_view"),
+
+    path("posts/categories", ListAllPostCategoriesAPIView.as_view(), name="list_all_post_categories"),
+    path("posts/summary", ListPostsInfoAPIView.as_view(), name="list_posts_summary_info"),
+    path('posts/summary', ListPostsInfoAPIView.as_view(), name='contact-view'),
+    
+    # Zoila - REST endpoint
+    path('zoyla/articles/', ListZoylaArticlesAPIView.as_view(), name="zoyla_article_list_view"),
+    path('zoyla/articles/<str:slug>/', DetailZoylaArticleAPIView.as_view(), name="zoyla_article_detail_view"), 
 ]

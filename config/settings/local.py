@@ -17,7 +17,7 @@ TEMP_URL = get_secret("TEMP_URL")
 
 #ALLOWED_HOSTS = [f"{TEMP_URL}"]
 
-ALLOWED_LIST = [f"{URL_FRONTEND}", f"{URL_BACKEND}", f"www.{URL_FRONTEND}", "localhost","asbanc.com.pe", "asbanc.cnif-cms-dev.cloudapp.pe"]
+ALLOWED_LIST = [f"{URL_FRONTEND}", f"{URL_BACKEND}", f"www.{URL_FRONTEND}", "localhost","asbanc.com.pe", "asbanc.cnif-cms-dev.cloudapp.pe", "127.0.0.1"]
 ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=ALLOWED_LIST)
 
 # CACHES

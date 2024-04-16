@@ -1,6 +1,9 @@
 html {
     scroll-behavior: smooth;
 }
+body {
+    font-family: "Barlow";
+}
 .img-border{
     border-radius:60px 0px 0px 0px;  
 }
@@ -94,7 +97,7 @@ html {
 }
 
 .bg-blue-gradient {
-    background: linear-gradient(104deg, #175EDA 5.96%, #042388 130.28%);
+    background: $blue-2;
     padding-top:100px!important;
     padding-bottom: 50px;
     .title, .title-xl {
@@ -256,8 +259,18 @@ html {
         font-size: 14px;
         font-family: "Barlow";
     }
-    
 }
+.custom-file {
+    &.input-rounded {
+        .custom-file-label {
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+            height: 33px;
+        }
+    }
+}
+
 .custom-select{
     height:46px;
     &.invalid-input{        
@@ -582,7 +595,6 @@ html {
         background-color:$blue;
     }
 }
-
 .card.card-styling{
     &:active,&:focus{   
         @media screen and (max-width:1200px){
@@ -616,7 +628,6 @@ html {
             width: 50px;
         }
         h3 {
-            font-size: 20px;
             font-weight: 700;
             max-width: 476px;
             &::before {
@@ -695,6 +706,42 @@ html {
     }
 }
 
+#collapse-4 {
+    &.collapsing {
+        transition: height .8s ease;
+    }
+}
+.card-zoyla {
+    max-width: 753px !important;
+    .img-card {
+        height: 305px;
+        width: 100%;
+        margin-bottom: 3rem;
+        background-size: contain !important;
+        background-repeat: no-repeat !important;
+        border-radius: 60px 5px;
+        background-position: center !important;
+    }
+    h3,p {
+        max-width: 100% !important;
+    }
+    h3::after {
+        content: "";
+        width: 37px;
+        height: 5px;
+        border-radius: 6px;
+        background: $yellow;
+        display: block;
+        margin: 3rem auto 2rem;
+    }
+    @media screen and (max-width:600px) {
+        .img-card {
+            height: 150px;
+            margin-bottom: 2rem;
+            border-radius: 20px 5px;
+        }
+    }
+}
 
 
 //colores de tabs
@@ -1072,6 +1119,11 @@ html {
             }
         }
     }
+}
+.bg-gray-gradient {
+    background: linear-gradient(87deg, #E9EFFE 5.03%, #FBFBFF 99.08%);
+    stroke: #F5F5FE;
+    padding:3% 0 3%;
 }
 
 .steps-accordion{
@@ -1789,6 +1841,7 @@ html {
                 .btn-secondary{
                     color:white;
                     font-weight: 300;
+                    width: 100%;
                     
                     &.overline{
                         position: relative;
