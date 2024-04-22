@@ -433,8 +433,16 @@ export default {
                         enabled: false
                     }
                 },
+              
                 dataLabels: {
-                    enabled: true
+                    enabled: true,
+                    formatter: function (val, opts) {
+
+                        if(val != null){
+                            return new Intl.NumberFormat('es-PE' , {minimumFractionDigits: 2}).format(val)
+                        }
+                        return  val;
+                    },
                 },
                 stroke: {
                     curve: 'straight'
@@ -529,7 +537,8 @@ export default {
             },
             chartMapYears:[],
             shareLink:"",
-            shareEmbedCode:""
+            shareEmbedCode:"",
+            decimalFormatter: new Intl.NumberFormat('es-PE' , {minimumFractionDigits: 2})
         }
     },
     methods:{
@@ -635,6 +644,7 @@ export default {
                 data: this.chart_data.map(item => { return item.value })
             }])
 
+            self = this;
             this.$refs.chartLine.updateOptions({
                 xaxis: {
                     categories: this.chart_data.map(item => { return item.month + '-' + item.year }),
@@ -653,11 +663,7 @@ export default {
                         bottom: 0
                     }
                 },
-                /*dataLabels: {
-                    formatter: function (val, opts) {
-                        return val <= 3 ? val : val.toFixed(1)
-                    },
-                }*/
+                
             })
  
 

@@ -143,7 +143,17 @@ export default {
                     }
                 },
                 dataLabels: {
-                    enabled: true
+                    enabled: true,
+                    formatter: function (val, opts) {
+
+                        if(val != null){
+                            return new Intl.NumberFormat('es-PE' , {minimumFractionDigits: 2}).format(val)
+                        }
+                        return  val;
+                    },
+                    /*style: {
+                        fontSize: '10px' , fontWeight:500
+                    }*/
                 },
                 stroke: {
                     curve: 'straight'
@@ -211,7 +221,7 @@ export default {
                             {"id":"PE.IC","name":"ica"},
                             {"id":"PE.JU","name":"junín"},
                             {"id":"PE.148","name":"lima"}],
-           
+            decimalFormatter: new Intl.NumberFormat('es-PE' , {minimumFractionDigits: 2})
         }
     },
     methods:{
@@ -224,7 +234,7 @@ export default {
                 name: 'Valor',
                 data: chart_data.map(item => { return item.value })
             }])
-
+            
             this.$refs.chartLine.updateOptions({
                 xaxis: {
                     categories: chart_data.map(item => { return item.month + '-' + item.year })
@@ -235,7 +245,8 @@ export default {
                 },
                 subtitle:{
                     text: `Fuente: ${this.indicatorSelected.key}`
-                }
+                },
+                 
             })
  
             //this.$nuxt.$loading.finish()
