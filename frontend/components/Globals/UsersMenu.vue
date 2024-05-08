@@ -33,21 +33,21 @@
                 <img class="close" src="/images/icon-close.svg" @click="showTutorial = false; step = 0">
                 <VueSlickCarousel @afterChange="stepChange" ref="slickTutorial" :arrows="false" :dots="true" 
                         :autoplay="true"  :autoplaySpeed="5000" :infinite="false" >
-                    <div>
+                    <div class="d-flex flex-column h-100">
                         <h6>¿Qué es?</h6>
-                        <p>En esta sección encontrarás los conceptos clave del Sistema Nacional de Cuentas de Inclusión Financiera</p>
+                        <p>En esta sección encontrarás los conceptos claves del Sistema Nacional de Cuentas de Inclusión Financiera.</p>
                     </div>
-                    <div>
+                    <div class="d-flex flex-column h-100">
                         <h6>Explora los datos</h6>
-                        <p>En esta sección puedes consultar los indicadores que muestra datos de diversas temáticas</p>
+                        <p>En esta sección puedes consultar los indicadores que muestran datos de diversas temáticas.</p>
                     </div>
-                    <div>
+                    <div class="d-flex flex-column h-100">
                         <h6>Foro</h6>
-                        <p>Detalle de Foro</p>
+                        <p>Ingresa y comparte temas de interés sobre Inclusión Financiera.</p>
                     </div>
-                    <div>
+                    <div class="d-flex flex-column h-100">
                         <h6>La columna de Zoyla</h6>
-                        <p>Texto</p>
+                        <p>Revisa la columna de Inclusión y Educación Financiera de Zoyla Chamba.</p>
                     </div>
                 </VueSlickCarousel>
             </div>
@@ -204,7 +204,11 @@ export default {
                 font-size: 12px;
                 font-weight: 500;
                 line-height: 1;
-                margin-bottom: 0;
+                margin-bottom: 6px;
+                flex: 1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
             }
         }
         .slick-slider {

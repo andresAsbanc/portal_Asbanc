@@ -13,7 +13,7 @@
                 <div class="inclusion-f-header" id="salud-financiera">
                     <img src="/images/mujer-1.png" style="max-width: 100%;">
                     <h1 class="title-xl">inclusión Financiera</h1>
-                    <p class="paragraph-small"><b>La inclusión financiera es el acceso y uso a los productos y servicios</b> que ofrece el sector financiero, permitiendo financiar las metas de las personas para lograr alcanzarlas.</p>
+                    <p class="paragraph-small"><b>La inclusión financiera es el acceso y uso de los productos y servicios</b> que ofrece el sector financiero, permitiendo financiar las metas de las personas para lograr alcanzarlas.</p>
                 </div>
                 <b-collapse id="collapse-1" class="mt-4 mt-lg-5" v-model="collapse1">
                     <div class="banked-clients card-deck pt-0">
@@ -45,7 +45,7 @@
                 <div class="inclusion-f-header" id="salud-financiera">
                     <img src="/images/mujer-2.png" style="max-width: 100%;">
                     <h1 class="title-xl">Salud Financiera</h1>
-                    <p class="paragraph-small">Es la capacidad de gestionar el dinero para atender las obligaciones <br> cotidianas actuales y planificar metas financieras a largo plazo, <br>sin poner en riesgo su estabilidad financiera.</p>
+                    <p class="paragraph-small">Es la <b>capacidad de gestionar el dinero</b> para atender las obligaciones <br> cotidianas actuales y planificar metas financieras a largo plazo, <br>sin poner en riesgo su estabilidad financiera.</p>
                 </div>
                 <b-collapse id="collapse-2" class="mt-4 mt-lg-5" v-model="collapse2">
                     <b-card class="card-styling info complete">
@@ -89,7 +89,7 @@
                                 <img src="/images/planificacion-financiera.png">
                                 <h3>Planificación financiera</h3>
                                 <b-card-text>
-                                    Es el proceso de establecer e identificar metas para gestionar el dinero de forma adecuada.
+                                    Es el proceso de identificar y establecer metas para gestionar el dinero de forma adecuada.
                                 </b-card-text>
                             </b-col>
                             <b-col lg="6" class="mb-4">
@@ -137,7 +137,7 @@
                 <div class="inclusion-f-header" id="columnaZoyla">
                     <img src="/images/mujer-3.png" style="max-width: 100%;">
                     <h1 class="title-xl">Contribución</h1>
-                    <p class="paragraph-small">La contribución del sector financiero es el aporte de la banca y empresas financieras en el crecimiento económico del país.</p>
+                    <p class="paragraph-small">La contribución del sector financiero es el <b>aporte de la banca y las entidades financieras para el crecimiento económico del país</b>”.</p>
                 </div>
                 <b-collapse id="collapse-3" class="mt-4 mt-lg-5" v-model="collapse3">
                     <b-card class="card-styling info complete">

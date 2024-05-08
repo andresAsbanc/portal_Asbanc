@@ -533,7 +533,7 @@ export default {
         }
       .hardcode-img-card{
         position: relative;
-      
+        width: 100%;
         img{
           position: relative;
           top: -20px;

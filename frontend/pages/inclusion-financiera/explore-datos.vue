@@ -30,7 +30,7 @@
                     <b-col cols="12" lg="9">
                         <div class="d-lg-flex mt-lg-4">
                             <div class="text-center d-sm-flex align-items-center justify-content-center mt-5 mt-lg-0 flex-column justify-content-lg-start pr-sm-4">
-                                <h6 class="title pb-lg-3" style="font-size: 16px;">Elige el tipo <br class="d-none d-md-block"> de gráfico</h6>
+                                <h6 class="title mt-0 mb-3 pb-2 btn rounded-pill btn-yellow" style="font-size: 16px;cursor: initial;">Elige el tipo <br class="d-none d-md-block"> de gráfico</h6>
                                 <div class="btns-chart">
                                     <button class="btn" :class="chartType =='line' ? 'active' : null" @click="chartType = 'line';showChart()">
                                         <img src="/images/icon-lineas.png">
@@ -443,6 +443,9 @@ export default {
                         }
                         return  val;
                     },
+                    /*style: {
+                        fontSize: '10px' , fontWeight:500
+                    }*/
                 },
                 stroke: {
                     curve: 'straight'
@@ -650,7 +653,14 @@ export default {
                     categories: this.chart_data.map(item => { return item.month + '-' + item.year }),
                 },
                 yaxis: {
-                    //decimalsInFloat:1
+                    labels: {
+                        formatter: function (val, opts) {
+                            if(val != null){
+                                return new Intl.NumberFormat('es-PE' , {minimumFractionDigits: 2}).format(val)
+                            }
+                            return  val;
+                        },
+                    },
                 },
                 title:{
                     text:[`Indicador:`,`${this.indicatorSelected.name.trim()}`]
