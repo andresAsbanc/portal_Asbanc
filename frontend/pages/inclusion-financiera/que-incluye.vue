@@ -137,7 +137,7 @@
                 <div class="inclusion-f-header" id="columnaZoyla">
                     <img src="/images/mujer-3.png" style="max-width: 100%;">
                     <h1 class="title-xl">Contribución</h1>
-                    <p class="paragraph-small">La contribución del sector financiero es el <b>aporte de la banca y las entidades financieras para el crecimiento económico del país</b>”.</p>
+                    <p class="paragraph-small">La contribución del sector financiero es el <b>aporte de la banca y las entidades financieras para el crecimiento económico del país</b>.</p>
                 </div>
                 <b-collapse id="collapse-3" class="mt-4 mt-lg-5" v-model="collapse3">
                     <b-card class="card-styling info complete">
