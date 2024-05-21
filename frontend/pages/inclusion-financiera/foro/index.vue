@@ -10,7 +10,7 @@
                             <b-form-group label="Categoría">
                                 <b-form-select class="input-rounded" v-model="filterCategory">
                                     <template #first>
-                                        <b-form-select-option :value="null" >Categoría....</b-form-select-option>
+                                        <b-form-select-option :value="null" >-Selecciona-</b-form-select-option>
                                     </template>
                                     <b-form-select-option v-for="(category,index) in postCategories" :key="index" :value="category.id">{{category.title}}</b-form-select-option>
                                 </b-form-select>
