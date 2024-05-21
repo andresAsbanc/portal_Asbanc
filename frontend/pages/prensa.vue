@@ -151,6 +151,7 @@
                 
             </div>                        
         </div>
+		<whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
   </div>
 </template>
 

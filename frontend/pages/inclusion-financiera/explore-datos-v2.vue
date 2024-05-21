@@ -252,6 +252,7 @@
                 </div>
             </b-modal>
         </div>
+		<whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
     </div>
 </template>
 <style lang="scss">
@@ -360,6 +361,7 @@
     }
 </style>
 <script>
+import Whatsapp from '~/components/Globals/whatsapp.vue'
 import UsersMenu from '@/components/Globals/UsersMenu.vue'
 //import VueApexCharts from 'vue-apexcharts'
 import VueAnychart from '@/components/VueAnychart'
@@ -371,6 +373,7 @@ import loadingTemplate from '@/components/Loading'
 
 export default {
     components:{
+        Whatsapp,
         UsersMenu,
         //'apexchart': VueApexCharts,
         [process.browser && 'apexchart']: () => import('vue-apexcharts'),
@@ -399,8 +402,8 @@ export default {
     },
     async asyncData({ $axios }) {
         const seos = await $axios.$get(`/seo/`)
-        const seo  = seos.filter((seo) => seo.origin == 'OURASSOCIATION') //TODO: CAMBIAR POR EL SEO CORRECTO     
-          
+        const seo = seos.filter((seo) => seo.origin == 'OURASSOCIATION') //TODO: CAMBIAR POR EL SEO CORRECTO
+        const otherPages = await $axios.$get(`/other-pages/`)  
         return { seo }
     },  
     data() {

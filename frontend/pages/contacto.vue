@@ -145,21 +145,25 @@
         <b-button class="mt-3 bottom-btn-close" block @click="hideModal">Cerrar</b-button>        
         </b-modal>
         </div>
+		<whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
   </div>
 </template>
 
 <script>
+import Whatsapp from '~/components/Globals/whatsapp.vue'
 import { ValidationObserver, ValidationProvider } from "vee-validate";
 export default {
     components:{        
         ValidationObserver,
-        ValidationProvider
+        ValidationProvider,
+		Whatsapp
     },
     async asyncData({ $axios }) {     
         const seos = await $axios.$get(`/seo/`)
         const seo  = seos.filter((seo) => seo.origin == 'CONTACT')                     
+        const otherPages = await $axios.$get(`/other-pages/`)                 
         const contactoInfo = await $axios.$get(`/other-pages/`)   
-        return { contactoInfo,seo }
+        return { contactoInfo,seo, otherPages }
     },
     head() {    
           return {

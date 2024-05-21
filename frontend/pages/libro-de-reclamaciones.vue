@@ -294,15 +294,18 @@
                 <b-spinner variant="primary" type="grow" label="Spinning"></b-spinner>
           </div>
       </div>
+	  <whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
   </div>
 </template>
 
 <script>
 import { ValidationObserver, ValidationProvider } from "vee-validate";
+import Whatsapp from '~/components/Globals/whatsapp.vue'
 export default {
     components:{
-            ValidationObserver,
-            ValidationProvider
+        ValidationObserver,
+        ValidationProvider,
+		Whatsapp
     },
     head() {            
       if(this.seo[0]){

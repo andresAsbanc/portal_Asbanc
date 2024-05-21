@@ -103,6 +103,7 @@
             </b-tab>
             
         </b-tabs>
+		<whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
       </div>           
   </div>
 
@@ -112,6 +113,7 @@
 <script>
 import NuxtSSRScreenSize from 'nuxt-ssr-screen-size'
 import videoPlayer from '@/components/Globals/VideoPlayer'
+import Whatsapp from '~/components/Globals/whatsapp.vue'
   export default {    
     mixins: [NuxtSSRScreenSize.NuxtSSRScreenSizeMixin], 
     head() {    
@@ -135,7 +137,8 @@ import videoPlayer from '@/components/Globals/VideoPlayer'
           }
     },
     components:{
-    videoPlayer
+		videoPlayer,
+		Whatsapp
     },  
     created(){
         // this.preSelectSection(this.$route.hash)

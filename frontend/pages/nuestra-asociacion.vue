@@ -229,19 +229,22 @@
             </b-tab>            
         </b-tabs>
       </client-only>
+	  <whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
   </div>
 </template>
 
 <script>
 import cardsToggle from '@/components/Globals/CardsBoxToggle';
 import videoPlayer from '@/components/Globals/VideoPlayer';
+import Whatsapp from '~/components/Globals/whatsapp.vue'
 var FileSaver = require('file-saver');
   import NuxtSSRScreenSize from 'nuxt-ssr-screen-size'
 export default {
   mixins: [NuxtSSRScreenSize.NuxtSSRScreenSizeMixin],
         components:{
             cardsToggle,
-            videoPlayer
+            videoPlayer,
+			Whatsapp
         },
         head() {    
             return {
@@ -269,10 +272,11 @@ export default {
             const regu = await $axios.$get(`/regulation/`)        
             const uni = await $axios.$get(`/union-activitie/`)   
             const seo  = seos.filter((seo) => seo.origin == 'OURASSOCIATION')      
+			const otherPages = await $axios.$get(`/other-pages/`)			
             const about = abo[0],
                 regulation = regu[0],
                 union = uni[0]              
-        return { about,regulation,union, seo }
+        return { about,regulation,union, seo, otherPages }
         },       
         mounted(){
             var hash = this.$route.hash

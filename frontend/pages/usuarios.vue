@@ -59,16 +59,19 @@
                     <h4 v-else class="text-center t-blue">No hay información sobre {{filterTextTheme}}...</h4>
                 </div>                
         </div>
+		<whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
     </div>
 </template>
 
 <script>
 import CardsBox from '@/components/Globals/CardsBox'
 import videoPlayer from '@/components/Globals/VideoPlayer'
+import Whatsapp from '~/components/Globals/whatsapp.vue'
 export default {
     components:{
         CardsBox,
-        videoPlayer      
+        videoPlayer,
+		Whatsapp
     },
     data(){
         return{
@@ -110,7 +113,8 @@ export default {
         const themes = await $axios.$get(`/banked/theme/`)     
         const banked = await $axios.$get(`/banked/tips/?end=2`)
         const bankedRelevant = await $axios.$get(`/banked/tips/?last=2`)   
-    return { themes, banked, bankedRelevant, seo }
+        const otherPages = await $axios.$get(`/other-pages/`)  
+    return { themes, banked, bankedRelevant, seo, otherPages }
     },
     mounted(){
         this.totalShow = this.banked.length        

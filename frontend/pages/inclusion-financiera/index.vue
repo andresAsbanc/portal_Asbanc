@@ -45,6 +45,7 @@
                 </div>
             </b-container>
         </div>
+		<whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
     </div>
 </template>
 <style lang="scss">
@@ -76,7 +77,11 @@
     }
 </style>
 <script>
+import Whatsapp from '~/components/Globals/whatsapp.vue'
     export default {
+        components:{
+            Whatsapp
+        },
         data() {
             return {
                 settings: {
@@ -95,6 +100,10 @@
                     ]
                 }
             }
+        },
+        async asyncData({ $axios }) {
+            const otherPages = await $axios.$get(`/other-pages/`)  
+        return { otherPages }
         },
         filters:{
             truncate(value,length){

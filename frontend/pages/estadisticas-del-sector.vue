@@ -123,6 +123,7 @@
         </b-tabs>
       </div>
     </div>
+	<whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
   </div>
 
 
@@ -130,11 +131,13 @@
 
 <script>
 import CardBox from '~/components/Globals/CardBox.vue';
+import Whatsapp from '~/components/Globals/whatsapp.vue'
 import { saveAs } from 'file-saver';
 var FileSaver = require('file-saver');
   export default {    
     components:{        
-        CardBox
+        CardBox,
+		Whatsapp
     },
     head() {    
         return {
@@ -197,6 +200,7 @@ var FileSaver = require('file-saver');
         const seos = await $axios.$get(`/seo/`)
         const seo  = seos.filter((seo) => seo.origin == 'STADISTIC')     
         const report = await $axios.$get(`/banking-reports/`) 
+        const otherPages = await $axios.$get(`/other-pages/`)
         const trimester = await $axios.$get(`/trimester-reports/`)    
         const trimesterListReport = await $axios.$get(`/trimester-list-reports/`)            
         const tambor = await $axios.$get(`/rate/`) 
@@ -205,7 +209,7 @@ var FileSaver = require('file-saver');
             trimesterReport = trimester[0],
             tamborList = tambor;                
                 
-        return { bankInformationText, reportBank,trimesterReport, trimesterListReport ,tamborList,seo }
+        return { bankInformationText, reportBank,trimesterReport, trimesterListReport ,tamborList,seo, otherPages }
     },    
     methods:{           
         WhatExtention(file){

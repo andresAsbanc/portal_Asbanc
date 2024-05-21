@@ -61,14 +61,17 @@
                 </div>
                 
         </div>
+		<whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
     </div>
 </template>
 
 <script>
+import Whatsapp from '~/components/Globals/whatsapp.vue'
 import CardsBox from '@/components/Globals/CardsBox'
 export default {
     components:{
-        CardsBox        
+        CardsBox,
+		Whatsapp      
     },
     data(){
         return{
@@ -107,10 +110,11 @@ export default {
     async asyncData({ $axios }) {
         const seos = await $axios.$get(`/seo/`)
         const seo  = seos.filter((seo) => seo.origin == 'FINANCIAL')
+        const otherPages = await $axios.$get(`/other-pages/`)
         const themes = await $axios.$get(`/no-banked/theme/`)     
         const banked = await $axios.$get(`/no-banked/tips/?end=2`)
         const bankedRelevant = await $axios.$get(`/no-banked/tips/?last=2`)   
-    return { themes, banked, bankedRelevant,seo }
+    return { themes, banked, bankedRelevant,seo, otherPages }
     },
     mounted(){
         this.totalShow = this.banked.length

@@ -28,15 +28,18 @@
                     Ver más
                 </button> 
             </div>
+		    <whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
         </div>
     </div>
 </template>
 
 <script>
+import Whatsapp from '~/components/Globals/whatsapp.vue'
 import UsersMenu from '@/components/Globals/UsersMenu.vue'
 import informationTemplates from '@/components/Globals/informationTemplates'
 export default {
     components:{
+        Whatsapp,
         UsersMenu,
         informationTemplates
     },
@@ -48,6 +51,10 @@ export default {
         zoyla_articles_data:[], 
         zoila_articles_url: `/zoyla/articles/?offset=${this.zoila_articles_offset}&limit=${this.zoila_articles_limit}`,
       }
+    },
+    async asyncData({ $axios }) {
+        const otherPages = await $axios.$get(`/other-pages/`)  
+    return { otherPages }
     },
     async mounted(){     
        this.getZoilaArticles(this.zoila_articles_url);

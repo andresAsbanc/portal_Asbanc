@@ -115,6 +115,7 @@
                 </div>
             </div>
             <div class="foro-shadow"></div>
+            <whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
         </div>
         <b-modal id="modal-crear-tema" modal-class="modal-rounded" scrollable hide-header centered>
             <div class="modal-close" @click="$bvModal.hide('modal-crear-tema')">
@@ -245,6 +246,7 @@
     import CommentTextarea from '@/components/Globals/CommentTextarea.vue'
     import ListComment from '@/components/Globals/ListComment.vue'
     import ModalComentarios from '@/components/Globals/ModalComentarios.vue'
+    import Whatsapp from '~/components/Globals/whatsapp.vue'
     import { ValidationObserver, ValidationProvider, extend  } from "vee-validate";
  
  
@@ -275,7 +277,8 @@
             ListComment,
             ModalComentarios,
             ValidationObserver,
-            ValidationProvider
+            ValidationProvider,
+            Whatsapp
         },
         data() {
             return {
@@ -302,6 +305,10 @@
                 flagCaptcha: false,
                 btnScrollTop: false
             }
+        },
+        async asyncData({ $axios }) {
+            const otherPages = await $axios.$get(`/other-pages/`)  
+        return { otherPages }
         },
         async mounted(){
 

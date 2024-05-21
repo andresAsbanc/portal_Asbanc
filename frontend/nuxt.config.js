@@ -86,8 +86,8 @@ module.exports = {
   },
   recaptcha: {
     hideBadge: false,
-    //siteKey: '6LcV1hkaAAAAAJCbKAWGCl8sG5vzk-WKF7O9opEL', //ASBANC KEY
-    siteKey: '6LcIEtgoAAAAAAIm6mOqX4Qh0xGY_nFb84Om0yUP', //ITSIGHT KEY
+    siteKey: '6LcV1hkaAAAAAJCbKAWGCl8sG5vzk-WKF7O9opEL', //ASBANC KEY
+    //siteKey: '6LcIEtgoAAAAAAIm6mOqX4Qh0xGY_nFb84Om0yUP', //ITSIGHT KEY
     version: 2,
     size: 'normal' // Size: 'compact', 'normal', 'invisible' 
   },

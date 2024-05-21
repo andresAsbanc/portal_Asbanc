@@ -75,6 +75,7 @@
         </b-card-group>
       </div>
     </section>
+	<whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
   </div>
 </template>
 
@@ -83,12 +84,14 @@ import Banners from "@/components/Globals/Banners"
 import CardsBox from "@/components/Globals/CardsBox"
 import videoPlayer from '@/components/Globals/VideoPlayer'
 import preLoad from '@/components/Globals/preLoadSkeleton'
+import Whatsapp from '~/components/Globals/whatsapp.vue'
 export default {
   components:{
     Banners,
     CardsBox,
     videoPlayer,
-    preLoad
+    preLoad,
+    Whatsapp
   },
   head() {    
       return {
@@ -133,8 +136,9 @@ export default {
     const seo  = seos.filter((seo) => seo.origin == 'HOME')
     const data = await $axios.$get(`/home/`)    
     const news = await $axios.$get(`/news/`) 
+	const otherPages = await $axios.$get(`/other-pages/`)
     const home = data[0]         
-  return { home, news, seo }
+  return { home, news, seo, otherPages }
   }, 
 }
 </script>

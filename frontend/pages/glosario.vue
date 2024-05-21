@@ -48,11 +48,16 @@
         </div>
         
       </div>
+	  <whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
   </div>
 </template>
 
 <script>
+import Whatsapp from '~/components/Globals/whatsapp.vue'
 export default {
+	components:{
+		Whatsapp
+    },
     async asyncData({ $axios }) {       
         const seos = await $axios.$get(`/seo/`)
         const seo  = seos.filter((seo) => seo.origin == 'GLOSSARY')
