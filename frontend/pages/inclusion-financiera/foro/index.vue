@@ -188,9 +188,9 @@
                     <b-form-group label="Enlaces">
                         <b-form-row v-for="(input, index) in postLinks" :key="`linkInput-${index}`" >
                             <b-col cols="10" md="11">
-                                <ValidationProvider name="URL"  :rules="{ regex: /^(http:\/\/www\.|https:\/\/www\.|http:\/\/|https:\/\/)?[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(:[0-9]{1,5})?(\/.*)?$/ }"  
+                                <ValidationProvider name="URL"   :rules="{max:500, regex: /^(http:\/\/www\.|https:\/\/www\.|http:\/\/|https:\/\/)?[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(:[0-9]{1,5})?(\/.*)?$/ }"  
                                         v-slot="{ errors,dirty,invalid }">
-                                    <b-form-input  v-model="input.link"
+                                    <b-form-input  v-model="input.link" 
                                         class="input-rounded"  
                                         :class="invalid && dirty || errors[0] ? 'invalid-input':''"
                                     >

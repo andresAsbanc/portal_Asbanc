@@ -195,7 +195,7 @@ class ListPostFiltersAPIView(generics.ListAPIView):
  
             qfilter.add(Q(id__in=search_id, ), qfilter.connector)
 
-        qs = Post.objects.filter(qfilter)
+        qs = Post.objects.filter(is_active=True).filter(qfilter)
 
         if category_id:
             qs = qs.filter(category__id=category_id)
