@@ -6,7 +6,7 @@
                 <h1 class="title-xl text-center no-border">EXPLORA LOS DATOS</h1>
                 <div class="m-auto d-md-flex justify-content-between exp-datos-filtros" style="max-width: 49rem;">
                     <b-form-group label="Buscador">
-                        <b-form-input class="input-rounded" size="lg" placeholder="Escribe para empezar..."
+                        <b-form-input class="input-rounded" size="lg" placeholder="Busca aquí..."
                             v-model="searchIndicator">
                         </b-form-input>
                     </b-form-group>
@@ -157,7 +157,7 @@
                     
                     <div v-if="indicator_data.length > 0">
                         <h1 class="title-xl text-center no-border" style="font-weight: 700;">DESCARGA LOS DATOS</h1>
-                        <p class="paragraph-small text-center" style="font-size: 14px;">Seleccione la dimensión y los filtros (si aplican), navega entre los resultados y descarga el reporte.</p>
+                        <p class="paragraph-small text-center" style="font-size: 14px;">Selecciona la dimensión y los filtros (si aplican), navega entre los resultados y descarga el reporte.</p>
                         <div class="d-sm-flex justify-content-between mb-4 my-sm-5 align-items-start text-center">
                             <div class="btn rounded-pill btn-download mt-5 mt-sm-0 mx-auto ml-sm-0">
                                 Descargar 
@@ -433,8 +433,8 @@ export default {
             chartOptions: {
                 chart: {
                     zoom: {
-                        enabled: false
-                    }
+                        enabled: false,
+                    },
                 },
               
                 dataLabels: {
@@ -460,7 +460,16 @@ export default {
                     },
                 },
                 xaxis: {
-                    
+                    scrollbar: {
+                        enabled: true
+                    },
+                },
+                yaxis: {
+                    labels: {
+                        formatter: function(val) {
+                            return val.toFixed(2);
+                        }
+                    }
                 },
                 title: {
                     text: "",
@@ -652,18 +661,22 @@ export default {
 
             self = this;
             this.$refs.chartLine.updateOptions({
+                chart: {
+                    width: this.chart_data.length > 35 ? 1000 : '100%'
+                },
                 xaxis: {
                     categories: this.chart_data.map(item => { return item.month + '-' + item.year }),
                 },
                 yaxis: {
-                    labels: {
-                        formatter: function (val, opts) {
-                            if(val != null){
-                                return new Intl.NumberFormat('es-PE' , {minimumFractionDigits: 2}).format(val)
-                            }
-                            return  val;
-                        },
-                    },
+                    // labels: {
+                    //     formatter: function (val, opts) {
+                    //         if(val != null){
+                    //             return new Intl.NumberFormat('es-PE' , {minimumFractionDigits: 2}).format(val)
+                    //         }
+                    //         return  val;
+                    //     },
+                    // },
+                    
                 },
                 title:{
                     text:[`Indicador:`,`${this.indicatorSelected.name.trim()}`]

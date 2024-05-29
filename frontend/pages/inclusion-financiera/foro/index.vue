@@ -35,14 +35,14 @@
         <div class="bg-sky-blue-gradient pt-5">
             <div class="foro-posts">
                 <div class="container"  style="max-width: 783px;">
-                    <b-row class="flex-column-reverse flex-sm-row">
+                    <b-row class="flex-column-reverse flex-sm-row mb-5">
                         <b-col sm="7">
                             <img class="foro-img-women" src="/images/mujer-foro.png"> 
                         </b-col>
-                        <b-col sm="5">
+                        <b-col sm="5" class="align-self-center">
                             <div class="foro-filtros">
-                                <label class="text-center">Acerca de esta comunidad</label>
-                                <div class="foro-counter">
+                                <!-- <label class="text-center">Acerca de esta comunidad</label> -->
+                                <div class="foro-counter pt-0">
                                     <div class="item">{{ postsSummaryInfo.totalPosts }}
                                         <span>Temas creados</span>
                                     </div>
@@ -189,9 +189,9 @@
                     <b-form-group label="Enlaces">
                         <b-form-row v-for="(input, index) in postLinks" :key="`linkInput-${index}`" >
                             <b-col cols="10" md="11">
-                                <ValidationProvider name="URL"  :rules="{ regex: /^(http:\/\/www\.|https:\/\/www\.|http:\/\/|https:\/\/)?[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(:[0-9]{1,5})?(\/.*)?$/ }"  
+                                <ValidationProvider name="URL"   :rules="{max:500, regex: /^(http:\/\/www\.|https:\/\/www\.|http:\/\/|https:\/\/)?[a-z0-9]+([\-\.]{1}[a-z0-9]+)*\.[a-z]{2,5}(:[0-9]{1,5})?(\/.*)?$/ }"  
                                         v-slot="{ errors,dirty,invalid }">
-                                    <b-form-input  v-model="input.link"
+                                    <b-form-input  v-model="input.link" 
                                         class="input-rounded"  
                                         :class="invalid && dirty || errors[0] ? 'invalid-input':''"
                                     >

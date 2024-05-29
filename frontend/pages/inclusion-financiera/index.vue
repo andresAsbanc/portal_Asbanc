@@ -6,14 +6,14 @@
                 <!-- <div class="banked-clients card-deck"> -->
                 <div id="inclusion-financiera-slider" class="dots-rounded">
                     <VueSlickCarousel  v-bind="settings">
-                        <b-card class="card-styling user" no-body>
+                        <b-card class="card-styling inclusion no-shadow" no-body>
                             <b-row class="h-100">
                                 <b-col sm="6" lg="12">
                                     <b-card-img src="/images/IncF-1.png" class="rounded-0"></b-card-img>
                                 </b-col>
                                 <b-col sm="6" lg="12">
                                     <b-card-body class="h-100">
-                                        <h3>¿Qué incluye el Sistema Nacional de Cuentas Nacionales de Inclusión Financiera (CNIF)?</h3>
+                                        <h3 class="mx-auto">¿Qué incluye el Sistema Nacional de Cuentas Nacionales de Inclusión Financiera (CNIF)?</h3>
                                         <b-card-text>
                                         {{ 'Reporta indicadores de Inclusión Financiera, Salud Financiera y Contribución al desarrollo del país. Conoce más aquí.' | truncate(125) }}
                                         </b-card-text>
@@ -22,14 +22,14 @@
                                 </b-col>
                             </b-row>
                         </b-card> 
-                        <b-card class="card-styling user" no-body>
+                        <b-card class="card-styling inclusion no-shadow" no-body>
                             <b-row class="h-100">
                                 <b-col sm="6" lg="12">
                                     <b-card-img src="/images/IncF-2.png" class="rounded-0"></b-card-img>
                                 </b-col>
                                 <b-col sm="6" lg="12">
                                     <b-card-body class="h-100">
-                                        <h3>Explora los datos</h3>
+                                        <h3 class="mx-auto">Explora los datos</h3>
                                         <b-card-text>
                                             Consulta los datos de esta iniciativa en base a los indicadores establecidos. Explóralos aquí.
                                         </b-card-text>
@@ -55,7 +55,7 @@
             font-size: 20px;
         }
     }
-    .card.card-styling.user {
+    .card.card-styling.inclusion {
         text-align: center;
         max-width: 100%;
         height: 100%;

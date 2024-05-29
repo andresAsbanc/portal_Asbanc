@@ -35,7 +35,7 @@ class Post(models.Model):
     created_at = models.DateTimeField(auto_now=False, auto_now_add=True, verbose_name='Fecha de Creación')
     updated_at = models.DateTimeField(auto_now=True, auto_now_add=False, verbose_name='Fecha de Actualización')
     image = models.ImageField(upload_to='media', blank=True, null=True)
-    url = models.URLField(verbose_name='Enlace', blank=True, null=True)
+    url = models.URLField(max_length=500,verbose_name='Enlace', blank=True, null=True)
     likes = models.IntegerField(verbose_name='Likes', default=0)
     is_active = models.BooleanField(
         verbose_name=u'Estado',
@@ -108,7 +108,7 @@ class Comment(models.Model):
 
 class PostLink(models.Model):
     post = models.ForeignKey(Post, on_delete=models.CASCADE)
-    link = models.URLField(max_length=200, verbose_name='Enlace', blank=False, null=False)
+    link = models.URLField(max_length=500, verbose_name='Enlace', blank=False, null=False)
     created_at = models.DateTimeField(auto_now=False, auto_now_add=True)
 
     def __str__(self):

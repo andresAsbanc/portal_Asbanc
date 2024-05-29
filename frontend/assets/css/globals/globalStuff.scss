@@ -713,6 +713,9 @@ body {
         }
     }
 }
+.no-shadow {
+    box-shadow: 0 0 !important;
+}
 
 #collapse-4 {
     &.collapsing {

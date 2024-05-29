@@ -76,6 +76,10 @@
             margin-bottom: 0;
         }
     }
+    .content-chart {
+        overflow: hidden;
+        overflow-x: auto;
+    }
     @media screen and (max-width:600px) {
         border-radius: 10px;
         .row {

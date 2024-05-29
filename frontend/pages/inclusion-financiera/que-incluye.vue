@@ -68,7 +68,7 @@
                                 <img src="/images/libertad-financiera.png">
                                 <h3>Libertad financiera para tomar decisiones</h3>
                                 <b-card-text>
-                                    Es la capacidad para decidir sobre el uso del dinero en los gastos obligatorios así como los relacionados al ocio, diversión y descanso, sin afectar su estabilidad económica.
+                                    Es la capacidad para decidir sobre el uso del dinero en los gastos obligatorios así como los relacionados con el ocio, la diversión y el descanso, sin afectar su estabilidad económica.
                                 </b-card-text>
                             </b-col>
                             <b-col lg="6" class="mb-4">
@@ -82,7 +82,7 @@
                                 <img src="/images/metas-financieras.png">
                                 <h3>Cumplimiento de metas financieras</h3>
                                 <b-card-text>
-                                    Es la posibilidad de cumplir metas, que involucran dinero, a corto, mediano y largo plazo.
+                                    Es la posibilidad de cumplir metas que involucran dinero a corto, mediano y largo plazo.
                                 </b-card-text>
                             </b-col>
                             <b-col lg="6" class="mb-4">
