@@ -9,8 +9,16 @@
         <div class="bg-gray-gradient">
             <div class="container">
                 <div class="d-md-flex flex-sm-row justify-content-center align-items-center mb-5">
-                    <img class="foro-img-women mx-auto mx-md-0" src="/images/mujer-4.png" style="max-height: 16rem;"> 
-                    <h6 class="subtitle ml-4 t-bold-600">Columna utilitaria de la <br class="d-none d-md-block"> Asociación de Bancos del Perú</h6>
+                    <img class="foro-img-women mx-auto mb-4 mb-lg-0 mx-md-0" src="/images/columna_Zoyla.png" style="max-height: 20rem;">
+                    <div class="pl-lg-4">
+                        <h6 class="subtitle t-bold-600" style="font-family: 'Barlow-bold'">Columna utilitaria de la <br class="d-none d-md-block"> Asociación de Bancos del Perú</h6>
+                        <p class="paragraph-small text-justify" style="max-width: 500px;">
+                            Zoyla Chamba es una emprendedora, tiene un negocio de venta de polos y vive en el norte del país. Está casada con Richard y tienen a Huguito como único hijo. 
+                            Ella ha aprendido a gestionar su negocio y su hogar, por eso, ella siente que es importante compartir lo que ha aprendido en su vida a otras mamás y familias 
+                            emprendedoras que día a día superan retos para sacar adelante a su familia.  
+                            Revisa las historias de Zoyla y los consejos que nos deja. 
+                        </p>
+                    </div>
                 </div>
                 <b-card-group class="row" :class="screenWidth <= 768 ? 'loadMoreVersion' : ''">
                     <b-card v-for="(article,index) in zoyla_articles_data" :key="index" :value="article.id" class="card-styling three-columns">      

@@ -35,14 +35,14 @@
         <div class="bg-sky-blue-gradient pt-5">
             <div class="foro-posts">
                 <div class="container"  style="max-width: 783px;">
-                    <b-row class="flex-column-reverse flex-sm-row">
+                    <b-row class="flex-column-reverse flex-sm-row mb-5">
                         <b-col sm="7">
                             <img class="foro-img-women" src="/images/mujer-foro.png"> 
                         </b-col>
-                        <b-col sm="5">
+                        <b-col sm="5" class="align-self-center">
                             <div class="foro-filtros">
-                                <label class="text-center">Acerca de esta comunidad</label>
-                                <div class="foro-counter">
+                                <!-- <label class="text-center">Acerca de esta comunidad</label> -->
+                                <div class="foro-counter pt-0">
                                     <div class="item">{{ postsSummaryInfo.totalPosts }}
                                         <span>Temas creados</span>
                                     </div>

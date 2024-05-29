@@ -246,6 +246,9 @@ export default {
             }
         }
     }
+    #inc-f-menu .btn-secondary {
+        text-transform: none !important;
+    }
     .backdrop-tutorial {
         background: rgba(0, 0, 0, 0.50);
         position: fixed;
