@@ -1,17 +1,17 @@
 <template>
   <div class="pt-5">
      <client-only>
-          <div class="template-info service-template">
+        <div class="template-info service-template">
             <div class="breadcrump-base">
             <b-breadcrumb class="mt-sm-4 container">
                 <b-breadcrumb-item to="/">
                 <b-icon icon="house-door" scale="1.25" shift-v="1.25" aria-hidden="true"></b-icon>
                 </b-breadcrumb-item>
                 <b-breadcrumb-item to="/servicios">Servicios</b-breadcrumb-item>
-                <b-breadcrumb-item active>{{ this.service.seo_title }}</b-breadcrumb-item>
+                <b-breadcrumb-item active>{{ this.service && this.service.seo_title ? this.service.seo_title : 'Default Title' }}</b-breadcrumb-item>
             </b-breadcrumb>
         </div>
-        <socialfloat  :url="baseUrl+'/servicio/'+service.seo_url" :hashtags="service.seo_keyword" :titulo="service.title"  class="mt-5"></socialfloat>
+        <whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
 
       <div class="container-fluid pt-4">
           <div class="row text-template pt-1 service-template-text">
@@ -124,6 +124,7 @@
 import socialfloat from '@/components/Globals/social-float'
 import informationTemplates from '@/components/Globals/informationTemplates'
 import contactForm from '@/components/Globals/ContactForm'
+import Whatsapp from '~/components/Globals/whatsapp.vue'
 import { saveAs } from 'file-saver';
 var FileSaver = require('file-saver');
 export default {
@@ -225,14 +226,15 @@ export default {
     components:{
         socialfloat,
         informationTemplates,
-        contactForm
-
+        contactForm,
+		Whatsapp
     },
     async asyncData({ $axios, route }) {
         const services = await $axios.$get(`/service/?seo_url=${route.params.slug}`)
         const service = services[0];
         const baseUrl = process.env.baseUrl;
-        return { service,baseUrl }
+        const otherPages = await $axios.$get(`/other-pages/`)   
+        return { service, baseUrl, otherPages }
     },
     methods:{
         navigateToPage(page) {

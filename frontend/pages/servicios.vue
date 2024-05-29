@@ -333,6 +333,7 @@ import Whatsapp from '~/components/Globals/whatsapp.vue'
             const seo  = seos.filter((seo) => seo.origin == 'SERVICE')
             const type = await $axios.$get(`/type/`) 
             const services = await $axios.$get(`/service/`)  
+            const otherPages = await $axios.$get(`/other-pages/`)   
             var service1,service2,service3,service4,service5;
             
             if(type[0] != null){
@@ -352,7 +353,7 @@ import Whatsapp from '~/components/Globals/whatsapp.vue'
             }
             
                 
-        return { type,services,seo,service1,service2,service3,service4 }
+        return { type,services,seo,service1,service2,service3,service4, otherPages }
     },  
     methods:{
       preSelectSection(hash){

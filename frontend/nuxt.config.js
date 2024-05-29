@@ -1,6 +1,6 @@
 require('dotenv').config()
 module.exports = {
-  target: 'static',
+  target: 'server',
   loading: '@/components/Loader.vue',
   // Global page headers (https://go.nuxtjs.dev/config-head)
   head: {

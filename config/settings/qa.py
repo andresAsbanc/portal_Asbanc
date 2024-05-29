@@ -8,8 +8,8 @@ import os
 SECRET_KEY = 'z=p(y%@a#xsjmorsd0%8e0*==d8xjyuc*73bx=xf&4!ctx4-e*'
 # https://docs.djangoproject.com/en/dev/ref/settings/#allowed-hosts
 
-URL_FRONTEND = os.getenv("BASE_URL_FRONTEND", "asbanc.com.pe")
-URL_BACKEND =  os.getenv("BASE_URL_BACKEND", "perserom.asbanc.com.pe")
+URL_FRONTEND = os.getenv("BASE_URL_FRONTEND", "desaportal.asbanc.com.pe")
+URL_BACKEND =  os.getenv("BASE_URL_BACKEND", "pasw02.asbanc.com.pe")
 
 ALLOWED_LIST = [f"{URL_FRONTEND}", f"{URL_BACKEND}", f"www.{URL_FRONTEND}", "localhost","asbanc.com.pe"]
 ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=ALLOWED_LIST)

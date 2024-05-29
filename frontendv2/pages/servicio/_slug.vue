@@ -11,8 +11,7 @@
                 <b-breadcrumb-item active>{{ this.service.seo_title }}</b-breadcrumb-item>
             </b-breadcrumb>
         </div>
-        <socialfloat  :url="baseUrl+'/servicio/'+service.seo_url" :hashtags="service.seo_keyword" :titulo="service.title"  class="mt-5"></socialfloat>
-
+        
       <div class="container-fluid pt-4">
           <div class="row text-template pt-1 service-template-text">
                 <div class="container">
@@ -117,6 +116,7 @@
       </div>
       <contact-form  :serviceType="service.type" :serviceId="service.id" :isService="true" class="service-contact" originData="CONTACT" titleContact="¿Deseas recibir más información?"></contact-form>
      </client-only>
+	 <whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
   </div>
 </template>
 
@@ -124,6 +124,7 @@
 import socialfloat from '@/components/Globals/social-float'
 import informationTemplates from '@/components/Globals/informationTemplates'
 import contactForm from '@/components/Globals/ContactForm'
+import Whatsapp from '~/components/Globals/whatsapp.vue'
 import { saveAs } from 'file-saver';
 var FileSaver = require('file-saver');
 export default {
@@ -225,8 +226,8 @@ export default {
     components:{
         socialfloat,
         informationTemplates,
-        contactForm
-
+        contactForm,
+		Whatsapp
     },
     async asyncData({ $axios, route }) {
         const services = await $axios.$get(`/service/?seo_url=${route.params.slug}`)
