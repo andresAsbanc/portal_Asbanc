@@ -157,7 +157,7 @@
                         </ValidationProvider>
                     </b-form-group>
                     <b-form-group label="Archivos">
-                        <ValidationProvider name="Archivo" rules="multiple_file_extension:xlsx,xls,doc,docx,ppt,pptx,txt,pdf" v-slot="{ errors,invalid,dirty }">
+                        <ValidationProvider name="Archivo" rules="multiple_file_extension:xlsx,xls,doc,docx,ppt,pptx,txt,pdf|size:50000" v-slot="{ errors,invalid,dirty, failedRules }">
                             <b-form-file @change="validateFiles" v-model="formFiles"
                                 class="input-rounded"
                                 multiple 
@@ -165,14 +165,17 @@
                                 drop-placeholder="Suelta el archivo aquí..."
                                 ref="refFiles"
                                 accept=".xlsx,.xls,.doc,.docx,.ppt,.pptx,.txt,.pdf"
-                                 :class="invalid && dirty || errors[0] ? 'invalid-input':''"
+                                :class="invalid && dirty || errors[0] ? 'invalid-input':''"
                             >
                             </b-form-file>
-                            <span class="msg-error" style="position:relative !important" >{{ errors[0] }}</span>
+                            <span class="msg-error" style="position:relative !important" >
+                                <span v-if="failedRules.multiple_file_extension">{{ errors[0]  }} (.xlsx,.xls,.doc,.docx,.ppt,.pptx,.txt,.pdf)</span>
+                                <span v-if="failedRules.size">El campo Archivo debe ser menor a 50MB</span>   
+                            </span>
                         </ValidationProvider>
                     </b-form-group>
                     <b-form-group label="Imágenes">
-                        <ValidationProvider name="Imagenes" rules="multiple_file_extension:jpg,jpeg,png" v-slot="{ errors,invalid,dirty }">
+                        <ValidationProvider name="Imagenes" rules="multiple_file_extension:jpg,jpeg,png|size:50000" v-slot="{ errors,invalid,dirty,failedRules }">
                             <b-form-file  @change="validateFiles" v-model="formImages"
                                 class="input-rounded"
                                 multiple 
@@ -181,8 +184,11 @@
                                 ref="refImages"  
                                 accept="image/jpeg, image/png"
                             >
-                            </b-form-file>
-                            <span class="msg-error" style="position:relative !important" >{{ errors[0] }}</span>
+                            </b-form-file> 
+                            <span class="msg-error" style="position:relative !important" >
+                                <span v-if="failedRules.multiple_file_extension">{{ errors[0]  }} (.png, .jpg, .jpeg)</span>
+                                <span v-if="failedRules.size">El campo Imagen debe ser menor a 50MB</span>   
+                            </span>
                         </ValidationProvider>
                     </b-form-group>
                     <b-form-group label="Enlaces">
@@ -267,6 +273,7 @@
         message: 'Todos los archivos seleccionados deben tener extensiones válidas.'
     });
  
+     
 
     export default {
         components:{
@@ -405,7 +412,7 @@
                     formData.append('post', JSON.stringify(this.formPost));
                     formData.append('links', JSON.stringify(links));
  
-                    self = this;
+                    var self = this;
  
                      this.$axios.$post(`posts/create/file/`
                                  , formData
@@ -465,7 +472,7 @@
                 this.flagCaptcha = false
             },
             onErrorCaptcha (error) {
-                // console.log('Error:', error)
+                console.log('Error:', error)
                 this.recaptcha = "";
                 this.flagCaptcha = false
             },
