@@ -82,11 +82,33 @@
                         </button>
                         <template v-for="(post,idx) in posts_data" :id="post.id" >
                             <b-card class="foro-card mt-4 mt-lg-5">
-                                <h3>{{post.title}}</h3>
+                                <NuxtLink :to="`/inclusion-financiera/foro/${post.slug}`">
+                                    <h3>{{post.title}}</h3>
+                                </NuxtLink>
+                               
                                 <b-card-text class="text-justify">
                                     {{ post.body }}
                                 </b-card-text>
+                                <div class="mt-3" v-if="post  && post.files && post.files.length > 0" >
+                                    <br>
+                                    <b class="d-block">Descargar archivos:</b>
+                                    <b-link  v-if="post  && post.files" target="_blank" class="d-block"
+                                        v-for="(link,index) in post.files" 
+                                        :key="index" :href="`${backUrl}${link.file}`"    >
+                                        <b-icon icon="paperclip" />{{ link.filename  }}
+                                    </b-link>
+                                </div>
+                                <div class="mt-3" v-if="post  && post.bestcomment" >
+                                    
+                                    <b class="d-block">Comentario:</b>
+                                    <small class="foro-post-status">
+                                        {{ post.bestcomment.body }}
+                                        <br>
+                                        Posteado por {{ post.bestcomment.name }}, {{$moment(post.bestcomment.updated_at, "YYYY-MM-DD hh:mm:ss").fromNow()}}. {{ post.bestcomment.likes }} likes
+                                    </small>
+                                </div>
                             </b-card>
+                            
                             <div class="foro-post-interactions">
                                 <NuxtLink :to="`/inclusion-financiera/foro/${post.slug}`">
                                     <img src="/images/icon-comment.png"> {{post.comments}} comentarios
@@ -114,7 +136,7 @@
                     </section>
                 </div>
             </div>
-            <div class="foro-shadow"></div>
+            <!-- <div class="foro-shadow"></div> -->
         </div>
         <b-modal id="modal-crear-tema" modal-class="modal-rounded" scrollable hide-header centered>
             <div class="modal-close" @click="$bvModal.hide('modal-crear-tema')">
@@ -307,7 +329,8 @@
                 formImages: null,
                 flagCaptchMje: false,
                 flagCaptcha: false,
-                btnScrollTop: false
+                btnScrollTop: false,
+                backUrl: process.env.backUrl
             }
         },
         async mounted(){

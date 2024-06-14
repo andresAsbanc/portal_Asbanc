@@ -13,7 +13,7 @@ from rest_framework import generics
 from rest_framework.views import APIView
 from rest_framework import filters
 from app.foro.api.serializers import PostCategorySerializer, PostCreateUpdateSerializer, PostFileCreateSerializer, PostLinkCreateSerializer, PostListSerializer, PostDetailSerializer, \
-    CommentCreateUpdateSerializer, CommentSerializer, PostsSummarySerializer, YourSerializer
+    CommentCreateUpdateSerializer, CommentSerializer, PostsSummarySerializer
 from app.foro.mixins import MultipleFieldLookupMixin
 from app.foro.models import Post, Comment, PostCategory, PostFiles
 from app.foro.pagination import PostLimitOffsetPagination
