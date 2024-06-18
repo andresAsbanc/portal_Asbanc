@@ -508,7 +508,7 @@ export default {
             chartMap: null,
             chartMapDataSet: null,
             chartMapSeries:null,
-            CONSTANTS_DIMENSION_TOTAL: 6, 
+            CONSTANTS_DIMENSION_TOTAL: 0, 
             dataPeruEquiv: [{"id":"PE.3341","name":0},
                             {"id":"PE.LB","name":"lambayeque"},
                             {"id":"PE.PI","name":"piura"},
@@ -1034,15 +1034,16 @@ export default {
         },
         reorderDimensions(){
             var dimensionTotal = this.dimensions.find(obj => {
-                    return obj.name === "Total"
+                    return obj.name.toUpperCase() === "TOTAL"
             });
 
             if(dimensionTotal != null){
                 this.dimensions = this.dimensions.filter(function (obj) {
-                    return obj.name !== 'Total';
+                    return obj.name.toUpperCase() !== 'TOTAL';
                 });
                 
                 this.dimensions.push(dimensionTotal)
+                this.CONSTANTS_DIMENSION_TOTAL = dimensionTotal.id;
             }
         }
     },

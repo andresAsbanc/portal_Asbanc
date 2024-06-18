@@ -464,7 +464,7 @@ app/cms/__pycache__/admin.cpython-37.pyc
 app/api/__pycache__/urls.cpython-37.pyc
 app/mediacontents/api/__pycache__/views.cpython-37.pyc
 app/api/__pycache__/urls.cpython-37.pyc
-app/data_cnif/api/views.py
+#app/data_cnif/api/views.py
 config/settings/__pycache__/base.cpython-37.pyc
 
 
