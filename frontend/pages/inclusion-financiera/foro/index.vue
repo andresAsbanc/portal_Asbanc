@@ -107,6 +107,9 @@
                                         Posteado por {{ post.bestcomment.name }}, {{$moment(post.bestcomment.updated_at, "YYYY-MM-DD hh:mm:ss").fromNow()}}. {{ post.bestcomment.likes }} likes
                                     </small>
                                 </div>
+                                <div class="text-right mt-3">
+                                    <b-link class="btn btn-global btn-blank-pink pr-0"  :to="`/inclusion-financiera/foro/${post.slug}`">Ver más</b-link>
+                                </div>
                             </b-card>
                             
                             <div class="foro-post-interactions">
@@ -128,6 +131,9 @@
                             </small>
                         </template>
                         
+                        <p class="paragraph-small t-gray-2 text-center"  v-if="posts_data.length > 0 && posts_url != null">
+                            Mostrando {{posts_data.length}} de {{ postsSummaryInfo.totalPosts }}
+                        </p>
                         <button  class="btn btn-global btn-pink mx-auto d-block m-4" 
                                 @click="getPosts(posts_url, false)"
                                 v-if="posts_data.length > 0 && posts_url != null"  >
