@@ -167,6 +167,16 @@ export default {
                 xaxis: {
                     
                 },
+                yaxis: {
+                    labels: {
+                        formatter: function(val) {
+                            if(val != null){
+                                return new Intl.NumberFormat('es-PE' , {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(val)
+                            }
+                            return  val;
+                        }
+                    }
+                },
                 title: {
                     text: "",
                     align: 'left',
@@ -238,6 +248,16 @@ export default {
             this.$refs.chartLine.updateOptions({
                 xaxis: {
                     categories: chart_data.map(item => { return item.month + '-' + item.year })
+                },
+                yaxis: {
+                    labels: {
+                        formatter: function(val) {
+                            if(val != null){
+                                return new Intl.NumberFormat('es-PE' , {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(val)
+                            }
+                            return  val;
+                        }
+                    }
                 }
                 ,
                 title:{

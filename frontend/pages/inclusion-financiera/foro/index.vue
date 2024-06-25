@@ -82,11 +82,36 @@
                         </button>
                         <template v-for="(post,idx) in posts_data" :id="post.id" >
                             <b-card class="foro-card mt-4 mt-lg-5">
-                                <h3>{{post.title}}</h3>
+                                <NuxtLink :to="`/inclusion-financiera/foro/${post.slug}`">
+                                    <h3>{{post.title}}</h3>
+                                </NuxtLink>
+                               
                                 <b-card-text class="text-justify">
                                     {{ post.body }}
                                 </b-card-text>
+                                <div class="mt-3" v-if="post  && post.files && post.files.length > 0" >
+                                    <br>
+                                    <b class="d-block">Descargar archivos:</b>
+                                    <b-link  v-if="post  && post.files" target="_blank" class="d-block"
+                                        v-for="(link,index) in post.files" 
+                                        :key="index" :href="`${backUrl}${link.file}`"    >
+                                        <b-icon icon="paperclip" />{{ link.filename  }}
+                                    </b-link>
+                                </div>
+                                <div class="mt-3" v-if="post  && post.bestcomment" >
+                                    
+                                    <b class="d-block">Comentario:</b>
+                                    <small class="foro-post-status">
+                                        {{ post.bestcomment.body }}
+                                        <br>
+                                        Posteado por {{ post.bestcomment.name }}, {{$moment(post.bestcomment.updated_at, "YYYY-MM-DD hh:mm:ss").fromNow()}}. {{ post.bestcomment.likes }} likes
+                                    </small>
+                                </div>
+                                <div class="text-right mt-3">
+                                    <b-link class="btn btn-global btn-blank-pink pr-0"  :to="`/inclusion-financiera/foro/${post.slug}`">Ver más</b-link>
+                                </div>
                             </b-card>
+                            
                             <div class="foro-post-interactions">
                                 <NuxtLink :to="`/inclusion-financiera/foro/${post.slug}`">
                                     <img src="/images/icon-comment.png"> {{post.comments}} comentarios
@@ -106,6 +131,9 @@
                             </small>
                         </template>
                         
+                        <p class="paragraph-small t-gray-2 text-center"  v-if="posts_data.length > 0 && posts_url != null">
+                            Mostrando {{posts_data.length}} de {{ postsSummaryInfo.totalPosts }}
+                        </p>
                         <button  class="btn btn-global btn-pink mx-auto d-block m-4" 
                                 @click="getPosts(posts_url, false)"
                                 v-if="posts_data.length > 0 && posts_url != null"  >
@@ -114,7 +142,7 @@
                     </section>
                 </div>
             </div>
-            <div class="foro-shadow"></div>
+            <!-- <div class="foro-shadow"></div> -->
             <whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
         </div>
         <b-modal id="modal-crear-tema" modal-class="modal-rounded" scrollable hide-header centered>
@@ -158,7 +186,7 @@
                         </ValidationProvider>
                     </b-form-group>
                     <b-form-group label="Archivos">
-                        <ValidationProvider name="Archivo" rules="multiple_file_extension:xlsx,xls,doc,docx,ppt,pptx,txt,pdf" v-slot="{ errors,invalid,dirty }">
+                        <ValidationProvider name="Archivo" rules="multiple_file_extension:xlsx,xls,doc,docx,ppt,pptx,txt,pdf|size:50000" v-slot="{ errors,invalid,dirty, failedRules }">
                             <b-form-file @change="validateFiles" v-model="formFiles"
                                 class="input-rounded"
                                 multiple 
@@ -166,14 +194,17 @@
                                 drop-placeholder="Suelta el archivo aquí..."
                                 ref="refFiles"
                                 accept=".xlsx,.xls,.doc,.docx,.ppt,.pptx,.txt,.pdf"
-                                 :class="invalid && dirty || errors[0] ? 'invalid-input':''"
+                                :class="invalid && dirty || errors[0] ? 'invalid-input':''"
                             >
                             </b-form-file>
-                            <span class="msg-error" style="position:relative !important" >{{ errors[0] }}</span>
+                            <span class="msg-error" style="position:relative !important" >
+                                <span v-if="failedRules.multiple_file_extension">{{ errors[0]  }} (.xlsx,.xls,.doc,.docx,.ppt,.pptx,.txt,.pdf)</span>
+                                <span v-if="failedRules.size">El campo Archivo debe ser menor a 50MB</span>   
+                            </span>
                         </ValidationProvider>
                     </b-form-group>
                     <b-form-group label="Imágenes">
-                        <ValidationProvider name="Imagenes" rules="multiple_file_extension:jpg,jpeg,png" v-slot="{ errors,invalid,dirty }">
+                        <ValidationProvider name="Imagenes" rules="multiple_file_extension:jpg,jpeg,png|size:50000" v-slot="{ errors,invalid,dirty,failedRules }">
                             <b-form-file  @change="validateFiles" v-model="formImages"
                                 class="input-rounded"
                                 multiple 
@@ -182,8 +213,11 @@
                                 ref="refImages"  
                                 accept="image/jpeg, image/png"
                             >
-                            </b-form-file>
-                            <span class="msg-error" style="position:relative !important" >{{ errors[0] }}</span>
+                            </b-form-file> 
+                            <span class="msg-error" style="position:relative !important" >
+                                <span v-if="failedRules.multiple_file_extension">{{ errors[0]  }} (.png, .jpg, .jpeg)</span>
+                                <span v-if="failedRules.size">El campo Imagen debe ser menor a 50MB</span>   
+                            </span>
                         </ValidationProvider>
                     </b-form-group>
                     <b-form-group label="Enlaces">
@@ -269,6 +303,7 @@
         message: 'Todos los archivos seleccionados deben tener extensiones válidas.'
     });
  
+     
 
     export default {
         components:{
@@ -303,7 +338,8 @@
                 formImages: null,
                 flagCaptchMje: false,
                 flagCaptcha: false,
-                btnScrollTop: false
+                btnScrollTop: false,
+                backUrl: process.env.backUrl
             }
         },
         async asyncData({ $axios }) {
@@ -412,7 +448,7 @@
                     formData.append('post', JSON.stringify(this.formPost));
                     formData.append('links', JSON.stringify(links));
  
-                    self = this;
+                    var self = this;
  
                      this.$axios.$post(`posts/create/file/`
                                  , formData
@@ -472,7 +508,7 @@
                 this.flagCaptcha = false
             },
             onErrorCaptcha (error) {
-                // console.log('Error:', error)
+                console.log('Error:', error)
                 this.recaptcha = "";
                 this.flagCaptcha = false
             },

@@ -72,7 +72,9 @@ class PostFileListSerializer(serializers.ModelSerializer):
 class PostListSerializer(serializers.ModelSerializer):
     url = serializers.SerializerMethodField()
     comments = serializers.SerializerMethodField(read_only=True)
+    files = serializers.SerializerMethodField(read_only=True)
     category_title = serializers.ReadOnlyField()
+    bestcomment = serializers.SerializerMethodField(read_only=True)
 
     class Meta:
         model = Post
@@ -87,6 +89,8 @@ class PostListSerializer(serializers.ModelSerializer):
             "image",
             # "description",
             "comments",
+            "bestcomment",
+            "files",
             "likes",
             "created_at"
         ]
@@ -94,6 +98,29 @@ class PostListSerializer(serializers.ModelSerializer):
     def get_comments(self, obj):
         qs = Comment.objects.filter(parent=obj).filter(is_active=True).filter(parent_response=None).count()
         return qs
+    
+    def get_bestcomment(self, obj):
+     
+        qs = Comment.objects.filter(parent=obj).filter(is_active=True).filter(parent_response=None).order_by('-likes', '-updated_at').first()
+        try:
+            if qs:
+                serializer = BestCommentSerializer(qs, many=False)
+                return serializer.data
+            else:
+                
+                return None
+        except Exception as e:
+            print(e)
+        
+ 
+    
+    def get_files(self, obj):
+        qs = PostFiles.objects.filter(post=obj).filter(type=1)
+        try:
+            serializer = PostFileListSerializer(qs, many=True)
+        except Exception as e:
+            print(e)
+        return serializer.data
 
     def get_url(self, obj):
         return obj.get_api_url()
@@ -213,7 +240,18 @@ class PostsSummarySerializer(serializers.ModelSerializer):
  
         return qs
 
-class YourSerializer(serializers.Serializer):
-   """Your data serializer, define your fields here."""
-   comments = serializers.IntegerField()
-   likes = serializers.IntegerField()
+
+class BestCommentSerializer(serializers.ModelSerializer):
+   
+
+    class Meta:
+        model = Comment
+        fields = [
+            "id",
+            "name",
+            "body",
+            "likes",
+            "updated_at"
+        ]
+
+ 

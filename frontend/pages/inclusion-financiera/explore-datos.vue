@@ -467,7 +467,10 @@ export default {
                 yaxis: {
                     labels: {
                         formatter: function(val) {
-                            return val.toFixed(2);
+                            if(val != null){
+                                return new Intl.NumberFormat('es-PE' , {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(val)
+                            }
+                            return  val;
                         }
                     }
                 },
@@ -508,7 +511,7 @@ export default {
             chartMap: null,
             chartMapDataSet: null,
             chartMapSeries:null,
-            CONSTANTS_DIMENSION_TOTAL: 6, 
+            CONSTANTS_DIMENSION_TOTAL: 0, 
             dataPeruEquiv: [{"id":"PE.3341","name":0},
                             {"id":"PE.LB","name":"lambayeque"},
                             {"id":"PE.PI","name":"piura"},
@@ -668,15 +671,14 @@ export default {
                     categories: this.chart_data.map(item => { return item.month + '-' + item.year }),
                 },
                 yaxis: {
-                    // labels: {
-                    //     formatter: function (val, opts) {
-                    //         if(val != null){
-                    //             return new Intl.NumberFormat('es-PE' , {minimumFractionDigits: 2}).format(val)
-                    //         }
-                    //         return  val;
-                    //     },
-                    // },
-                    
+                    labels: {
+                        formatter: function(val) {
+                            if(val != null){
+                                return new Intl.NumberFormat('es-PE' , {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(val)
+                            }
+                            return  val;
+                        }
+                    }
                 },
                 title:{
                     text:[`Indicador:`,`${this.indicatorSelected.name.trim()}`]
@@ -1035,15 +1037,16 @@ export default {
         },
         reorderDimensions(){
             var dimensionTotal = this.dimensions.find(obj => {
-                    return obj.name === "Total"
+                    return obj.name.toUpperCase() === "TOTAL"
             });
 
             if(dimensionTotal != null){
                 this.dimensions = this.dimensions.filter(function (obj) {
-                    return obj.name !== 'Total';
+                    return obj.name.toUpperCase() !== 'TOTAL';
                 });
                 
                 this.dimensions.push(dimensionTotal)
+                this.CONSTANTS_DIMENSION_TOTAL = dimensionTotal.id;
             }
         }
     },

@@ -62,7 +62,7 @@
                       
                 </div>
             </div>
-            <div class="foro-shadow"></div>
+            <!-- <div class="foro-shadow"></div> -->
         </div>
         <ModalComentarios />
     </div>
