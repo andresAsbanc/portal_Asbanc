@@ -23,7 +23,7 @@
                 <b-card-group class="row" :class="screenWidth <= 768 ? 'loadMoreVersion' : ''">
                     <b-card v-for="(article,index) in zoyla_articles_data" :key="index" :value="article.id" class="card-styling three-columns">      
                         <div class="hardcode-img-card" >
-                            <div class="img-card" :style="`background-image:url(${article.image})`"></div>                        
+                            <div class="img-card" :style="`background-image:url('${article.image}')`"></div>                        
                         </div>
                         <h3>{{article.title | truncate(100)}}</h3>      
                         <b-card-text v-html="$options.filters.truncate(article.summary,170)"></b-card-text>                     
@@ -53,7 +53,7 @@ export default {
     },
     data() {
       return {
-        screenWidth: window.innerWidth,
+        screenWidth: process.client ? window.innerWidth : 0,
         zoila_articles_offset:0,
         zoila_articles_limit:3,
         zoyla_articles_data:[], 

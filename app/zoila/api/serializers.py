@@ -10,7 +10,12 @@ User = get_user_model()
  
 
 class ArticlesListSerializer(serializers.ModelSerializer):
-
+    image = serializers.SerializerMethodField()
+    
+    @classmethod
+    def get_image(cls, obj):
+        return f'{settings.BASE_URL_FRONTEND}{obj.image.url}' if obj.image else ''
+    
     class Meta:
         model = Article
         fields = [
