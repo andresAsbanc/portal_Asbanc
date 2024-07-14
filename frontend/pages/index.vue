@@ -48,7 +48,7 @@
         <h5 class="subtitle text-center">Próximos</h5>
         <h1 class="title t-barlow-bold">Eventos y Webinars</h1>
         <b-card-group deck>        
-              <b-card class="card-styling event-webinar-card mr-sm-4" :class="home.type_one == 'WEBINAR' ? 'webinar':'event'" v-if="home.event_document_one_event">
+              <b-card class="card-styling event-webinar-card mr-sm-4" :class="home.type_one == 'WEBINAR' ? 'webinar':'event'" v-if="home.event_document_one_event && home.event_document_one_event.register_date">
                 <div class="hardcode-img-card" >
                   <img :src="home.event_document_one_event.main_image" alt="img">
                   <small class="date">{{$moment(home.event_document_one_event.register_date).format('DD/MM/YY')}}</small>
@@ -60,7 +60,7 @@
                 <a :href="home.type_one == 'WEBINAR' ? `/webinar/${home.event_document_one_event.seo_url}`:`/evento/${home.event_document_one_event.seo_url}`" class="btn btn-global " :class="home.type_one == 'WEBINAR' ? 'btn-pink':'btn-celeste'" v-html="home.type_one == 'WEBINAR' ? 'Regístrate':'Más información'"></a>
               </b-card>
 
-              <b-card class="card-styling event-webinar-card" :class="home.type_two == 'WEBINAR' ? 'webinar':'event'" v-if="home.event_document_two_event">
+              <b-card class="card-styling event-webinar-card" :class="home.type_two == 'WEBINAR' ? 'webinar':'event'" v-if="home.event_document_two_event && home.event_document_two_event.register_date">
                 <div class="hardcode-img-card" >
                   <img :src="home.event_document_two_event.main_image" alt="img">
                   <small class="date">{{$moment(home.event_document_two_event.register_date).format('DD/MM/YY')}}</small>

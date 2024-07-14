@@ -314,12 +314,13 @@ class HomeSerializer(serializers.ModelSerializer):
     def get_event_document_two_event(cls, obj):
         instance = obj
         content_two = ''
-        if instance.type_two == EVENT:
-            content_two = Event.objects.filter(id=int(instance.event_document_two_event))
-        else:
-            if instance.event_document_two_event:
-                content_two = Webinar.objects.filter(id=int(instance.event_document_two_event))
-                content_two = content_two.last()
+        if instance.type_two:
+            if instance.type_two == EVENT:
+                content_two = Event.objects.filter(id=int(instance.event_document_two_event))
+            else:
+                if instance.event_document_two_event:
+                    content_two = Webinar.objects.filter(id=int(instance.event_document_two_event))
+                    content_two = content_two.last()
         register_date = None
         if content_two:
             if instance.type_two != EVENT:
