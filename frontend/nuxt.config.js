@@ -19,6 +19,12 @@ module.exports = {
         hid: 'hotjar',
         src: '//static.hotjar.com/c/hotjar-3913912.js?sv=6',
         async: true
+      },
+      // Freshchat script
+      {
+        src: 'https://fw-cdn.com/11009541/3758201.js',
+        async: true,
+        defer: true
       }
     ]
   },

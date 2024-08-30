@@ -317,6 +317,7 @@ class HomeSerializer(serializers.ModelSerializer):
         if instance.type_two:
             if instance.type_two == EVENT:
                 content_two = Event.objects.filter(id=int(instance.event_document_two_event))
+                content_two = content_two.last()
             else:
                 if instance.event_document_two_event:
                     content_two = Webinar.objects.filter(id=int(instance.event_document_two_event))
