@@ -683,7 +683,8 @@ ENV/
 # mkdocs documentation
 /site
 
-django.pid
-frontend/vue.pid
-
 # End of https://www.gitignore.io/api/macos,linux,django,python,pycharm
+
+# identify
+upfront_rsa
+upfront_rsa.pub
