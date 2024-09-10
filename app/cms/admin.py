@@ -352,7 +352,7 @@ class OtherPagesAdmin(ModelBaseAdmin, nested_admin.NestedModelAdmin):
     inlines = [OtherPagesReclamationsInline]
     fieldsets = [
         (None, {'fields': ['cookie_message']}),
-        ('Contacto Whatsapp', {'fields': ['wsp_number']}),
+        ('Contacto Whatsapp', {'fields': ['show_wsp_number', 'wsp_number']}),
         ('Pantalla Contacto', {'fields': ['contact_email', 'contact_address', 'contact_mobile']}),
         ('Pantalla Glosario', {'fields': ['glossary_title', 'tagging_first', 'tagging_first_input']}),
         ('Pantalla Tasas y Gastos', {'fields': ['re_title', 're_description']}),

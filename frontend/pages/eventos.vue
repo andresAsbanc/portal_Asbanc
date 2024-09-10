@@ -115,7 +115,7 @@
             </b-tab>
         </b-tabs>
         
-        <whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
+        <whatsapp v-if="otherPages[0].wsp_number && otherPages[0].show_wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
         <div class="bg-yellow-webinar webinar_yellow" style="background-image:url('/images/abstract-logo-bg.svg')" :class="tabIndex == 0 ? 'd-none':''">
             <div class="container yellow-content pt-2 pb-1">
                 <h1>{{ eventWebinar[0].title }}</h1>

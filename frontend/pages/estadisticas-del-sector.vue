@@ -123,7 +123,7 @@
         </b-tabs>
       </div>
     </div>
-	<whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
+	<whatsapp v-if="otherPages[0].wsp_number && otherPages[0].show_wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
   </div>
 
 

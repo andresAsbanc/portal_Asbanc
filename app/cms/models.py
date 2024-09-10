@@ -284,6 +284,10 @@ class OtherPages(models.Model):
     wsp_number = models.TextField(
         verbose_name=u'Vínculo'
     )
+    
+    show_wsp_number = models.BooleanField(
+        verbose_name=u'Mostrar chat whatsapp', default=True,
+    )
 
     contact_email = models.EmailField(
         verbose_name=u'Email'

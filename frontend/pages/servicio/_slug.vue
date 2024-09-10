@@ -11,7 +11,7 @@
                 <b-breadcrumb-item active>{{ this.service && this.service.seo_title ? this.service.seo_title : 'Default Title' }}</b-breadcrumb-item>
             </b-breadcrumb>
         </div>
-        <whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
+        <whatsapp v-if="otherPages[0].wsp_number && otherPages[0].show_wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
 
       <div class="container-fluid pt-4">
           <div class="row text-template pt-1 service-template-text">

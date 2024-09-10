@@ -143,7 +143,7 @@
                 </div>
             </div>
             <!-- <div class="foro-shadow"></div> -->
-            <whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
+            <whatsapp v-if="otherPages[0].wsp_number && otherPages[0].show_wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
         </div>
         <b-modal id="modal-crear-tema" modal-class="modal-rounded" scrollable hide-header centered>
             <div class="modal-close" @click="$bvModal.hide('modal-crear-tema')">

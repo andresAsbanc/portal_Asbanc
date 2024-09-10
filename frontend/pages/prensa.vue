@@ -138,7 +138,7 @@
                 </div>                                    
             </b-tab>
         </b-tabs>
-        <whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>        
+        <whatsapp v-if="otherPages[0].wsp_number && otherPages[0].show_wsp_number" :url="otherPages[0].wsp_number"></whatsapp>        
         <div v-if="journalists.contact" class="bg-yellow-webinar prensa-bg" style="background-image:url('/images/abstract-logo-bg.svg')" :class="tabIndex == 0 ? 'd-none':''">
             <div class="container yellow-content pb-1">
                 <h1>Contáctanos</h1>                
@@ -151,7 +151,7 @@
                 
             </div>                        
         </div>
-		<whatsapp v-if="otherPages[0].wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
+		<whatsapp v-if="otherPages[0].wsp_number && otherPages[0].show_wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
   </div>
 </template>
 
