@@ -667,6 +667,7 @@ celerybeat-schedule
 
 # dotenv
 .env
+./frontend/.env
 
 # virtualenv
 .venv
