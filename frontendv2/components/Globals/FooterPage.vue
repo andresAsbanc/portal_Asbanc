@@ -22,11 +22,11 @@
           <div class="col-sm-3 col-12">
             <h5>{{$store.state.FootHead.footer_column_three}}</h5>
             <div class="row social-icons">              
-              <a v-for="social in $store.state.FootHead.social_network" :key="social.id+'social'" v-if="social.option == 'FB'" :href="social.link" target="blank" class="pl-sm-3 pr-sm-3"><b-icon icon="facebook" aria-hidden="true"></b-icon></a>
-              <a v-for="social in $store.state.FootHead.social_network" :key="social.id+'social'" v-if="social.option == 'IG'" :href="social.link" target="blank" class="pr-sm-3"><b-icon icon="instagram" aria-hidden="true"></b-icon></a>
-              <a v-for="social in $store.state.FootHead.social_network" :key="social.id+'social'" v-if="social.option == 'LK'" :href="social.link" target="blank" class="pr-sm-3"><img class="foot-icon" src="/images/linkedin.svg"></a>
-              <a v-for="social in $store.state.FootHead.social_network" :key="social.id+'social'" v-if="social.option == 'TW'" :href="social.link" target="blank" class="pr-sm-3"><b-icon icon="twitter" aria-hidden="true"></b-icon></a>
-              <a v-for="social in $store.state.FootHead.social_network" :key="social.id+'social'" v-if="social.option == 'YT'" :href="social.link" target="blank"><img class="foot-icon" src="/images/youtube.svg"></a>
+              <a v-for="social in $store.state.FootHead.social_network" :key="social.id+'social'" v-if="social.option == 'FB'" :href="social.link" target="blank" class="pl-sm-3 pr-sm-3"><img class="foot-icon" src="{{social.logo.url}}"></a>
+              <a v-for="social in $store.state.FootHead.social_network" :key="social.id+'social'" v-if="social.option == 'IG'" :href="social.link" target="blank" class="pr-sm-3"><img class="foot-icon" src="{{social.logo.url}}"></a>
+              <a v-for="social in $store.state.FootHead.social_network" :key="social.id+'social'" v-if="social.option == 'LK'" :href="social.link" target="blank" class="pr-sm-3"><img class="foot-icon" src="{{social.logo.url}}"></a>
+              <a v-for="social in $store.state.FootHead.social_network" :key="social.id+'social'" v-if="social.option == 'TW'" :href="social.link" target="blank" class="pr-sm-3"><img class="foot-icon" src="{{social.logo.url}}"></a>
+              <a v-for="social in $store.state.FootHead.social_network" :key="social.id+'social'" v-if="social.option == 'YT'" :href="social.link" target="blank"><img class="foot-icon" src="{{social.logo.url}}"></a>
             </div>
           </div>
         </div>

@@ -11,6 +11,12 @@ from django.conf import settings
 
 
 class SocialNetworkSerializer(serializers.ModelSerializer):
+    logo_url = serializers.SerializerMethodField()
+
+    @classmethod
+    def get_logo_url(cls, obj):
+        return f'{settings.BASE_URL_FRONTEND}{obj.logo.url}' if obj.logo else ''
+    
     class Meta:
         model = SocialNetwork
         fields = "__all__"
@@ -245,44 +251,83 @@ class HomeSerializer(serializers.ModelSerializer):
     event_document_two_event = serializers.SerializerMethodField()
     banking_report = ListBankingReportsReducedHomeSerializers()
     new_report = serializers.SerializerMethodField()
+    bank_report = serializers.SerializerMethodField()
 
     @classmethod
     def get_new_report(cls, obj):
-        news = New.objects.filter(is_active=ACTIVE, my_order__isnull=False).order_by('my_order', '-register_date')[:3]
+        # news = New.objects.filter(is_active=ACTIVE, my_order__isnull=False).order_by('my_order', '-register_date')[:3]
         news_list = list()
-        for new in news:
-            try:
-                news_list.append({
-                    "seo_url": f'{new.seo_url}',
-                    "title": new.title,
-                    "horizontal_image": f'{settings.BASE_URL_FRONTEND}/{new.horizontal_image.url}',
-                    "vertical_image": f'{settings.BASE_URL_FRONTEND}/{new.vertical_image.url}',
-                    "resumen": new.description,
-                    'register_date': new.register_date
-                })
-            except Exception as e:
-                pass
+        if obj.news1:
+            new = obj.news1
+            news_list.append({
+                        "seo_url": f'{new.seo_url}',
+                        "title": new.title,
+                        "horizontal_image": f'{settings.BASE_URL_FRONTEND}/{new.horizontal_image.url}',
+                        "vertical_image": f'{settings.BASE_URL_FRONTEND}/{new.vertical_image.url}',
+                        "resumen": new.description,
+                        'register_date': new.register_date
+                    })
+        
+        if obj.news2:
+            new = obj.news2
+            news_list.append({
+                        "seo_url": f'{new.seo_url}',
+                        "title": new.title,
+                        "horizontal_image": f'{settings.BASE_URL_FRONTEND}/{new.horizontal_image.url}',
+                        "vertical_image": f'{settings.BASE_URL_FRONTEND}/{new.vertical_image.url}',
+                        "resumen": new.description,
+                        'register_date': new.register_date
+                    })
+        # for new in news:
+        #     try:
+        #         news_list.append({
+        #             "seo_url": f'{new.seo_url}',
+        #             "title": new.title,
+        #             "horizontal_image": f'{settings.BASE_URL_FRONTEND}/{new.horizontal_image.url}',
+        #             "vertical_image": f'{settings.BASE_URL_FRONTEND}/{new.vertical_image.url}',
+        #             "resumen": new.description,
+        #             'register_date': new.register_date
+        #         })
+        #     except Exception as e:
+        #         pass
 
         return news_list
+
+    @classmethod
+    def get_bank_report(cls, obj):
+        report_list = list()
+        for item in [obj.banking_report, obj.banking_report2, obj.banking_report3]:
+            if item:
+                report_list.append({
+                            "seo_url": f'{item.seo_url}',
+                            "title": item.title,
+                            "horizontal_image": f'{settings.BASE_URL_FRONTEND}/{item.file.url}',
+                            "vertical_image": f'{settings.BASE_URL_FRONTEND}/{item.file.url}',
+                            "resumen": item.sub_title,
+                            'register_date': item.register_date
+                        })
+
+        return report_list
 
     @classmethod
     def get_event_document_one_event(cls, obj):
         instance = obj
         content_one = ''
-        if instance.type_one == EVENT:
-            content_one = Event.objects.filter(id=int(instance.event_document_one_event))
-        else:
-            content_one = Webinar.objects.filter(id=int(instance.event_document_one_event))
-        content_one = content_one.last()
-        register_date = None
-        if content_one:
-            if instance.type_one != EVENT:
-                if content_one.webinardetail_set.exists():
-                    register_date = content_one.webinardetail_set.first().register_date
-            elif instance.type_one == EVENT:
-                if content_one.eventprogram_set.exists():
-                    if content_one.eventprogram_set.first().eventprogramday_set.exists():
-                        register_date = content_one.eventprogram_set.first().eventprogramday_set.first().register_date
+        if instance.type_one and instance.event_document_one_event:
+            if instance.type_one == EVENT:
+                content_one = Event.objects.filter(id=int(instance.event_document_one_event))
+            else:
+                content_one = Webinar.objects.filter(id=int(instance.event_document_one_event))
+            content_one = content_one.last()
+            register_date = None
+            if content_one:
+                if instance.type_one != EVENT:
+                    if content_one.webinardetail_set.exists():
+                        register_date = content_one.webinardetail_set.first().register_date
+                elif instance.type_one == EVENT:
+                    if content_one.eventprogram_set.exists():
+                        if content_one.eventprogram_set.first().eventprogramday_set.exists():
+                            register_date = content_one.eventprogram_set.first().eventprogramday_set.first().register_date
         catalogue_image = None
         if content_one:
             if instance.type_one != EVENT:
@@ -314,7 +359,7 @@ class HomeSerializer(serializers.ModelSerializer):
     def get_event_document_two_event(cls, obj):
         instance = obj
         content_two = ''
-        if instance.type_two:
+        if instance.type_two and instance.event_document_two_event:
             if instance.type_two == EVENT:
                 content_two = Event.objects.filter(id=int(instance.event_document_two_event))
                 content_two = content_two.last()

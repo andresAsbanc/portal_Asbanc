@@ -1,6 +1,7 @@
 <template>
   <div>
     <pre-load-skeleton v-if="loading" viewSection="home"></pre-load-skeleton>
+    <!-- Novedades -->
     <div class="container pb-4">
       <Banners v-if="!loading" :slides="home.banners" class="banner_home" />
       <h1 v-if="!loading && home.new_report.length" class="title mt-sm-4">
@@ -14,7 +15,8 @@
       </div>
     </div>
     <!-- reciente informe bancario -->
-    <section v-if="!loading && home.banking_report != null" class="bank-informations mt-4">
+    <!-- Estilo: individual -->
+    <section v-if="!loading && home.banking_report != null && home.banking_report2 == null" class="bank-informations mt-4">
       <div class="container pt-4 pl-3 pr-3 pl-sm-5 pr-sm-5">
           <h1 class="title pl-3 pr-3">
             Informes Bancarios
@@ -43,10 +45,21 @@
           </div>
       </div>
     </section>
-    <section v-if="!loading && home.event_document_one_event.title || !loading && home.event_document_two_event.title" class="events-webinars" style="background-image:url('/images/abstract-logo-bg.svg')">
+    <section v-if="!loading && home.banking_report != null && home.banking_report2 != null" class="bank-informations mt-4">
+      <div class="container pt-4 pl-3 pr-3 pl-sm-5 pr-sm-5">
+          <h1 class="title pl-3 pr-3">
+            Informes Bancarios
+          </h1>
+          <CardsBox v-if="!loading && home.bank_report.length" :limitCard="3" urlIntern="estadistica-del-sector" colorDots="pink" :datas="home.bank_report" :date="true" :subtheme="''" class="mb-5 pl-1 pr-1 pl-sm-4 pr-sm-4 home-news"  btnStyle="blank-pink" btnText="Leer noticia"  globalBtnStyle="pink"  />        
+          <div  v-if="!loading" class="mx-auto text-center pb-4">
+            <nuxt-link class="btn btn-global btn-blue mt-5 mb-4 mx-auto" to="/estadisticas-del-sector">Ver más</nuxt-link>
+          </div>
+      </div>
+    </section>
+    <section v-if="!loading && home.label_events1 && home.event_document_one_event.title || !loading && home.label_events1 && home.event_document_two_event.title" class="events-webinars" style="background-image:url('/images/abstract-logo-bg.svg')">
       <div class="container p-3 p-sm-1 p-lg-5 pb-5 pb-sm-1">
-        <h5 class="subtitle text-center">Próximos</h5>
-        <h1 class="title t-barlow-bold">Eventos y Webinars</h1>
+        <h5 class="subtitle text-center">{{home.label_events1}}</h5>
+        <h1 class="title t-barlow-bold">{{home.label_events2}}</h1>
         <b-card-group deck>        
               <b-card class="card-styling event-webinar-card mr-sm-4" :class="home.type_one == 'WEBINAR' ? 'webinar':'event'" v-if="home.event_document_one_event && home.event_document_one_event.register_date">
                 <div class="hardcode-img-card" >

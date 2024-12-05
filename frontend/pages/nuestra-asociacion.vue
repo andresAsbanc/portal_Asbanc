@@ -637,17 +637,14 @@ export default {
 
 <style lang="scss">
 .yellow-info{    
-    background-image: url('/images/yellow-rectangle.svg');
-    background-size: 92%;
-    background-repeat: no-repeat;
-    background-position-x: right;
-    padding: 4% 5% 4% 14%;
+    padding: 4% 5% 2% 14%;
+    background-color: #F4D500;
+    border-top-left-radius: 50px;
     @media screen and (min-width:1301px) and (max-width:1400px){
         padding: 4% 5% 2% 14%;
     }
     @media screen and (min-width:1270px) and (max-width:1300px){
         padding:4% 5% 2% 14%;
-        background-size: 96%;
     }
     @media screen and (min-width:1270px){
         .card-resume{
@@ -659,6 +656,7 @@ export default {
     }
     @media screen and (min-width:767px) and (max-width:769px) and (orientation: portrait){
         padding:5% 2%;
+        border-top-left-radius: 0;
         background-color:#F4D500;
     }
     @media screen and (min-width:1022px) and (max-width:1025px) and (orientation: landscape){
@@ -667,6 +665,7 @@ export default {
     }
     @media screen and (min-width:501px) and (max-width:900px) and (orientation: landscape){
         padding:5% 2%;
+        border-top-left-radius: 0;
         background-color:#F4D500;
         .row{
             width:100%;
@@ -678,6 +677,7 @@ export default {
     }
     @media screen and (max-width:500px){
         background-color:#F4D500;
+        border-top-left-radius: 0;
         padding:10% 5% 4%;
     }
 }

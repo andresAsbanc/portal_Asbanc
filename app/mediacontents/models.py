@@ -753,7 +753,7 @@ class New(AbstractSEO):
     )
 
     def __str__(self):
-        return F'Noticias {str(self.id).zfill(4)}'
+        return F'Noticias {str(self.id).zfill(4)} - {self.title}'
 
     class Meta:
         verbose_name = u'Noticias'

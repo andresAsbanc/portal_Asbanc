@@ -1,7 +1,7 @@
 from app.commons.models import (AbstractSEO, )
 from django.core.validators import MinLengthValidator
 from app.commons.constants import (TYPE_CMS, EVENT, STATE_CONTACT, REGISTERED, ORIGIN_CHOICES, COLOR_CHOICES, BLUE,
-                                   WEBINAR, SPONSOR, CONTACT)
+                                   WEBINAR, SPONSOR, CONTACT, ACTIVE)
 from upload_validator import FileTypeValidator
 from app.commons.fields import RichTextUploadingYoutubeField
 from app.mediacontents.models import Event, Webinar
@@ -21,33 +21,94 @@ from openpyxl.writer.excel import save_virtual_workbook
 class Home(AbstractSEO):
     banking_report = models.ForeignKey(
         'stadisticts.ListBankingReports',
-        verbose_name=u'Reciente informe bancario',
+        verbose_name=u'Reciente informe bancario - #1',
+        related_name='banking_report1',
         on_delete=models.SET_NULL,
+        limit_choices_to={'is_active': ACTIVE},
         null=True
+    )
+
+    banking_report2 = models.ForeignKey(
+        'stadisticts.ListBankingReports',
+        verbose_name=u'Reciente informe bancario - #2',
+        related_name='banking_report2',
+        on_delete=models.SET_NULL,
+        limit_choices_to={'is_active': ACTIVE},
+        null=True,
+        blank=True
+    )
+
+    banking_report3 = models.ForeignKey(
+        'stadisticts.ListBankingReports',
+        verbose_name=u'Reciente informe bancario - #3',
+        related_name='banking_report3',
+        on_delete=models.SET_NULL,
+        limit_choices_to={'is_active': ACTIVE},
+        null=True,
+        blank=True
+    )
+
+    news1 = models.ForeignKey(
+        'mediacontents.New',
+        verbose_name=u'Noticia - #1',
+        related_name='news1',
+        on_delete=models.SET_NULL,
+        limit_choices_to={'is_active': ACTIVE},
+        null=True,
+        blank=False
+    )
+
+    news2 = models.ForeignKey(
+        'mediacontents.New',
+        verbose_name=u'Noticia - #2',
+        related_name='news2',
+        on_delete=models.SET_NULL,
+        limit_choices_to={'is_active': ACTIVE},
+        null=True,
+        blank=False
+    )
+
+    label_events1 = models.CharField(
+        max_length=100,
+        verbose_name=u'Eventos - Título',
+        default='Próximos',
+        blank=True,
+        help_text='En caso este campo esté vacío, se ocultará la sección de Eventos'
+    )
+
+    label_events2 = models.CharField(
+        max_length=100,
+        verbose_name=u'Eventos - Sub-título',
+        default='EVENTOS Y WEBINARS',
+        blank=True
     )
 
     type_one = models.CharField(
         verbose_name=u'Evento #01 - Tipo',
         max_length=10,
         choices=TYPE_CMS,
-        default=EVENT
+        default=EVENT,
+        blank=True
     )
 
     event_document_one_event = models.CharField(
         max_length=5,
-        verbose_name=u'Evento #01'
+        verbose_name=u'Evento #01',
+        blank=True
     )
 
     type_two = models.CharField(
         verbose_name=u'Evento #02 - Tipo',
         choices=TYPE_CMS,
         default=EVENT,
-        max_length=10
+        max_length=10,
+        blank=True
     )
 
     event_document_two_event = models.CharField(
         max_length=5,
-        verbose_name=u'Evento #02'
+        verbose_name=u'Evento #02',
+        blank=True
     )
 
     def __str__(self):
@@ -777,6 +838,18 @@ class SocialNetwork(models.Model):
     link = models.URLField(
         verbose_name=u'Link'
     )
+
+    logo = models.FileField(
+        verbose_name=u'Logo',
+        upload_to='home/image',
+        validators=[
+            FileTypeValidator(allowed_types=['image/svg', 'image/png']),
+        ],
+        null=True,
+        blank=False,
+        help_text='El ancho y alto debe ser 24px. los formatos permitidos son SVG Y PNG'
+    )
+
 
     my_order = models.PositiveIntegerField(
         verbose_name=u'Orden',
