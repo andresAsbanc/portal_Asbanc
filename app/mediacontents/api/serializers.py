@@ -224,6 +224,7 @@ class EventSerializer(EventBaseSerializer):
 
     main_image = serializers.SerializerMethodField()
     seo_image = serializers.SerializerMethodField()
+    final_date = serializers.SerializerMethodField()
 
     @classmethod
     def get_seo_image(cls, obj):
@@ -234,6 +235,10 @@ class EventSerializer(EventBaseSerializer):
     @classmethod
     def get_main_image(cls, obj):
         return f'{settings.BASE_URL_FRONTEND}{obj.main_image.url}' if obj.main_image else ''
+
+    @classmethod
+    def get_final_date(cls, obj):
+        return obj.get_last_register_date()
 
     # @classmethod
     # def get_catalogue_image(cls, obj):

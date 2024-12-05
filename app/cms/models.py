@@ -45,7 +45,8 @@ class Home(AbstractSEO):
         on_delete=models.SET_NULL,
         limit_choices_to={'is_active': ACTIVE},
         null=True,
-        blank=True
+        blank=True,
+        help_text='No colocar informe #3, sino ha colocado el informe #2'
     )
 
     news1 = models.ForeignKey(

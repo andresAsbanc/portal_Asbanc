@@ -25,7 +25,14 @@
         <div class="d-block d-lg-none">
           <div class="dropdown-zone mb-0" >
             <b-dropdown id="dropdown-asosiacion" :text="tabInfo[tabSelected].title" class="d-block  d-lg-none mx-auto with-line">
-                <b-dropdown-item v-for="tab in tabInfo" :key="tab.id" @click="tabSelected = tab.id;goToNextEventMobile(tab.id)">{{tab.title}}</b-dropdown-item>              
+                <b-dropdown-item 
+                  v-for="tab in tabInfo" 
+                  :key="tab.id" 
+                  :disabled="isTabDisabled(tab.id, event.final_date)"
+                  @click="tabSelected = tab.id;goToNextEventMobile(tab.id)"
+                >
+                  {{tab.title}}
+                </b-dropdown-item>              
             </b-dropdown>
           </div>
         </div>
@@ -901,7 +908,7 @@
                 </div>
                 </client-only>
             </b-tab>
-            <b-tab title="Contacto">
+            <b-tab title="Contacto" :disabled="isTabDisabled(4, event.final_date)">
               <client-only>                
                 <contact-form :listCategory="listCategories" :motive="true" :originId="event.id" titleMotive="Motivo" class="event-contact" originData="EVENT" titleContact="Contáctanos"></contact-form>
                 <div class="bg-yellow-webinar down-contact" style="background-image:url(/images/abstract-logo-bg.svg)">
@@ -1682,7 +1689,15 @@ export default {
             });  
           }
           
-    }
+    },
+    isTabDisabled(tabId, finalDate) {
+      if (tabId === 4) {
+        const today = new Date();
+        const eventDate = new Date(finalDate);
+        return eventDate < today; // Disable if final_date is older than today
+      }
+      return false; // All other tabs remain enabled
+    },
   },
   watch: {    
     personalDataPills(newVal, oldVal) {
@@ -2367,5 +2382,11 @@ export default {
     height:auto;
     visibility:visible;
   }
+}
+.dropdown-item.disabled{
+  color: gray !important;
+}
+.nav-link.disabled{
+  color: gray !important;
 }
 </style>

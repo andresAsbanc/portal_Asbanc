@@ -13,7 +13,7 @@ from app.commons.constants import (IS_ACTIVE_CHOICES, ACTIVE, NEW_ORDER_CHOICES,
 
 from colorfield.fields import ColorField
 from django.http import HttpResponse
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import os
 import openpyxl
@@ -1016,6 +1016,21 @@ class Event(AbstractSEO):
     def register_date_internalv2(self, format_date="%Y-%m-%d"):
         return self.eventprogram_set.first().eventprogramday_set.first().register_date.strftime(
             format_date) if self.eventprogram_set.exists() else None
+
+    def get_last_register_date(self):
+        """
+        Retrieve the last register_date associated with the event.
+        If no register_date is found, return tomorrow's date.
+        """
+        last_date = (
+            EventProgramDay.objects.filter(event_program__event=self)
+            .order_by('-register_date')
+            .values_list('register_date', flat=True)
+            .first()
+        )
+        if last_date:
+            return last_date
+        return datetime.now().date() + timedelta(days=1)
 
     class Meta:
         verbose_name = u'Eventos'
