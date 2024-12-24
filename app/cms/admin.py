@@ -1,7 +1,7 @@
 from .models import (Home, HomeBanner, Contact, OtherPages, OtherPagesReclamations, OtherPagesReclamationsService,
                      OtherPagesReclamationsServiceDetail, Glossary, Faq, Question, PrivatePolicy, Policy,
                      Term, TermConditions, RateSimulations, Simulations, FooterInternal, HeaderFooter, HeaderInternal,
-                     SocialNetwork, GlossaryCategory, FaqGroup, GlossaryStartWith)
+                     SocialNetwork, GlossaryCategory, FaqGroup, GlossaryStartWith, SocialNetworkIcons)
 
 from .forms import (HomeForm, HomeBannerForm, ContactForm, OtherPagesForm, OtherPagesReclamationsServiceForm,
                     OtherPagesReclamationsServiceDetailForm, GlossaryForm)
@@ -534,3 +534,9 @@ class HomeAdmin(ModelBaseAdmin):
             )
         }
         js = ('js/home.js',)
+
+
+@admin.register(SocialNetworkIcons)
+class SocialNetworkIconsAdmin(admin.ModelAdmin):
+    list_display = ('option', 'logo')
+    

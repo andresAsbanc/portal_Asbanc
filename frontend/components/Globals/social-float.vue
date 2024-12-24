@@ -6,7 +6,7 @@
         <a v-for="social in $store.state.FootHead.social_network" :key="social.id+'social'" v-if="social.option == 'TW'" :href="social.link" ><b-icon icon="twitter" aria-hidden="true"></b-icon></a>        
         
     </div>
-    <div v-else class="list-icons">
+    <div v-else :class="listIconsClass">
          <ShareNetwork
             network="facebook"
             :url="url"
@@ -40,7 +40,7 @@
             :quote="description"            
             class="socials ml-sm-3"
         >
-            <img src="/images/telegram.png" class="social-icon" alt="">
+            <img :src="telegramIcon" class="social-icon" alt="">
         </ShareNetwork>
         <ShareNetwork
             network="Messenger"
@@ -77,7 +77,19 @@ export default {
         titulo:String,
         url:String,        
         description:String,
-        hashtags:String
+        hashtags:String,
+        socialmediaicons:Object
+    },
+    computed: {
+        telegramIcon() {
+            return this.socialmediaicons?.telegram_logo || '/images/telegram.png'; // Fallback to default image
+        },
+        listIconsClass() {
+        // Dynamically set the class based on whether socialmediaicons is empty
+        return this.socialmediaicons && Object.keys(this.socialmediaicons).length > 0
+            ? 'list-icons custom'
+            : 'list-icons';
+        },
     },
     methods:{
         openPopUp(url){
@@ -167,6 +179,17 @@ export default {
             }
         }
     }
+    .list-icons.custom {
+        a {
+            background-color: transparent !important; /* Remove background color */
+            border-radius: 0 !important; /* Remove border radius */
+            padding: 0 !important; /* Remove padding */
+            img {
+                width: 35px;
+                height: 35px;
+            }
+        }
+    }
     &.horizontal-icons{
         position:absolute;
         .list-icons{
@@ -244,5 +267,15 @@ export default {
     position: relative;
     bottom:2px;
     z-index: 20;
+}
+.float-socials.news-socialmedia.scrolled {
+  position: fixed !important;
+  top: 15%;
+  right: 2%;
+  z-index: 20;
+
+  .list-icons{
+    flex-direction: column !important;
+  }
 }
 </style>

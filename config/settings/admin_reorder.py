@@ -153,6 +153,10 @@ ADMIN_CONFIG = (
                 'model': 'cms.HeaderFooter',
                 'label': u'Header & Footer',
             },
+            {
+                'model': 'cms.SocialNetworkIcons',
+                'label': u'Íconos Redes Sociales',
+            },
         ]
     },
     {

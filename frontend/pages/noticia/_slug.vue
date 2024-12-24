@@ -13,9 +13,9 @@
         </div>        
         
         <div>        
-            <socialfloat :url="baseUrl+'/noticia/'+currentNews.seo_url" :description="currentNews.resume" :hashtags="currentNews.seo_keyword" :titulo="currentNews.title" :class="currentNews.related_content || currentNews.template == '8' ? 'news-socialmedia mb-0 mb-sm-1 mt-5 mt-md-1 mt-lg-5 pt-sm-3 ':'mt-5'"></socialfloat>            
+            <socialfloat :url="baseUrl+'/noticia/'+currentNews.seo_url" :description="currentNews.resume" :hashtags="currentNews.seo_keyword" :titulo="currentNews.title" :socialmediaicons="socialmediaicons" :class="currentNews.related_content || currentNews.template == '8' ? 'news-socialmedia mb-0 mb-sm-1 mt-5 mt-md-1 mt-lg-5 pt-sm-3 ':'mt-5'"></socialfloat>            
         </div>
-        <div class="container container-fluid-news pl-sm-5 date-new" :class="currentNews.related_content || currentNews.template == '8' ? 'pink-related':''">
+        <div id="date-news" class="container container-fluid-news pl-sm-5 date-new" :class="currentNews.related_content || currentNews.template == '8' ? 'pink-related':''">
             <span class="t-pink pl-lg-2">{{ $moment(currentNews.register_date).format('DD [de] MMMM [de] YYYY') }}</span>    
         </div>
         <div class="container container-fluid-news pl-5" v-if="currentNews.related_content || currentNews.template == '8'">
@@ -161,7 +161,9 @@ export default {
         const news = await $axios.$get(`/news/?seo_url=${route.params.slug}`)           
         const interestNews = await $axios.$get(`/news/?avoid_seo_url=${route.params.slug}`)    
         const currentNews = news[0]
-        return { news, interestNews,currentNews }
+        const data = await $axios.$get(`/socialmediaicons/`); // Add API call here
+        const socialmediaicons = data[0]
+        return { news, interestNews,currentNews, socialmediaicons }
     },
     filters:{
         truncate(value,length){
@@ -194,6 +196,25 @@ export default {
             setTimeout(() => this.$nuxt.$loading.finish(), 2500)
             this.finish()
         })
+
+        // Ensure the code runs only on the client
+        if (process.client) {
+            document.addEventListener('scroll', function () {
+                const visual_placeholder = document.querySelector('.breadcrump-base');
+                const socialIcons = document.querySelector('.float-socials.news-socialmedia');
+
+                if (!visual_placeholder || !socialIcons) return; // Ensure elements exist
+
+                const rect = visual_placeholder.getBoundingClientRect();
+
+                // Add or remove `scrolled` class based on #date-news visibility
+                if (rect.bottom < 0) {
+                    socialIcons.classList.add('scrolled'); // Add class when out of view
+                } else {
+                    socialIcons.classList.remove('scrolled'); // Remove class when in view
+                }
+            });
+        }
     }
 }
 </script>

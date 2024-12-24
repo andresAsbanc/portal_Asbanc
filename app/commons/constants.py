@@ -239,3 +239,19 @@ ORIGIN_SEO_CHOICES = (
     (TERMS, 'TÉRMINOS Y CONDICIONES'),
     (GLOSSARY, 'GLOSARIO')
 )
+
+FB = 'FB'
+IG = 'IG'
+TW = 'TW'
+LK = 'LK'
+YT = 'YT'
+TL = 'TL'
+
+SOCIAL_CHOICES = (
+    (FB, 'FACEBOOK'),
+    (IG, 'INSTAGRAM'),
+    (TW, 'TWITTER'),
+    (LK, 'LINKEDIN'),
+    (YT, 'YOUTUBE'),
+    (TL, 'TELEGRAM'),
+)

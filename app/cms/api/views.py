@@ -3,7 +3,8 @@ from app.cms.models import (Home, Contact, OtherPages, Glossary, Faq, FaqGroup, 
                             RateSimulations, HeaderFooter, GlossaryStartWith)
 from app.cms.api.serializers import (HomeSerializer, ContactSerializer, OtherPagesSerializer, GlossarySerializer,
                                      FaqSerializer, PrivatePolicySerializer, TermConditionsSerializer,
-                                     RateSimulationsSerializer, HeaderFooterSerializer, GlossaryStartWithSerializer)
+                                     RateSimulationsSerializer, HeaderFooterSerializer, GlossaryStartWithSerializer,
+                                     SocialMediaIconsSerializer)
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from app.commons.filter_api import GlossaryFilter
@@ -130,3 +131,11 @@ class ContactView(APIView):
                 return Response({'status_code': 500})
 
         return Response({'status_code': 200})
+
+
+class SocialMediaIconsView(generics.ListAPIView):
+    permission_classes = (IsAuthenticatedOrReadOnly,)
+    allowed_methods = ['GET']
+    serializer_class = SocialMediaIconsSerializer
+    queryset = Home.objects.all()
+

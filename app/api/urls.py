@@ -12,7 +12,7 @@ from app.stadisticts.api.views import (RatesListView, TrimesterReportsListView, 
 from app.mediacontents.api.views import (WebinarListView, EventWebinarListView, MediaContentListView, ThemeListView,
                                          NewListView, EventListView, EventRegisterView)
 from app.cms.api.views import (HomeView, ContactView, OtherPageView, GlossaryView, FaqView, PrivatePolicyView,
-                               TermConditionsView, RateSimulationsView, HeaderFooterView, GlossaryStartWithView)
+                               TermConditionsView, RateSimulationsView, HeaderFooterView, GlossaryStartWithView, SocialMediaIconsView)
 
 from app.extra.api.views import ComplaintBookListView, SEOListView, ComplaintBookListFileView
 from app.commons.api.views import AbstractSEOView
@@ -67,6 +67,7 @@ urlpatterns = [
     path('private-policy/', PrivatePolicyView.as_view(), name='private-policy-view'),
     path('term-condition/', TermConditionsView.as_view(), name='term-condition-view'),
     path('rate-simulation/', RateSimulationsView.as_view(), name='rate-simulation-view'),
+    path('socialmediaicons/', SocialMediaIconsView.as_view(), name='socialmediaicons-view'),
 
     # ComplaintBook
     path('complain-book/', ComplaintBookListView.as_view(), name='complain-book-view'),

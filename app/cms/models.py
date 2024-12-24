@@ -16,6 +16,7 @@ from django.conf import settings
 import os
 import openpyxl
 from openpyxl.writer.excel import save_virtual_workbook
+from app.commons.constants import SOCIAL_CHOICES, FB
 
 
 class Home(AbstractSEO):
@@ -811,19 +812,6 @@ class HeaderInternal(BaseHeaderFooterInternal):
 
 
 class SocialNetwork(models.Model):
-    FB = 'FB'
-    IG = 'IG'
-    TW = 'TW'
-    LK = 'LK'
-    YT = 'YT'
-
-    SOCIAL_CHOICES = (
-        (FB, 'FACEBOOK'),
-        (IG, 'INSTAGRAM'),
-        (TW, 'TWITTER'),
-        (LK, 'LINKEDIN'),
-        (YT, 'YOUTUBE'),
-    )
     header_footer = models.ForeignKey(
         HeaderFooter,
         on_delete=models.PROTECT
@@ -863,3 +851,34 @@ class SocialNetwork(models.Model):
         ordering = ['my_order']
         verbose_name = u'Red Social'
         verbose_name_plural = u'Red Social'
+
+
+class SocialNetworkIcons(models.Model):
+    option = models.CharField(
+        verbose_name=u'Red',
+        choices=SOCIAL_CHOICES,
+        max_length=2,
+        default=FB, 
+        unique=True
+    )
+
+    logo = models.FileField(
+        verbose_name=u'Logo',
+        upload_to='home/image',
+        validators=[
+            FileTypeValidator(allowed_types=['image/svg', 'image/png']),
+        ],
+        null=True,
+        blank=False,
+        help_text='El ancho y alto debe ser 24px. los formatos permitidos son SVG Y PNG'
+    )
+
+    def __str__(self):
+        return f'Red Social {self.option}'
+
+    class Meta:
+        ordering = ['option']
+        verbose_name = u'Íconos - Redes Sociales'
+        verbose_name_plural = u'Íconos - Redes Sociales'
+
+

@@ -3,9 +3,9 @@ from app.cms.models import (Home, HomeBanner, Contact, OtherPages, OtherPagesRec
                             OtherPagesReclamationsService,
                             OtherPagesReclamationsServiceDetail, Glossary, Faq, FaqGroup, Question, PrivatePolicy,
                             Policy, Term, TermConditions, RateSimulations, Simulations, HeaderFooter, HeaderInternal,
-                            FooterInternal, SocialNetwork, GlossaryCategory, GlossaryStartWith)
+                            FooterInternal, SocialNetwork, GlossaryCategory, GlossaryStartWith, SocialNetworkIcons)
 from app.mediacontents.models import Event, Webinar, New
-from app.commons.constants import EVENT, ACTIVE
+from app.commons.constants import EVENT, ACTIVE, FB, IG, TW, LK, YT, TL
 from app.stadisticts.api.serializers import ListBankingReportsReducedHomeSerializers
 from django.conf import settings
 
@@ -404,6 +404,50 @@ class HomeSerializer(serializers.ModelSerializer):
                 'text': None,
             }
 
+    class Meta:
+        model = Home
+        fields = '__all__'
+
+
+class SocialMediaIconsSerializer(serializers.ModelSerializer):
+    telegram_logo = serializers.SerializerMethodField()
+    facebook_logo = serializers.SerializerMethodField()
+    instagram_logo = serializers.SerializerMethodField()
+    twitter_logo = serializers.SerializerMethodField()
+    linkedin_logo = serializers.SerializerMethodField()
+    youtube_logo = serializers.SerializerMethodField()
+
+    @classmethod
+    def get_telegram_logo(cls, obj):
+        icon = SocialNetworkIcons.objects.filter(option=TL).first()  # Get the first record if it exists
+        return f'{settings.BASE_URL_FRONTEND}{icon.logo.url}' if icon and icon.logo else ''
+
+    @classmethod
+    def get_facebook_logo(cls, obj):
+        icon = SocialNetworkIcons.objects.filter(option=FB).first()  # Get the first record if it exists
+        return f'{settings.BASE_URL_FRONTEND}{icon.logo.url}' if icon and icon.logo else ''
+
+    @classmethod
+    def get_instagram_logo(cls, obj):
+        icon = SocialNetworkIcons.objects.filter(option=IG).first()  # Get the first record if it exists
+        return f'{settings.BASE_URL_FRONTEND}{icon.logo.url}' if icon and icon.logo else ''
+
+    @classmethod
+    def get_twitter_logo(cls, obj):
+        icon = SocialNetworkIcons.objects.filter(option=TW).first()  # Get the first record if it exists
+        return f'{settings.BASE_URL_FRONTEND}{icon.logo.url}' if icon and icon.logo else ''
+
+    @classmethod
+    def get_linkedin_logo(cls, obj):
+        icon = SocialNetworkIcons.objects.filter(option=LK).first()  # Get the first record if it exists
+        return f'{settings.BASE_URL_FRONTEND}{icon.logo.url}' if icon and icon.logo else ''
+
+    @classmethod
+    def get_youtube_logo(cls, obj):
+        icon = SocialNetworkIcons.objects.filter(option=YT).first()  # Get the first record if it exists
+        return f'{settings.BASE_URL_FRONTEND}{icon.logo.url}' if icon and icon.logo else ''
+
+    
     class Meta:
         model = Home
         fields = '__all__'
