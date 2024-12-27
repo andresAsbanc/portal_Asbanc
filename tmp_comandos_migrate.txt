@@ -7,8 +7,12 @@ python manage.py migrate foro --settings=config.settings.production
 
 
 QA
+cd C:\inetpub\wwwroot\asbanc_web\
 .\env\Scripts\activate
-export DJANGO_SETTINGS_MODULE=config.settings.qa
+set DJANGO_SETTINGS_MODULE=config.settings.qa
+python manage.py runserver --settings=config.settings.qa
+
+
 python manage.py migrate cms --settings=config.settings.qa
 python manage.py makemigrations cms --settings=config.settings.qa
 

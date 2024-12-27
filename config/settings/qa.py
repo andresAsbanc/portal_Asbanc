@@ -38,7 +38,7 @@ ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=ALLOWED_LIST)
 DATABASES = {
     'default': {
         'ENGINE': os.getenv("ENGINE", "sql_server.pyodbc"),
-        'NAME': 'ASB_WEB_PROD_QA1', #os.getenv("NAME", "ASB_WEB_PROD"),
+        'NAME': 'ASB_WEB_PROD_QA', #os.getenv("NAME", "ASB_WEB_PROD"),
         'USER': os.getenv("USER", "usuportalcorporate"),
         'PASSWORD': os.getenv("PASSWORD", "M@chengo3040$#"),
         'HOST': os.getenv("HOST", "L3-ASBC-APP17"),
