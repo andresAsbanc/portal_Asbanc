@@ -321,6 +321,17 @@
             }
         }
     }
+    &.white {
+        #dropdown-asosiacion__BV_toggle_ {
+            color: #fff;
+            &:after{
+                background-image: url('/images/chevron-white.png');
+            }
+        }
+        &.with-line {
+            border-color: #fff;
+        }
+    }
     
 }
 

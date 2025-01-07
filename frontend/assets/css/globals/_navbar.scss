@@ -555,3 +555,22 @@
         }
     }
 }   
+.tabs {
+    &.white-text {
+        .nav {
+            border-color: #fff;
+            &-link {
+                color: #fff;
+                &.active {
+                    background-color: transparent;
+                    &::after {
+                        background-color: #fff
+                    }
+                    &::before {
+                        border-color: #fff
+                    }
+                }
+            }
+        }
+    }
+}
