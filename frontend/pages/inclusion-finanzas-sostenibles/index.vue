@@ -75,7 +75,7 @@
                                                         <b-card-text>
                                                             Espacio virtual de acceso público y gratuito diseñado para centralizar y compartir información relevante sobre sostenibilidad en el ámbito de los factores ambientales, sociales y de gobernanza (ASG)
                                                         </b-card-text>
-                                                        <a href="`${repositorioUrl}`" class="btn rounded-pill">Ver más</a>
+                                                        <a :href="repositorioUrl" class="btn rounded-pill">Ver más</a>
                                                     </b-card-body>
                                                 </b-col>
                                             </b-row>
