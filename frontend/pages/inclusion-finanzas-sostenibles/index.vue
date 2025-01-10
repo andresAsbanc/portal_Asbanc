@@ -1,7 +1,7 @@
 <template>
     <div>
         <div class="bg-blue-gradient">
-            <b-container style="max-width: 800px;">
+            <b-container style="max-width: 900px;">
                 <h1 class="title">sostenibilidad</h1>
                 <!-- <b-row>
                     <b-col cols="12"> -->
@@ -14,13 +14,13 @@
                             </b-col>
                         </b-row> -->
                         <div class="dropdown-zone stadistic-zone">
-                            <b-dropdown id="dropdown-asosiacion" :text="tabIndex == 0 ? 'Inclusión financiera': tabIndex == 1 ? 'Finanzas sostenibles' : 'Inclusión financiera' "  class="selector-mobile mx-auto with-line white">
-                                <b-dropdown-item v-show="tabIndex != 0" @click="tabIndex = 0">Inclusión financiera</b-dropdown-item>
-                                <b-dropdown-item v-show="tabIndex != 1" @click="tabIndex = 1">Finanzas sostenibles</b-dropdown-item>            
+                            <b-dropdown id="dropdown-asosiacion" :text="tabIndex == 0 ? 'Inclusión Financiera': tabIndex == 1 ? 'Finanzas Sostenibles' : 'Inclusión Financiera' "  class="selector-mobile mx-auto with-line white">
+                                <b-dropdown-item v-show="tabIndex != 0" @click="tabIndex = 0">Inclusión Financiera</b-dropdown-item>
+                                <b-dropdown-item v-show="tabIndex != 1" @click="tabIndex = 1">Finanzas Sostenibles</b-dropdown-item>            
                             </b-dropdown>
                         </div>
                         <b-tabs content-class="mt-sm-2 mt-lg-1 mb-1 pt-lg-3 tab-global" class="white-text" justified v-model="tabIndex">
-                            <b-tab title="Inclusión financiera" active>
+                            <b-tab title="Inclusión Financiera" active>
                                 <div class="inclusion-financiera-slider dots-rounded">
                                     <VueSlickCarousel  v-bind="settings">
                                         <b-card class="card-styling inclusion no-shadow" no-body>
@@ -61,21 +61,32 @@
                                     </VueSlickCarousel>                       
                                 </div>
                             </b-tab>
-                            <b-tab title="Finanzas sostenibles">
+                            <b-tab title="Finanzas Sostenibles">
                                 <div class="inclusion-financiera-slider dots-rounded">
                                     <VueSlickCarousel  v-bind="settings2">
                                         <b-card class="card-styling inclusion no-shadow" no-body>
                                             <b-row class="h-100">
-                                                <b-col sm="6" md="12">
-                                                    <b-card-img src="/images/imagen_repositorio_asg.jpg" class="rounded-0"></b-card-img>
+                                                <b-col md="5">
+                                                    <b-card-img src="/images/imagen_repositorio_asg.jpg" class="rounded-0 h-100"></b-card-img>
                                                 </b-col>
-                                                <b-col sm="6" md="12">
-                                                    <b-card-body class="h-100">
-                                                        <h3 class="mx-auto">Repositorio de Finanzas Sostenibles</h3>
-                                                        <b-card-text>
-                                                            Espacio virtual de acceso público y gratuito diseñado para centralizar y compartir información relevante sobre sostenibilidad en el ámbito de los factores ambientales, sociales y de gobernanza (ASG)
+                                                <b-col md="7">
+                                                    <b-card-body class="h-100 text-left">
+                                                        <h3 class="text-left">Repositorio de Finanzas Sostenibles</h3>
+                                                        <b-card-text class="mb-0">
+                                                            <p>La Asociación de Bancos del Perú pone a su disposición el Repositorio de Finanzas Sostenibles. Un espacio digital diseñado para centralizar y compartir información relevante sobre sostenibilidad en el ámbito de los factores ambientales, sociales y de gobernanza (ASG). El espacio virtual es de acceso público y gratuito. Como parte de la documentación se pueden encontrar libros, revistas, documentos de investigación, videos ilustrativos y publicaciones de diversas fuentes, con el objetivo de fomentar el conocimiento y la adopción de prácticas sostenibles en el sector financiero. </p>
+                                                            <p>
+                                                            <ul>
+                                                                <li>Publicaciones académicas</li>
+                                                                <li>Publicaciones audiovisuales</li>
+                                                                <li>Revistas, boletines</li>
+                                                                <li>Otros</li>
+                                                            </ul>
+                                                            </p>
+                                                            <div class="d-flex mt-2 repository-buttons">
+                                                                <a :href="repositorioUrl" target="_blank" class="btn rounded-pill btn-pink">Consulta</a>
+                                                                <a :href="repositorioUrl" target="_blank" class="btn rounded-pill btn-yellow">¡Publica!</a>
+                                                            </div>
                                                         </b-card-text>
-                                                        <a :href="repositorioUrl" class="btn rounded-pill">Ver más</a>
                                                     </b-card-body>
                                                 </b-col>
                                             </b-row>
@@ -97,6 +108,13 @@
     </div>
 </template>
 <style lang="scss">
+    .repository-buttons {
+        gap: 1rem;
+        flex-direction: column;
+        @media screen and (min-width:900px) {
+            flex-direction: row;
+        }
+    }
     .title {
         // font-size: 30px;
         @media screen and (min-width:601px)  and (max-width:900px) {
@@ -119,7 +137,7 @@
             margin-bottom: 1.5rem;
         }
         @media screen and (max-width:900px) {
-            max-width: 552px !important;
+            // max-width: 552px !important;
             margin-left: 0 !important;
         }
     }
@@ -146,19 +164,19 @@
                     ]
                 },
                 settings2: {
-                    slidesToShow: 2,
+                    slidesToShow: 1,
                     swipe: false,
                     arrows: false,
-                    responsive: [
-                        {
-                            breakpoint: 990,
-                            settings: {
-                                slidesToShow: 1,
-                                swipe: true,
-                                dots: true
-                            }
-                        }
-                    ]
+                    // responsive: [
+                    //     {
+                    //         breakpoint: 990,
+                    //         settings: {
+                    //             slidesToShow: 1,
+                    //             swipe: true,
+                    //             dots: true
+                    //         }
+                    //     }
+                    // ]
                 },
                 repositorioUrl: process.env.URL_REPOSITORIO,
             }
