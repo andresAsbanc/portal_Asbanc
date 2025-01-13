@@ -66,12 +66,9 @@
                                     <VueSlickCarousel  v-bind="settings2">
                                         <b-card class="card-styling inclusion no-shadow" no-body>
                                             <b-row class="h-100">
-                                                <b-col md="5">
-                                                    <b-card-img src="/images/imagen_repositorio_asg.jpg" class="rounded-0 h-100"></b-card-img>
-                                                </b-col>
                                                 <b-col md="7">
                                                     <b-card-body class="h-100 text-left">
-                                                        <h3 class="text-left">Repositorio de Finanzas Sostenibles</h3>
+                                                        <h3 class="text-left" id="titleRepositorio">Repositorio de Finanzas Sostenibles</h3>
                                                         <b-card-text class="mb-0">
                                                             <p>La Asociación de Bancos del Perú pone a su disposición el Repositorio de Finanzas Sostenibles. Un espacio digital diseñado para centralizar y compartir información relevante sobre sostenibilidad en el ámbito de los factores ambientales, sociales y de gobernanza (ASG). El espacio virtual es de acceso público y gratuito. Como parte de la documentación se pueden encontrar libros, revistas, documentos de investigación, videos ilustrativos y publicaciones de diversas fuentes, con el objetivo de fomentar el conocimiento y la adopción de prácticas sostenibles en el sector financiero. </p>
                                                             <p>
@@ -84,10 +81,13 @@
                                                             </p>
                                                             <div class="d-flex mt-2 repository-buttons">
                                                                 <a :href="repositorioUrl" target="_blank" class="btn rounded-pill btn-pink">Consulta</a>
-                                                                <a :href="repositorioUrl" target="_blank" class="btn rounded-pill btn-yellow">¡Publica!</a>
+                                                                <a :href="repositorioUrlRegistro" target="_blank" class="btn rounded-pill btn-yellow">¡Publica!</a>
                                                             </div>
                                                         </b-card-text>
                                                     </b-card-body>
+                                                </b-col>
+                                                <b-col md="5">
+                                                    <b-card-img src="/images/imagen_repositorio_asg.jpg" class="rounded-0 h-100"></b-card-img>
                                                 </b-col>
                                             </b-row>
                                         </b-card>
@@ -141,6 +141,11 @@
             margin-left: 0 !important;
         }
     }
+    #titleRepositorio {
+        @media screen and (min-width:601px) {
+            margin-top: 1rem;
+        }
+    }
 </style>
 <script>
     export default {
@@ -179,6 +184,7 @@
                     // ]
                 },
                 repositorioUrl: process.env.URL_REPOSITORIO,
+                repositorioUrlRegistro: process.env.URL_REPOSITORIO_REGISTRO
             }
         },
         filters:{
