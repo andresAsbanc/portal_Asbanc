@@ -185,8 +185,8 @@ export default {
             border-radius: 0 !important; /* Remove border radius */
             padding: 0 !important; /* Remove padding */
             img {
-                width: 35px;
-                height: 35px;
+                width: 20px;
+                height: 20px;
             }
         }
     }
