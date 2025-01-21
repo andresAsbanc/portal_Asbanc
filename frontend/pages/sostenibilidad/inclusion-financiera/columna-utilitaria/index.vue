@@ -23,11 +23,11 @@
                 <b-card-group class="row" :class="screenWidth <= 768 ? 'loadMoreVersion' : ''">
                     <b-card v-for="(article,index) in zoyla_articles_data" :key="index" :value="article.id" class="card-styling three-columns">      
                         <div class="hardcode-img-card" >
-                            <div class="img-card" :style="`background-image:url('${article.image}')`"></div>                        
+                            <div class="img-card" :style="`background-image:url(${article.image})`"></div>                        
                         </div>
                         <h3>{{article.title | truncate(100)}}</h3>      
                         <b-card-text v-html="$options.filters.truncate(article.summary,170)"></b-card-text>                     
-                        <NuxtLink :to="`/inclusion-financiera/columna-zoyla/${article.slug}`" class="btn btn-global btn-blank-pink" >Leer más</NuxtLink>     
+                        <NuxtLink :to="`/sostenibilidad/inclusion-financiera/columna-utilitaria/${article.slug}`" class="btn btn-global btn-blank-pink" >Leer más</NuxtLink>     
                     </b-card>     
                 </b-card-group>
                 <button class="btn btn-global btn-pink mx-auto d-block m-4" 
@@ -36,33 +36,26 @@
                     Ver más
                 </button> 
             </div>
-		    <whatsapp v-if="otherPages[0].wsp_number && otherPages[0].show_wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
         </div>
     </div>
 </template>
 
 <script>
-import Whatsapp from '~/components/Globals/whatsapp.vue'
 import UsersMenu from '@/components/Globals/UsersMenu.vue'
 import informationTemplates from '@/components/Globals/informationTemplates'
 export default {
     components:{
-        Whatsapp,
         UsersMenu,
         informationTemplates
     },
     data() {
       return {
-        screenWidth: process.client ? window.innerWidth : 0,
+        screenWidth: window.innerWidth,
         zoila_articles_offset:0,
         zoila_articles_limit:3,
         zoyla_articles_data:[], 
         zoila_articles_url: `/zoyla/articles/?offset=${this.zoila_articles_offset}&limit=${this.zoila_articles_limit}`,
       }
-    },
-    async asyncData({ $axios }) {
-        const otherPages = await $axios.$get(`/other-pages/`)  
-    return { otherPages }
     },
     async mounted(){     
        this.getZoilaArticles(this.zoila_articles_url);

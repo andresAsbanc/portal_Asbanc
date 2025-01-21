@@ -183,17 +183,14 @@
                 </b-button>
             </div>
         </div>
-		<whatsapp v-if="otherPages[0].wsp_number && otherPages[0].show_wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
     </div>
 </template>
 
 <script>
 import UsersMenu from '@/components/Globals/UsersMenu.vue'
-import Whatsapp from '~/components/Globals/whatsapp.vue'
 export default {
     components:{
-        UsersMenu,
-        Whatsapp
+        UsersMenu
     },
     data() {
       return {
@@ -206,10 +203,6 @@ export default {
         collapse3: false,
         collapse4: false,
       }
-    },
-    async asyncData({ $axios }) {
-        const otherPages = await $axios.$get(`/other-pages/`)  
-    return { otherPages }
     },
     async mounted(){     
        

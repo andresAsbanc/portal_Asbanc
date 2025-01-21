@@ -254,7 +254,6 @@
                 </div>
             </b-modal>
         </div>
-		<whatsapp v-if="otherPages[0].wsp_number && otherPages[0].show_wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
     </div>
 </template>
 <style lang="scss">
@@ -362,7 +361,6 @@
     }
 </style>
 <script>
-import Whatsapp from '~/components/Globals/whatsapp.vue'
 import UsersMenu from '@/components/Globals/UsersMenu.vue'
 //import VueApexCharts from 'vue-apexcharts'
 import VueAnychart from '@/components/VueAnychart'
@@ -374,7 +372,6 @@ import loadingTemplate from '@/components/Loading'
 
 export default {
     components:{
-        Whatsapp,
         UsersMenu,
         //'apexchart': VueApexCharts,
         [process.browser && 'apexchart']: () => import('vue-apexcharts'),
@@ -403,9 +400,9 @@ export default {
     },
     async asyncData({ $axios }) {
         const seos = await $axios.$get(`/seo/`)
-        const seo  = seos.filter((seo) => seo.origin == 'OURASSOCIATION') //TODO: CAMBIAR POR EL SEO CORRECTO
-        const otherPages = await $axios.$get(`/other-pages/`)  
-        return { seo, otherPages }
+        const seo  = seos.filter((seo) => seo.origin == 'OURASSOCIATION') //TODO: CAMBIAR POR EL SEO CORRECTO     
+          
+        return { seo }
     },  
     data() {
         return {
@@ -910,7 +907,7 @@ export default {
             let filters = this.obtenerFiltros();
 
             let baseUrl = process.env.baseUrl ;
-            this.shareLink = baseUrl + `/inclusion-financiera/share?${filters}`;
+            this.shareLink = baseUrl + `/sostenibilidad/inclusion-financiera/compartir?${filters}`;
             console.log("shareLink: " + this.shareLink)
 
             this.shareEmbedCode = `<iframe src="${this.shareLink}" width='450' height='300' frameBorder='0' scrolling="no" ></iframe>`
@@ -937,7 +934,7 @@ export default {
             var url = "https://www.facebook.com/sharer/sharer.php?"
             let filters = this.obtenerFiltros().replaceAll('&', '%26');
             
-            let baseUrl = process.env.baseUrl + `/inclusion-financiera/explore-datos?q=1%26${filters}`;
+            let baseUrl = process.env.baseUrl + `/sostenibilidad/inclusion-financiera/explorador?q=1%26${filters}`;
             url = url + "u=" +baseUrl 
 
             console.log("share FB URL: " + url)
@@ -946,7 +943,7 @@ export default {
         shareTwitter(){
             var url = "https://twitter.com/intent/tweet?"
             let filters = this.obtenerFiltros().replaceAll('&', '%26');
-            let baseUrl = process.env.baseUrl + `/inclusion-financiera/explore-datos?q=1%26${filters}`;
+            let baseUrl = process.env.baseUrl + `/sostenibilidad/inclusion-financiera/explorador?q=1%26${filters}`;
 
             url = url + "text=" + baseUrl
 
@@ -956,7 +953,7 @@ export default {
         shareLinkedn(){
             var url = "https://www.linkedin.com/shareArticle?mini=true"
             let filters = this.obtenerFiltros().replaceAll('&', '%26').replaceAll('=', '%3D');
-            let baseUrl = process.env.baseUrl + `/inclusion-financiera/explore-datos?q%3D1%26${filters}`;
+            let baseUrl = process.env.baseUrl + `/sostenibilidad/inclusion-financiera/explorador?q%3D1%26${filters}`;
             url = url + "&url=" + baseUrl
 
             console.log("share linkedn URL: " + url)

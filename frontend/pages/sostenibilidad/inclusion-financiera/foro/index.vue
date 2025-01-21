@@ -82,7 +82,7 @@
                         </button>
                         <template v-for="(post,idx) in posts_data" :id="post.id" >
                             <b-card class="foro-card mt-4 mt-lg-5">
-                                <NuxtLink :to="`/inclusion-financiera/foro/${post.slug}`">
+                                <NuxtLink :to="`/sostenibilidad/inclusion-financiera/foro/${post.slug}`">
                                     <h3>{{post.title}}</h3>
                                 </NuxtLink>
                                
@@ -108,18 +108,18 @@
                                     </small>
                                 </div>
                                 <div class="text-right mt-3">
-                                    <b-link class="btn btn-global btn-blank-pink pr-0"  :to="`/inclusion-financiera/foro/${post.slug}`">Ver más</b-link>
+                                    <b-link class="btn btn-global btn-blank-pink pr-0"  :to="`/sostenibilidad/inclusion-financiera/foro/${post.slug}`">Ver más</b-link>
                                 </div>
                             </b-card>
                             
                             <div class="foro-post-interactions">
-                                <NuxtLink :to="`/inclusion-financiera/foro/${post.slug}`">
+                                <NuxtLink :to="`/sostenibilidad/inclusion-financiera/foro/${post.slug}`">
                                     <img src="/images/icon-comment.png"> {{post.comments}} comentarios
                                 </NuxtLink>
                                 <!-- <a @click="$bvModal.show('modal-comentarios')" class="d-sm-none">
                                     <img src="/images/icon-comment.png"> {{post.comments}} comentarios
                                 </a> -->
-                                <a @click="copyToClipboard(baseUrl + '/inclusion-financiera/foro/'+post.slug)" :id="'text-link-'+post.id" tabindex="0">
+                                <a @click="copyToClipboard(baseUrl + '/sostenibilidad/inclusion-financiera/foro/'+post.slug)" :id="'text-link-'+post.id" tabindex="0">
                                     <img src="/images/icon-link.png" > Copiar enlace
                                 </a>
                                 <b-tooltip :target="'text-link-'+post.id" triggers="focus" variant="info">
@@ -143,7 +143,6 @@
                 </div>
             </div>
             <!-- <div class="foro-shadow"></div> -->
-            <whatsapp v-if="otherPages[0].wsp_number && otherPages[0].show_wsp_number" :url="otherPages[0].wsp_number"></whatsapp>
         </div>
         <b-modal id="modal-crear-tema" modal-class="modal-rounded" scrollable hide-header centered>
             <div class="modal-close" @click="$bvModal.hide('modal-crear-tema')">
@@ -280,7 +279,6 @@
     import CommentTextarea from '@/components/Globals/CommentTextarea.vue'
     import ListComment from '@/components/Globals/ListComment.vue'
     import ModalComentarios from '@/components/Globals/ModalComentarios.vue'
-    import Whatsapp from '~/components/Globals/whatsapp.vue'
     import { ValidationObserver, ValidationProvider, extend  } from "vee-validate";
  
  
@@ -312,8 +310,7 @@
             ListComment,
             ModalComentarios,
             ValidationObserver,
-            ValidationProvider,
-            Whatsapp
+            ValidationProvider
         },
         data() {
             return {
@@ -341,10 +338,6 @@
                 btnScrollTop: false,
                 backUrl: process.env.backUrl
             }
-        },
-        async asyncData({ $axios }) {
-            const otherPages = await $axios.$get(`/other-pages/`)  
-        return { otherPages }
         },
         async mounted(){
 

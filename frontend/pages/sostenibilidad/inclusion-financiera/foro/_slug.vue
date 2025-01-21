@@ -48,7 +48,7 @@
                             <a @click="post.loadComments = !post.loadComments">
                                 <img src="/images/icon-comment.png"> {{post.comments}} comentarios
                             </a>
-                            <a  @click="copyToClipboard(baseUrl +'/inclusion-financiera/foro/'+post.slug)">
+                            <a  @click="copyToClipboard(baseUrl +'/sostenibilidad/inclusion-financiera/foro/'+post.slug)">
                                 <img src="/images/icon-link.png"> Copiar enlace
                             </a>
                         </div>

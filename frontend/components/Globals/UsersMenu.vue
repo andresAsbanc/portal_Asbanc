@@ -4,12 +4,18 @@
             <ul>
                 <li><a href="javascript:;" @click="showTutorial = true">¿Cómo iniciar?</a></li>
                 <li :class="showTutorial && step == 0 ? 'active' : null">
-                    <NuxtLink to="/inclusion-financiera/que-incluye">¿Qué incluye el Sistema Nacional de Cuentas Nacionales de Inclusión Financiera (CNIF)?</NuxtLink>
+                    <NuxtLink to="/sostenibilidad/inclusion-financiera"  exact>¿Qué incluye el Sistema Nacional de Cuentas Nacionales de Inclusión Financiera (CNIF)?</NuxtLink>
                 </li>
-                <li :class="showTutorial && step == 1 ? 'active' : null"><NuxtLink to="/inclusion-financiera/explore-datos">Explora los datos</NuxtLink></li>
+                <li :class="showTutorial && step == 1 ? 'active' : null">
+                    <NuxtLink to="/sostenibilidad/inclusion-financiera/explorador" exact>Explora los datos</NuxtLink>
+                </li>
                 <!-- <li :class="showTutorial && step == 2 ? 'active' : null" v-show="false"><a target="_blank" href="https://centroatencionasbanc.freshdesk.com/support/tickets/new?ticket_form=formulario_persona_jur%C3%ADdica">Contacto y buzón de sugerencias</a></li> -->
-                <li :class="showTutorial && step == 2 ? 'active' : null"><NuxtLink to="/inclusion-financiera/foro">Foro</NuxtLink></li>
-                <li :class="showTutorial && step == 3 ? 'active' : null"><NuxtLink to="/inclusion-financiera/columna-zoyla">La columna de Zoyla</NuxtLink></li>
+                <li :class="showTutorial && step == 2 ? 'active' : null">
+                    <NuxtLink to="/sostenibilidad/inclusion-financiera/foro"     exact >Foro</NuxtLink>
+                </li>
+                <li :class="showTutorial && step == 3 ? 'active' : null">
+                    <NuxtLink to="/sostenibilidad/inclusion-financiera/columna-utilitaria"  exact>La columna de Zoyla</NuxtLink>
+                </li>
             </ul>
         </div>
         <div class="filter-year align-self-center align-self-lg-end text-center p-lg-4 pr-lg-5 ml-auto d-lg-none" style="max-width:max-content">
@@ -17,11 +23,11 @@
             <b-collapse id="inc-f-menu" class="mt-2" style="min-width: 16rem;">
                 <b-card>                            
                     <b-button size="sm" @click="showTutorial = true" v-b-toggle.inc-f-menu >¿Cómo iniciar?</b-button>
-                    <b-button size="sm" to="/inclusion-financiera/que-incluye" >¿Qué incluye el Sistema Nacional de Cuentas Nacionales de Inclusión Financiera?</b-button>  
-                    <b-button size="sm" to="/inclusion-financiera/explore-datos">Explora los datos</b-button>
+                    <b-button size="sm" to="/sostenibilidad/inclusion-financiera" >¿Qué incluye el Sistema Nacional de Cuentas Nacionales de Inclusión Financiera?</b-button>  
+                    <b-button size="sm" to="/sostenibilidad/inclusion-financiera/explorador">Explora los datos</b-button>
                     <!-- <b-button size="sm" to="/inclusion-financiera/contacto" v-show="false">Contacto y buzón de sugerencias</b-button>    -->
-                    <b-button size="sm" to="/inclusion-financiera/foro">Foro</b-button>   
-                    <b-button size="sm" to="/inclusion-financiera/columna-zoyla">La columna de Zoyla</b-button>                                      
+                    <b-button size="sm" to="/sostenibilidad/inclusion-financiera/foro">Foro</b-button>   
+                    <b-button size="sm" to="/sostenibilidad/inclusion-financiera/columna-utilitaria">La columna de Zoyla</b-button>                                      
                 </b-card>                                                                               
             </b-collapse>
         </div>
@@ -70,7 +76,7 @@ export default {
     },
     methods: {
         stepChange() {
-            this.step = this.$refs.slickTutorial.$refs.innerSlider.currentSlide
+            this.step = this.$refs.slickTutorial.$refs.innerSlider.currentSlide;
         },
     }
 }

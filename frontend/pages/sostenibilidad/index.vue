@@ -34,7 +34,7 @@
                                                         <b-card-text>
                                                         {{ 'Reporta indicadores de Inclusión Financiera, Salud Financiera y Contribución al desarrollo del país. Conoce más aquí.' | truncate(125) }}
                                                         </b-card-text>
-                                                        <NuxtLink to="/inclusion-financiera/que-incluye" class="btn rounded-pill">Ver más</NuxtLink>
+                                                        <NuxtLink to="/sostenibilidad/inclusion-financiera" class="btn rounded-pill">Ver más</NuxtLink>
                                                     </b-card-body>
                                                 </b-col>
                                             </b-row>
@@ -50,8 +50,8 @@
                                                         <b-card-text>
                                                             Consulta los datos de esta iniciativa en base a los indicadores establecidos. Explóralos aquí.
                                                         </b-card-text>
-                                                        <NuxtLink to="/inclusion-financiera/explore-datos" class="btn rounded-pill">Ver más</NuxtLink>
-                                                        <NuxtLink v-show="false"  to="/inclusion-financiera/share?ind=14&dim=7&freq=1&f1=0&f2=0&chartType=map&year=2022&fType=1" class="btn rounded-pill btn-yellow">
+                                                        <NuxtLink to="/sostenibilidad/inclusion-financiera/explorador" class="btn rounded-pill">Ver más</NuxtLink>
+                                                        <NuxtLink v-show="false"  to="/sostenibilidad/inclusion-financiera/compartir?ind=14&dim=7&freq=1&f1=0&f2=0&chartType=map&year=2022&fType=1" class="btn rounded-pill btn-yellow">
                                                             Grafico
                                                         </NuxtLink>
                                                     </b-card-body>
@@ -129,6 +129,9 @@
             display: flex;
             flex-direction: column;
             height: 100%;
+        }
+        .card-img {
+            object-fit: contain !important;
         }
         h3 {
             font-size: 1.2rem;
