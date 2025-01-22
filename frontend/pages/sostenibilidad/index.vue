@@ -81,7 +81,7 @@
                                                             </p>
                                                             <div class="d-flex mt-2 repository-buttons">
                                                                 <a :href="repositorioUrl" target="_blank" class="btn rounded-pill btn-pink">Consulta</a>
-                                                                <a :href="repositorioUrlRegistro" target="_blank" class="btn rounded-pill btn-yellow">¡Publica!</a>
+                                                                <a :href="repositorioUrlRegistro" target="_blank" class="btn rounded-pill btn-yellow">Publica</a>
                                                             </div>
                                                         </b-card-text>
                                                     </b-card-body>
