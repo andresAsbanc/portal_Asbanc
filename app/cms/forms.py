@@ -174,10 +174,6 @@ class HomeBannerForm(forms.ModelForm):
         else:
             self.fields['code'].widget = ModelLinkWidget('-')
 
-        self.fields['title'].widget = forms.TextInput(attrs={"style": 'width: 100px;'})
-        self.fields['description'].widget = forms.TextInput(attrs={"style": 'width: 100px;'})
-        self.fields['text_button'].widget = forms.TextInput(attrs={"style": 'width: 100px;'})
-
     code = forms.CharField(
         label=u'Código',
         required=False
@@ -186,6 +182,10 @@ class HomeBannerForm(forms.ModelForm):
     class Meta:
         model = HomeBanner
         fields = "__all__"
+        widgets = {
+            'color_button': forms.TextInput(attrs={'type': 'color'}),
+            'color_text_button': forms.TextInput(attrs={'type': 'color'}),
+        }
 
 
 class HomeForm(forms.ModelForm):
