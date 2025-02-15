@@ -857,7 +857,7 @@ class WebinarContactInline(InlineBaseStackedInlineWithOutOrder):
     verbose_name = 'Contactos'
     verbose_name_plural = 'Contactos'
     max_num = 1
-    min_num = 1
+    min_num = 0
     extra = 0
 
 
@@ -867,7 +867,7 @@ class WebinarFAQInline(InlineBaseTabularInlineOrder):
     fields = ('code', 'question', 'answer')
     verbose_name = 'Preguntas Frecuentes ↑ ↓'
     verbose_name_plural = 'Preguntas Frecuentes ↑ ↓'
-    min_num = 1
+    min_num = 0
     extra = 0
 
 
@@ -883,7 +883,7 @@ class WebinarRegisterInline(InlineBaseStackedInlineWithOutOrder):
     verbose_name = 'Registrate'
     verbose_name_plural = 'Registrate'
     max_num = 1
-    min_num = 1
+    min_num = 0
     extra = 0
 
 
@@ -892,7 +892,7 @@ class WebinarSpeakersInline(InlineBaseTabularInlineOrder):
     verbose_name = 'Listado de Ponentes ↑ ↓'
     verbose_name_plural = 'Listado de Ponentes ↑ ↓'
     max_num = 2
-    min_num = 1
+    min_num = 0
     extra = 0
 
 
@@ -901,7 +901,7 @@ class WebinarSponsorsInline(InlineBaseTabularInlineOrder):
     verbose_name = 'Listado de Patrocinadores ↑ ↓'
     verbose_name_plural = 'Listado de Patrocinadores ↑ ↓'
     max_num = 2
-    min_num = 1
+    min_num = 0
     extra = 0
 
 
@@ -911,7 +911,7 @@ class WebinarDetailInline(InlineBaseStackedInlineWithOutOrder):
     fields = ('register_date', 'schedule', 'platform', 'description', 'tagging', 'tagging_input', 'lower')
     verbose_name = 'Detalle'
     verbose_name_plural = 'Detalle'
-    max_num = 1
+    max_num = 0
     min_num = 1
     extra = 0
 
@@ -921,7 +921,7 @@ class WebinarBannerInline(InlineBaseStackedInlineWithOutOrder):
     verbose_name = 'Banners'
     verbose_name_plural = 'Banners'
     max_num = 1
-    min_num = 1
+    min_num = 0
     extra = 0
 
 

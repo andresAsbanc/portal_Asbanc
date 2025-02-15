@@ -67,7 +67,17 @@ class Home(AbstractSEO):
         on_delete=models.SET_NULL,
         limit_choices_to={'is_active': ACTIVE},
         null=True,
-        blank=False
+        blank=True
+    )
+
+    news3 = models.ForeignKey(
+        'mediacontents.New',
+        verbose_name=u'Noticia - #3',
+        related_name='news3',
+        on_delete=models.SET_NULL,
+        limit_choices_to={'is_active': ACTIVE},
+        null=True,
+        blank=True
     )
 
     label_events1 = models.CharField(
@@ -128,39 +138,37 @@ class HomeBanner(models.Model):
         on_delete=models.PROTECT
     )
 
-    title = models.TextField(
-        verbose_name=u'Título'
-    )
-
-    description = models.TextField(
-        verbose_name=u'Descripción'
-    )
-
-    image = models.FileField(
-        verbose_name=u'Imagen',
+    image_desktop = models.FileField(
+        verbose_name=u'Imagen - Desktop',
         upload_to='home/image',
         validators=[
-            FileTypeValidator(allowed_types=['image/jpeg', 'image/png']),
-            ImageDimensionsValidator(width=1240, height=580)
+            FileTypeValidator(allowed_types=['image/jpeg', 'image/png'])
+           #,ImageDimensionsValidator(width=1240, height=580)
         ],
-        help_text='El ancho debe ser 1240px y la altura 580px, los formatos permitidos son JPG Y PNG'
+        help_text='El ancho debe ser 1240px y la altura 580px, los formatos permitidos son JPG Y PNG',
+        null =True,
+        blank=False
     )
 
-    # color = ColorField(
-    #     verbose_name=u'Degradado',
-    #     default='#FF0000'
-    # )
-
-    color = models.CharField(
-        verbose_name=u'Degradado',
-        choices=COLOR_CHOICES,
-        default=BLUE,
-        max_length=10
+    image_mobile = models.FileField(
+        verbose_name=u'Imagen - Mobile',
+        upload_to='home/image',
+        validators=[
+            FileTypeValidator(allowed_types=['image/jpeg', 'image/png'])
+        ],
+        help_text='El ancho debe ser 400px y la altura 640px, los formatos permitidos son JPG Y PNG',
+        null =True,
+        blank=False
     )
 
     text_button = models.TextField(
         verbose_name=u'Texto Botón'
     )
+
+    color_button = models.CharField(verbose_name=u'Color Botón', max_length=7, help_text="Código Color del botón", default='#FFFFFF')
+    
+    color_text_button = models.CharField(verbose_name=u'Color Texto Botón', max_length=7, help_text="Código Color del texto en el botón", default='#FFFFFF')
+
 
     url = models.URLField(
         verbose_name=u'URL'
@@ -872,6 +880,13 @@ class SocialNetworkIcons(models.Model):
         blank=False,
         help_text='El ancho y alto debe ser 24px. los formatos permitidos son SVG Y PNG'
     )
+
+    estadisticas_sector = models.BooleanField('Estadísticas del Sector', default=False)
+    usuarios = models.BooleanField('Usuarios', default=False)
+    educacion_financiera = models.BooleanField('Educación Financiera', default=False)
+    servicios_asbanc = models.BooleanField('Servicios Asbanc', default=False)
+    prensa = models.BooleanField('Prensa', default=False)
+    eventos = models.BooleanField('Eventos', default=False)
 
     def __str__(self):
         return f'Red Social {self.option}'

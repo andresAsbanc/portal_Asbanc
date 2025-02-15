@@ -4,7 +4,7 @@ from app.cms.models import (Home, HomeBanner, Contact, OtherPages, OtherPagesRec
                             OtherPagesReclamationsServiceDetail, Glossary, Faq, FaqGroup, Question, PrivatePolicy,
                             Policy, Term, TermConditions, RateSimulations, Simulations, HeaderFooter, HeaderInternal,
                             FooterInternal, SocialNetwork, GlossaryCategory, GlossaryStartWith, SocialNetworkIcons)
-from app.mediacontents.models import Event, Webinar, New
+from app.mediacontents.models import Event, Webinar, New, Theme
 from app.commons.constants import EVENT, ACTIVE, FB, IG, TW, LK, YT, TL
 from app.stadisticts.api.serializers import ListBankingReportsReducedHomeSerializers
 from django.conf import settings
@@ -157,6 +157,8 @@ class OtherPagesSerializer(serializers.ModelSerializer):
     reclamations = OtherPagesReclamationsSerializer(source='otherpagesreclamations_set', many=True)
     tagging_first = serializers.SerializerMethodField()
     tagging = serializers.SerializerMethodField()
+    webinar_label = serializers.SerializerMethodField()
+    event_label = serializers.SerializerMethodField()
 
     @classmethod
     def get_tagging(cls, obj):
@@ -167,6 +169,20 @@ class OtherPagesSerializer(serializers.ModelSerializer):
     def get_tagging_first(cls, obj):
         category = GlossaryCategory.objects.all().values_list('name', flat=True)
         return '|'.join(category)
+
+    @classmethod
+    def get_webinar_label(cls, obj):
+        obj_list = Theme.objects.filter(webinar=True)
+        if obj_list:
+            return obj_list.first().name
+        return 'Webinar'
+
+    @classmethod
+    def get_event_label(cls, obj):
+        obj_list = Theme.objects.filter(event=True)
+        if obj_list:
+            return obj_list.first().name
+        return 'Evento'
 
     class Meta:
         model = OtherPages
@@ -234,11 +250,16 @@ class ContactSerializer(serializers.ModelSerializer):
 
 
 class HomeBannerSerializer(serializers.ModelSerializer):
-    image = serializers.SerializerMethodField()
+    image_desktop = serializers.SerializerMethodField()
+    image_mobile = serializers.SerializerMethodField()
 
     @classmethod
-    def get_image(cls, obj):
-        return f'{settings.BASE_URL_FRONTEND}{obj.image.url}' if obj.image else ''
+    def get_image_desktop(cls, obj):
+        return f'{settings.BASE_URL_FRONTEND}{obj.image_desktop.url}' if obj.image_desktop else ''
+
+    @classmethod
+    def get_image_mobile(cls, obj):
+        return f'{settings.BASE_URL_FRONTEND}{obj.image_mobile.url}' if obj.image_mobile else ''
 
     class Meta:
         model = HomeBanner
@@ -250,11 +271,11 @@ class HomeSerializer(serializers.ModelSerializer):
     event_document_one_event = serializers.SerializerMethodField()
     event_document_two_event = serializers.SerializerMethodField()
     banking_report = ListBankingReportsReducedHomeSerializers()
-    new_report = serializers.SerializerMethodField()
+    news_report = serializers.SerializerMethodField()
     bank_report = serializers.SerializerMethodField()
 
     @classmethod
-    def get_new_report(cls, obj):
+    def get_news_report(cls, obj):
         # news = New.objects.filter(is_active=ACTIVE, my_order__isnull=False).order_by('my_order', '-register_date')[:3]
         news_list = list()
         if obj.news1:
@@ -278,18 +299,17 @@ class HomeSerializer(serializers.ModelSerializer):
                         "resumen": new.description,
                         'register_date': new.register_date
                     })
-        # for new in news:
-        #     try:
-        #         news_list.append({
-        #             "seo_url": f'{new.seo_url}',
-        #             "title": new.title,
-        #             "horizontal_image": f'{settings.BASE_URL_FRONTEND}/{new.horizontal_image.url}',
-        #             "vertical_image": f'{settings.BASE_URL_FRONTEND}/{new.vertical_image.url}',
-        #             "resumen": new.description,
-        #             'register_date': new.register_date
-        #         })
-        #     except Exception as e:
-        #         pass
+            
+        if obj.news3:
+            new = obj.news3
+            news_list.append({
+                        "seo_url": f'{new.seo_url}',
+                        "title": new.title,
+                        "horizontal_image": f'{settings.BASE_URL_FRONTEND}/{new.horizontal_image.url}',
+                        "vertical_image": f'{settings.BASE_URL_FRONTEND}/{new.vertical_image.url}',
+                        "resumen": new.description,
+                        'register_date': new.register_date
+                    })
 
         return news_list
 

@@ -485,7 +485,7 @@ class ContactAdmin(admin.ModelAdmin):
 class HomeBannerInline(InlineBaseTabularInlineOrder):
     model = HomeBanner
     form = HomeBannerForm
-    fields = ('code', 'title', 'description', 'image', 'color', 'text_button', 'url')
+    fields = ('code', 'image_desktop', 'image_mobile', 'color_button', 'color_text_button', 'text_button', 'url')
     verbose_name = u'Listado de Banners'
     verbose_name_plural = u'Listado de Banners'
     extra = 0

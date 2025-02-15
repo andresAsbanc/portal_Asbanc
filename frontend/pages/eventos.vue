@@ -44,7 +44,7 @@
                             <h3>{{data.title | truncate(100)}}</h3>
                             <b-card-text>
                                 <span v-html="$options.filters.truncate(data.description,100)"></span>
-                                <br><a :href="`/evento/${data.seo_url}`" class="btn btn-global btn-blank-pink">Ver evento</a>
+                                <br><a :href="`/evento/${data.seo_url}`" class="btn btn-global btn-blank-pink">Ver {{otherPages[0].event_label}}</a>
                             </b-card-text>                                                                                    
                         </b-card>  
                     </b-card-group>
@@ -98,7 +98,7 @@
                                 <h3>{{data.title | truncate(100)}}</h3>
                                 <b-card-text>
                                     <span v-for="detail in data.webinar_detail" :key="detail.id"  v-html="$options.filters.truncate(detail.description,100)"></span>
-                                    <br><a :href="`/evento/${data.seo_url}`" class="btn btn-global btn-blank-pink">Ver webinar</a>
+                                    <br><a :href="`/evento/${data.seo_url}`" class="btn btn-global btn-blank-pink">Ver {{otherPages[0].webinar_label}}</a>
                                 </b-card-text>                                                                                        
                         </b-card>  
                     </b-card-group>                    
@@ -107,10 +107,10 @@
                     </button>
                 </div> 
                 <div v-show="tab.id == 1 && paginatedWebinars.length == 0" class="t-blue text-center container mt-sm-5 mb-sm-5">
-                    <h3>Próximamente nuevos webinars</h3>
+                    <h3>Próximamente nuevos {{otherPages[0].webinar_label}}</h3>
                 </div>                                   
                 <div v-show="tab.id == 0 && paginatedEvents.length == 0" class="t-blue text-center container mt-sm-5 mb-sm-5">
-                    <h3>Próximamente nuevos eventos</h3>
+                    <h3>Próximamente nuevos {{otherPages[0].event_label}}</h3>
                 </div>                                   
             </b-tab>
         </b-tabs>
@@ -170,16 +170,7 @@ export default {
             themesE:[],
             mesW:[],
             themesW:[],
-            tabInfo:[
-                {   
-                    id:0,
-                    title:'Eventos'                   
-                },
-                {   
-                    id:1,
-                    title:'Webinars'                 
-                }                       
-            ],
+            tabInfo:[],
             news:[],
             webinars:[],
             events:[],
@@ -222,7 +213,19 @@ export default {
         CardsBox,
         Whatsapp
     },
-    methods:{        
+    methods:{
+        initializeTabInfo() {
+            this.tabInfo = [
+                {
+                    id: 0,
+                    title: this.otherPages[0].event_label,
+                },
+                {
+                    id: 1,
+                    title: this.otherPages[0].webinar_label,
+                },
+            ];
+        },
         closeDropdown(){            
             if(this.$refs.monthB[0].ariaExpanded == 'true'){                        
                 this.$root.$emit('bv::toggle::collapse', 'month-1')
@@ -357,6 +360,7 @@ export default {
         this.filterMonth('webinars')
         this.filterMonth('events')
         this.ifIOS = (/iPad|iPhone|iPod/.test(navigator.platform) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) && !window.MSStream
+        this.initializeTabInfo()
     }
 }
 </script>

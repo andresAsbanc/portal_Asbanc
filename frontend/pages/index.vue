@@ -4,13 +4,13 @@
     <!-- Novedades -->
     <div class="container pb-4">
       <Banners v-if="!loading" :slides="home.banners" class="banner_home" />
-      <h1 v-if="!loading && home.new_report.length" class="title mt-sm-4">
+      <h1 v-if="!loading && home.news_report.length" class="title mt-sm-4">
         Novedades
       </h1>
       
-      <CardsBox v-if="!loading && home.new_report.length" :limitCard="3" urlIntern="noticia" colorDots="pink" :datas="home.new_report" :date="true" :subtheme="''" class="mb-5 pl-1 pr-1 pl-sm-4 pr-sm-4 home-news"  btnStyle="blank-pink" btnText="Leer noticia"  globalBtnStyle="pink"  />        
+      <CardsBox v-if="!loading && home.news_report.length" :limitCard="3" urlIntern="noticia" colorDots="pink" :datas="home.news_report" :date="true" :subtheme="''" class="mb-5 pl-1 pr-1 pl-sm-4 pr-sm-4 home-news"  btnStyle="blank-pink" btnText="Leer noticia"  globalBtnStyle="pink"  />        
       
-      <div v-if="!loading && home.new_report.length" class="mx-auto text-center mb-1">
+      <div v-if="!loading && home.news_report.length" class="mx-auto text-center mb-1">
         <nuxt-link class="btn btn-global btn-pink" to="/prensa">Ver más</nuxt-link>
       </div>
     </div>
@@ -67,8 +67,8 @@
                   <small class="date">{{$moment(home.event_document_one_event.register_date).format('DD/MM/YY')}}</small>
                 </div>
                 <!-- <h3>{{home.event_document_one_event.title}}</h3> -->
-                <h3 v-if="home.type_one == 'WEBINAR'">Webinar</h3>
-                <h3 v-else>Evento</h3>
+                <h3 v-if="home.type_one == 'WEBINAR'">{{otherPages[0].webinar_label}}</h3>
+                <h3 v-else>{{otherPages[0].event_label}}</h3>
                 <b-card-text v-html="$options.filters.truncate(home.event_document_one_event.title,150)"></b-card-text>
                 <a :href="home.type_one == 'WEBINAR' ? `/webinar/${home.event_document_one_event.seo_url}`:`/evento/${home.event_document_one_event.seo_url}`" class="btn btn-global " :class="home.type_one == 'WEBINAR' ? 'btn-pink':'btn-celeste'" v-html="home.type_one == 'WEBINAR' ? 'Regístrate':'Más información'"></a>
               </b-card>
@@ -79,8 +79,8 @@
                   <small class="date">{{$moment(home.event_document_two_event.register_date).format('DD/MM/YY')}}</small>
                 </div>
                 <!-- <h3>{{home.event_document_two_event.title}}</h3> -->
-                <h3 v-if="home.type_two == 'WEBINAR'">Webinar</h3>
-                <h3 v-else>Evento</h3>
+                <h3 v-if="home.type_two == 'WEBINAR'">{{otherPages[0].webinar_label}}</h3>
+                <h3 v-else>{{otherPages[0].event_label}}</h3>
                 
                 <b-card-text v-html="$options.filters.truncate(home.event_document_two_event.title,150)"></b-card-text>
                 <a :href="home.type_two == 'WEBINAR' ? `/webinar/${home.event_document_two_event.seo_url}`:`/evento/${home.event_document_two_event.seo_url}`" class="btn btn-global" :class="home.type_two == 'WEBINAR' ? 'btn-pink':'btn-celeste'" v-html="home.type_two == 'WEBINAR' ? 'Regístrate':'Más información'"></a>

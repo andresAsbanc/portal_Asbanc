@@ -6,20 +6,48 @@
             indicators
             v-if="slides"
         >
-            <b-carousel-slide            
-            
-            :style="`background-image:url('${banner.image}')`"
-            v-for="banner in slides"
-            :key="banner.id"
-            >   
-            <div class="overlay-banner desktop" :style="`background-image:url(/images/${overlayColor(banner.color,'desktop')})`"></div>
-            <div class="overlay-banner mobile" :style="`background-image:url(/images/${overlayColor(banner.color,'mobile')})`"></div>
+            <b-carousel-slide
+                v-for="banner in slides"
+                :key="`desktop-${banner.id}`"
+                class="desktop-slide"
+                v-if="!isMobile"
+                :style="`background-image: url('${banner.image_desktop}')`"
+            >
                 <div class="text-banner">
-                    <h3>{{banner.title}}</h3>
-                    <p>{{banner.description}}</p>
-                    <a :href="banner.url" class="btn btn-global btn-white t-pink mb-4">{{ banner.text_button }}</a>
-                </div>                
-            </b-carousel-slide>          
+                    <a 
+                        :href="banner.url" 
+                        class="btn btn-global mb-4"
+                        :style="{ 
+                                    color: banner.color_text_button, 
+                                    backgroundColor: banner.color_button 
+                                }"
+                    >
+                        {{ banner.text_button }}
+                    </a>
+                </div>
+            </b-carousel-slide>
+
+            <b-carousel-slide
+                v-for="banner in slides"
+                :key="`mobile-${banner.id}`"
+                class="mobile-slide"
+                v-if="isMobile"
+                :style="`background-image: url('${banner.image_mobile}')`"
+            >
+                <div class="text-banner">
+                    <a 
+                        :href="banner.url" 
+                        class="btn btn-global mb-4"
+                        :style="{ 
+                                    color: banner.color_text_button, 
+                                    backgroundColor: banner.color_button 
+                                }"
+                    >
+                        {{ banner.text_button }}
+                    </a>
+                </div>
+            </b-carousel-slide>
+            
         </b-carousel>
   </div>
 </template>
@@ -31,13 +59,25 @@ export default {
     },        
     data(){
         return{
-            loading: true
+            loading: true,
+            screenWidth: window.innerWidth // Initial screen width
         }
     },
     created () {
         this.$nextTick(function () {
            this.loading = false
-       })
+       });
+       // Listen for window resize events to update screen width
+       window.addEventListener("resize", this.updateScreenWidth);
+    },
+    beforeDestroy() {
+        // Clean up the event listener to avoid memory leaks
+        window.removeEventListener("resize", this.updateScreenWidth);
+    },
+    computed: {
+        isMobile() {
+        return this.screenWidth <= 1024; // Define the breakpoint for mobile
+        }
     },
     methods:{
         overlayColor(color,size){
@@ -66,6 +106,9 @@ export default {
                     return 'celeste-overlay-mobile.png'
                 }
             }
+        },
+        updateScreenWidth() {
+            this.screenWidth = window.innerWidth;
         }
     },
     watch:{
@@ -171,10 +214,14 @@ export default {
                     }   
                     .text-banner{
                         position:absolute;
-                        top: 50%;
+                        top: 90%;
                         transform: translateY(-50%);
-                        left:10%;
+                        left:35%;
                         z-index: 10;
+                        text-align: center;
+                        @media screen and (max-width:1024px) {
+                            left:15%;
+                        }
                         @media screen and (min-width:500px) and (max-width:900px) and (orientation:landscape){
                             margin-right:25%;
                             top:56%;
@@ -182,7 +229,7 @@ export default {
                         h1{
                             color:white;
                             max-width: 350px;
-                            text-align: left;                            
+                            text-align: center;                            
                         }
                         h3{
                             @media screen and (min-width:1022px) and (max-width:1025px) and (orientation:landscape){
@@ -219,6 +266,24 @@ export default {
                 justify-content: center;
                 margin-left:15%;                
             }
+        }
+    }
+
+    .desktop-slide {
+        display: block;
+    }
+
+    .mobile-slide {
+        display: none;
+    }
+
+    @media screen and (max-width: 1024px) {
+        .desktop-slide {
+            display: none;
+        }
+
+        .mobile-slide {
+            display: block;
         }
     }
 </style>
