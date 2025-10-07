@@ -691,3 +691,5 @@ upfront_rsa
 upfront_rsa.pub
 .env
 start_servers*.bat
+.env
+start_servers*.bat
