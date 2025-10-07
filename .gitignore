@@ -689,3 +689,5 @@ ENV/
 # identify
 upfront_rsa
 upfront_rsa.pub
+.env
+start_servers*.bat
